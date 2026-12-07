@@ -2418,6 +2418,8 @@ function mpSay(){var n=performance.now()/1000;if(n-MPS.cd<3)return;MPS.cd=n;MPS.
  var lp=-1;setInterval(function(){if(!P.apot)P.apot={on:0,th:50};if(P.apot.on&&!P.dead&&P.zone!='town'&&S&&P.hp>0&&P.hp<=S.hp*P.apot.th/100&&P.pots>0&&P.pcd<=0)drinkPot();if(pop&&P.pots!==lp){lp=P.pots;render()}if(!$('potbd')&&P.apot.on)badge()},100);
  var _bb=buildBar;buildBar=function(){var r=_bb.apply(this,arguments);setTimeout(badge,0);return r};
  setTimeout(badge,300);setTimeout(line,1200);
+ function qlbl(){var sl=$('potsl');if(!sl||sl.querySelector('.qcap'))return;var sv=sl.querySelector('svg');if(sv){sv.setAttribute('width','27');sv.setAttribute('height','27');sv.style.margin='3px auto 0'}var sm=sl.querySelector('small');if(sm){sm.style.marginTop='-3px';sm.style.display='block';sm.style.lineHeight='1.1'}var c=document.createElement('div');c.className='qcap';c.textContent='Q + 자동설정';c.style.cssText='font-size:9px;line-height:1;color:#c8b48a;white-space:nowrap;text-align:center;margin-top:1px;letter-spacing:-.3px';sl.appendChild(c);sl.title='Q: 바로 마시기 · 클릭: 자동 사용 설정'}
+ qlbl();setInterval(qlbl,1000);
 })();
 
 /* ===== 스턴 회전 별 ===== */
