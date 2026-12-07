@@ -2536,6 +2536,9 @@ addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.targ
  document.addEventListener('click',function(e){if(p.classList.contains('on')&&!e.target.closest('#zmp,#zmb')){p.classList.remove('on');b.classList.remove('on')}});
  addEventListener('resize',pos);setTimeout(function(){pos();ui()},500);setInterval(pos,1000);
 })();
+
+/* ===== 2차 전직 스킬 마나 소모 2배 ===== */
+(function(){for(var k in JOBS)JOBS[k].nodes.forEach(function(n){if(n.mp)n.mp*=2})})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
