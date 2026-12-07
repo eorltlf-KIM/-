@@ -1757,7 +1757,7 @@ function openMBox(){if(MBUSY)return;var idx=P.inv.findIndex(function(i){return i
  +'#chst .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#chst .tl>div{background:#120d0c;border:1px solid #3a2a18;border-radius:6px;padding:5px 7px;min-width:0}#chst .tl small{display:block;font-size:10.5px;color:#b89a6a}#chst .tl b{font-size:15px;font-weight:normal;white-space:nowrap}'
  +'#chst .tg{margin-top:8px;text-align:center;font-size:12px;color:#c9a13a;cursor:pointer;user-select:none}#chst .tg:hover{color:#ffd94a}'
  +'#chst .dt{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin-top:6px}#chst .r{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px dashed #2e2218;gap:4px}#chst .r span{color:#b8a888;white-space:nowrap}#chst .r i{font-style:normal;color:#f4e4b8;white-space:nowrap}'
- +'#chst .up{color:#7fd17f!important}#chst .dn{color:#ff7a6a!important}#chst .d{font-size:10px;margin-left:3px}';
+ +'#chst .dtb{font-family:Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#chst .bg{background:#120d0c;border:1px solid #3a2a18;border-radius:8px;padding:7px 9px;min-width:0}#chst .bg.w{grid-column:1/3}#chst .bg.w .bb{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#chst .bh{font-size:12px;font-weight:700;margin-bottom:3px;letter-spacing:.5px}#chst .br{display:flex;justify-content:space-between;gap:4px;font-size:13px;padding:3px 0}#chst .br span{color:#c8b896;white-space:nowrap}#chst .br i{font-style:normal;color:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}#chst .br i.z{color:#5e5444;font-weight:400}@media(max-height:480px){#chst .dtb{grid-template-columns:1fr}#chst .bg.w{grid-column:auto}}'+'#chst .up{color:#7fd17f!important}#chst .dn{color:#ff7a6a!important}#chst .d{font-size:10px;margin-left:3px}';
  document.head.appendChild(st);
  var open=0;try{open=localStorage.getItem('arpg_stopen')=='1'}catch(e){}
  function dps(){var a=(S.wmin+S.wmax)/2*(1+(S.dmgp||0)/100),c=Math.min(100,S.crit)/100,cr=1+c*((S.critd||1.5)-1),sp=WT[S.wt].spd*(1+(S.aspd||0)/100);return a*cr*sp}
@@ -1774,9 +1774,10 @@ function openMBox(){if(MBUSY)return;var idx=P.inv.findIndex(function(i){return i
    +T('공격력','atk',S.wmin+'~'+S.wmax)+T('방어력','def',Math.round(S.def))+T('초당 피해','dps','≈ '+Math.round(n.dps).toLocaleString(),'#ffcf6a')
    +T('생명력','hp',Math.round(S.hp),'#ff8a7a')+T('마나','mp',Math.round(S.mp),'#8cb4ff')+T('치명타','crit',f(n.crit,'%')+' · '+Math.round(n.critd)+'%')+'</div>'
    +'<div class="tg" id="chtg">상세 능력치 '+(open?'▲':'▼')+'</div>';
-  if(open)h+='<div class="dt">'+R('공격력 증가','dmgp','+'+f(n.dmgp,'%'),'%')+R('공격 속도','aspd','+'+f(n.aspd,'%'),'%')+R('쿨타임 감소','cdr',f(n.cdr,'%'),'%')+R('생명력 흡수','ls',f(n.ls,'%'),'%')
-   +R('받는 피해 감소','dr',f(n.dr,'%'),'%')+R('원거리 피해 감소','rdr',f(n.rdr,'%'),'%')+R('생명력 재생','hpr',f(n.hpr,'/초'),'')+R('마나 재생','mpr',f(n.mpr,'/초'),'')
-   +R('이동 속도','ms','+'+f(n.ms,'%'),'%')+R('아이템 발견','mf','+'+f(n.mf),'')+R('골드 획득','gf','+'+f(n.gf,'%'),'%')+R('경험치 획득','xp','+'+f(n.xp,'%'),'%')+R('마나 소모 감소','mpc',f(n.mpc,'%'),'%')+R('줍기 범위','pk','+'+f(n.pk,'%'),'%')+'</div>';
+  if(open){var E={dmgp:['공격력 증가','+'+f(n.dmgp,'%'),'%'],aspd:['공격 속도','+'+f(n.aspd,'%'),'%'],cdr:['쿨타임 감소',f(n.cdr,'%'),'%'],mpc:['마나 소모 감소',f(n.mpc,'%'),'%'],dr:['받는 피해 감소',f(n.dr,'%'),'%'],rdr:['원거리 피해 감소',f(n.rdr,'%'),'%'],ls:['생명력 흡수',f(n.ls,'%'),'%'],hpr:['생명력 재생',f(n.hpr,'/초'),''],mpr:['마나 재생',f(n.mpr,'/초'),''],ms:['이동 속도','+'+f(n.ms,'%'),'%'],mf:['아이템 발견','+'+f(n.mf),''],gf:['골드 획득','+'+f(n.gf,'%'),'%'],xp:['경험치 획득','+'+f(n.xp,'%'),'%'],pk:['줍기 범위','+'+f(n.pk,'%'),'%']};
+   function RB(k){var e=E[k],z=!n[k];return'<div class="br"><span>'+e[0]+'</span><i'+(cl(k)||(z?' class="z"':''))+'>'+e[1]+dd(k,e[2])+'</i></div>'}
+   function G(t,c,ks,w){return'<div class="bg'+(w?' w':'')+'"><div class="bh" style="color:'+c+'">'+t+'</div><div class="bb">'+ks.map(RB).join('')+'</div></div>'}
+   h+='<div class="dtb">'+G('⚔ 공격','#ff9a6a',['dmgp','aspd','cdr','mpc'])+G('🛡 생존','#7fd17f',['dr','rdr','ls','hpr','mpr'])+G('✦ 탐험','#8cb4ff',['ms','mf','gf','xp','pk'],1)+'</div>'}
   return h}
  function upd(){var e=document.getElementById('chst');if(e&&!$('inv').classList.contains('hid'))e.innerHTML=html()}
  var _ri=renderInv;renderInv=function(){_ri.apply(this,arguments);var inv=$('inv'),t=inv.querySelector('h3');if(!t)return;t.firstChild.nodeValue='캐릭터';var d=document.createElement('div');d.id='chst';d.innerHTML=html();t.after(d)};
