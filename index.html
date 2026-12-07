@@ -2537,8 +2537,6 @@ addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.targ
  addEventListener('resize',pos);setTimeout(function(){pos();ui()},500);setInterval(pos,1000);
 })();
 
-/* ===== 2차 전직 스킬 마나 소모 2배 ===== */
-(function(){for(var k in JOBS)JOBS[k].nodes.forEach(function(n){if(n.mp)n.mp*=2})})();
 
 /* ===== 스킬 단축키 1·2·3 + 드래그 장착 ===== */
 (function(){
