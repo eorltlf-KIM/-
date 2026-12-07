@@ -2379,16 +2379,15 @@ function drawJobMage(X,Y,d,job,o){o=o||{};var c=ctx,t=tt,fl=Math.sin(t*1.6)*1.5,
   eq.appendChild(L);eq.appendChild(dc);eq.appendChild(Rr);
   for(var k in cells){var it=P.eq[k],c=cells[k];if(!it)continue;c.style.position='relative';c.style.boxShadow='0 0 0 1px '+RAR[it.rar].c+',0 0 10px '+RAR[it.rar].c+'66';var b=document.createElement('i');b.className='eqE';b.textContent='E';c.appendChild(b)}
   document.querySelectorAll('#inv .grid .cell').forEach(function(c){if(c.dataset.s!='inv')return;var it=P.inv[+c.dataset.i];if(!it||it.scr||!it.slot)return;var cur=P.eq[it.slot],v=cur?better(it,cur):1;if(!v)return;var a=document.createElement('i');a.className='cmpA';a.textContent=v>0?'▲':'▼';a.style.color=v>0?'#7fd17f':'#ff7a6a';c.style.position='relative';c.appendChild(a)});
-  drawDoll()};
+  };
  function drawDoll(){
-  if(!dc||!dc.isConnected||$('inv').style.display=='none'&&!$('inv').classList.contains('on')&&$('inv').offsetParent===null)return;
   var w=dc.width,h=dc.height,g=dc.getContext('2d');if(cv.width<w||cv.height<h)return;
-  var sv=ctx.getImageData(0,0,w,h);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w/2,h*.84);ctx.scale(P.job?2.9:3.4,P.job?2.9:3.4);ctx.globalAlpha=1;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w/2,h*.84);ctx.scale(P.job?2.9:3.4,P.job?2.9:3.4);ctx.globalAlpha=1;
   try{var wa=-1.05,my=typeof myOf=='function'?myOf():{};
    if(P.job&&typeof drawJobMage=='function')drawJobMage(0,0,1,P.job,{wa:wa,noCircle:1,my:my});
    else fig(0,0,1,{k:'mage',my:my,d:1,col:'#3a3056',eye:'#222',skin:'#c9a07a',helm:'#7d828f',leg:'#2a2a32',wt:S.wt,wa:wa})}catch(e){}
-  ctx.restore();g.clearRect(0,0,w,h);g.drawImage(cv,0,0,w,h,0,0,w,h);ctx.putImageData(sv,0,0)}
- (function lp(){try{if(dc&&dc.isConnected&&dc.offsetParent)drawDoll()}catch(e){}requestAnimationFrame(lp)})();
+  ctx.restore();g.clearRect(0,0,w,h);g.drawImage(cv,0,0,w,h,0,0,w,h)}
+ var _dw=draw,dfc=0;draw=function(){if(dc&&dc.isConnected&&(dfc++&1)==0&&dc.offsetParent){try{drawDoll()}catch(e){}}return _dw.apply(this,arguments)};
 })();
 
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
