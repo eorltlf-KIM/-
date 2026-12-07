@@ -461,8 +461,8 @@ m2(r){const[x,y]=toward(450);zones.push({x,y,r:Math.round(60*Math.sqrt(r)),t:3,t
 m5(r){const[x,y]=toward(800),rd=170+(r-1)*15,m=5+(r-1);mets.push({x,y,t:0,dur:1.2,m,rd});ring(x,y,50,'#ff8a2a');const n=r-1,a0=R(0,6.283);for(let i=0;i<n;i++){const a=a0+i/n*6.283,d=rd*R(.9,1.3),ex=x+Math.cos(a)*d,ey=y+Math.sin(a)*d;mets.push({x:ex,y:ey,t:0,dur:.7,delay:1.2+i*.35,m,rd})}},
 m3(r){let[x,y]=toward(600+50*r);const m=.6+(r-1)*.15,rd=140+(r-1)*15;if(D&&!walk(x,y,12)){const dx=x-P.x,dy=y-P.y,L=hyp(dx,dy)||1;let f=false;for(let d=L;d>=0;d-=12){const cx=P.x+dx/L*d,cy=P.y+dy/L*d;if(walk(cx,cy,12)){x=cx;y=cy;f=true;break}}if(!f){x=P.x;y=P.y}}addClone(P.x,P.y,m,rd);dash(x,y,.14,()=>{nova(90,.35+.05*r,40);addClone(P.x,P.y,m,rd)});P.dash.th=1}};
 function mpC(n){return Math.round(n.mp*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
-function useSkill(i){if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');const n=SN(i),r=sk(n.id);if(!r)return toast('스킬 트리(T)에서 습득하세요','#fc6');if(P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return toast('마나 부족','#7af');P.mp-=mpC(n);P.cd[i]=cdOf(n);SK[n.id](r)}
-function leftSkill(){const i=P.slot,n=SN(i);if(!n||!sk(n.id)||P.cd[i]>0||P.dash||P.mp<mpC(n))return;useSkill(i)}
+function useSkill(i){if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');const n=SN(i),r=sk(n.id);if(!r)return toast('스킬 트리(T)에서 습득하세요','#fc6');if(P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();P.mp-=mpC(n);P.cd[i]=cdOf(n);SK[n.id](r)}
+function leftSkill(){const i=P.slot,n=SN(i);if(!n||!sk(n.id)||P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();useSkill(i)}
 function basic(){if(P.zone=='town'||P.atkcd>0||P.dash)return;P.atkcd=1/(WT[S.wt].spd*(1+S.aspd/100));
  const f=P.face,hit=[];for(const e of mon){if(e.dead)continue;const dx=e.x-P.x,dy=e.y-P.y;if(hyp(dx,dy)<110+e.r){const df=Math.abs(((Math.atan2(dy,dx)-f+Math.PI*3)%(Math.PI*2))-Math.PI);if(df<1.3)hit.push(e)}}
  if(hit.length){P.sw=.18;fx.push({x:P.x,y:P.y,life:.2,t:0,dr:k=>{ctx.globalAlpha=1-k;ctx.lineCap='round';ctx.strokeStyle='#bfe4ff';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,92,f-1.3+k*.5,f+1.3);ctx.stroke();ctx.strokeStyle='#7bf';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,72,f-1.2+k*.4,f+1.2);ctx.stroke();ctx.globalAlpha=1}});for(const e of hit)dmg(e,1.265,16)}
@@ -1671,7 +1671,7 @@ function eNode(id){return TREE.sp.nodes.find(function(n){return n.id==id})}
 function eCur(){if(P.esk&&sk(P.esk))return P.esk;var f=TREE.sp.nodes.find(function(n){return sk(n.id)});P.esk=f?f.id:null;return P.esk}
 function eEquip(id){if(!sk(id))return;P.esk=id;sfx('ui');toast('✦ '+eNode(id).n+' — E키에 장착','#c8f');renderTree();eHud(1)}
 function useE(){if(P.dead)return;if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');var id=eCur();if(!id)return toast('스킬 트리(T) › 특수마법에서 배우세요 (Lv.5부터)','#fc6');
- var n=eNode(id),r=sk(id);if(P.ecd>0||P.dash)return;var c=mpC(n);if(P.mp<c)return toast('마나 부족','#7af');P.mp-=c;P.ecd=P.ecdM=cdOf(n);SK[id](r);sfx('sk_'+id)}
+ var n=eNode(id),r=sk(id);if(P.ecd>0||P.dash)return;var c=mpC(n);if(P.mp<c)return mpSay();P.mp-=c;P.ecd=P.ecdM=cdOf(n);SK[id](r);sfx('sk_'+id)}
 SK.e1=function(r){P.shT=P.shM=2.5+.25*(r-1);P.shR=.5+.025*(r-1);
  P.shBm=1+.25*(r-1);ring(P.x,P.y,60,'#bfe6ff');
  sfxs(P.x,P.y,P.shT,function(k){if(P.shT<=0)return;var X=sx(P.x,P.y),Y=sy(P.x,P.y)-30,f=Math.min(1,P.shT/.35),h=(tt-(P.shHit||-9))<.15?1:0,pu=1+Math.sin(tt*6)*.03;
@@ -2390,6 +2390,14 @@ function drawJobMage(X,Y,d,job,o){o=o||{};var c=ctx,t=tt,fl=Math.sin(t*1.6)*1.5,
  var _dw=draw,dfc=0;draw=function(){if(dc&&dc.isConnected&&(dfc++&1)==0&&dc.offsetParent){try{drawDoll()}catch(e){}}return _dw.apply(this,arguments)};
 })();
 
+
+/* ===== 마나 부족 혼잣말 ===== */
+var MPS={t:-99,cd:-99};
+function mpSay(){var n=performance.now()/1000;if(n-MPS.cd<3)return;MPS.cd=n;MPS.t=n}
+(function(){var _d=draw;draw=function(){var r=_d.apply(this,arguments);var e=performance.now()/1000-MPS.t;
+ if(e>=0&&e<1.9&&!P.dead){var a=e<.15?e/.15:e>1.4?Math.max(0,(1.9-e)/.5):1,X=sx(P.x,P.y),Y=sy(P.x,P.y)-(P.job?(P.eq.amulet&&P.eq.amulet.rar==4?86:76):66)-14-e*4;
+  ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);ctx.globalAlpha=a;ctx.font='italic 13px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillStyle='#a9c4ff';ctx.fillText('마나가 부족해...',X,Y);ctx.restore()}
+ return r}})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
