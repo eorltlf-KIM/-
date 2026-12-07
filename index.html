@@ -2310,6 +2310,11 @@ function drawJobMage(X,Y,d,job,o){o=o||{};var c=ctx,t=tt,fl=Math.sin(t*1.6)*1.5,
   if(on){var r=1-P.hp/(S.hp*.1),t=performance.now()/1000,beat=Math.pow(Math.max(0,Math.sin(t*Math.PI*1.6)),6);v.style.transition='none';v.style.opacity=(.45+.25*r+.3*beat).toFixed(3)}
   else if(v.style.opacity!=='0'){v.style.transition='opacity .4s';v.style.opacity='0'}
   requestAnimationFrame(f)})()})();
+
+/* ===== 사망 시 줌인 ===== */
+(function(){var cv=document.getElementById('c');if(!cv)return;cv.style.transformOrigin='50% 46%';
+ (function f(){if(typeof P!='undefined'&&P.dead&&P.dieMs){var k=Math.min(1,(performance.now()-P.dieMs)/1000),e=1-Math.pow(1-k,3);cv.style.transform='scale('+(1+.38*e).toFixed(4)+')';cv.style.filter='saturate('+(1-.45*e).toFixed(3)+')'}
+  else if(cv.style.transform){cv.style.transform='';cv.style.filter=''}requestAnimationFrame(f)})()})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
