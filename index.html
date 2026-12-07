@@ -2593,6 +2593,9 @@ function tpFx(x0,y0,x1,y1){
 }
 
 (function(){var _m3=SK.m3;SK.m3=function(r){var x0=P.x,y0=P.y,res=_m3.apply(this,arguments);if(P.dash){var cb=P.dash.cb;P.dash.cb=function(){cb&&cb();try{tpFx(x0,y0,P.x,P.y)}catch(e){}}}return res}})();
+
+/* 하단 룬(R) 칸 숨김 — 룬 창은 오른쪽 위 메뉴/R키로 */
+(function(){var st=document.createElement('style');st.textContent='.sk.bsl{display:none!important}';document.head.appendChild(st)})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
