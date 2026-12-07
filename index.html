@@ -1719,39 +1719,43 @@ function openMBox(){if(MBUSY)return;var idx=P.inv.findIndex(function(i){return i
 
 })();
 
-/* ===== 상태창 (C) ===== */
+/* ===== 캐릭터 창 (능력치 + 장비/가방) ===== */
 (function(){
  var st=document.createElement('style');
- st.textContent='#stw{position:fixed;left:12px;top:96px;width:250px;z-index:9;background:#1d1614f2;border:1.5px solid #6a4a22;border-radius:8px;padding:12px;color:#e8d9b8;font-family:Georgia,serif;box-shadow:0 4px 18px #000a;max-height:calc(100vh - 230px);overflow:auto}#stw.hid{display:none}'
- +'#stw .h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4a3418;padding-bottom:7px;margin-bottom:9px}#stw .h b{color:#ffd94a;font-size:15px}#stw .h em{font-style:normal;font-size:12px;color:#b89a6a}#stw .x{cursor:pointer;color:#b89a6a;margin-left:8px}'
- +'#stw .bg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}#stw .bg div{background:#120d0c;border:1px solid #3a2a18;border-radius:6px;padding:5px 8px}#stw .bg span{display:block;font-size:11px;color:#b89a6a}#stw .bg b{font-size:16px;color:#ffd23a}'
- +'#stw .dps{grid-column:1/3;border-color:#5a4418!important}#stw .dps b{color:#ffcf6a}#stw .dps small{font-size:10px;color:#8a7a5a;margin-left:4px}'
- +'#stw .k{font-size:11px;color:#c9a13a;margin:9px 0 3px;letter-spacing:1px}#stw .r{display:flex;justify-content:space-between;font-size:13px;padding:2.5px 0;border-bottom:1px dashed #2e2218}#stw .r span{color:#b8a888}#stw .r i{font-style:normal;color:#f4e4b8}'
- +'#stw .up{color:#7fd17f!important}#stw .dn{color:#ff7a6a!important}#stw .d{font-size:10.5px;margin-left:4px}';
+ st.textContent='#chst{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #4a3418;font-family:Georgia,serif;color:#e8d9b8}'
+ +'#chst .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}#chst .hd b{color:#c9a13a;font-size:13px;letter-spacing:1px}#chst .hd span{font-size:12px;color:#8a7a5a}'
+ +'#chst .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#chst .tl>div{background:#120d0c;border:1px solid #3a2a18;border-radius:6px;padding:5px 7px;min-width:0}#chst .tl small{display:block;font-size:10.5px;color:#b89a6a}#chst .tl b{font-size:15px;font-weight:normal;white-space:nowrap}'
+ +'#chst .tg{margin-top:8px;text-align:center;font-size:12px;color:#c9a13a;cursor:pointer;user-select:none}#chst .tg:hover{color:#ffd94a}'
+ +'#chst .dt{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin-top:6px}#chst .r{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px dashed #2e2218;gap:4px}#chst .r span{color:#b8a888;white-space:nowrap}#chst .r i{font-style:normal;color:#f4e4b8;white-space:nowrap}'
+ +'#chst .up{color:#7fd17f!important}#chst .dn{color:#ff7a6a!important}#chst .d{font-size:10px;margin-left:3px}';
  document.head.appendChild(st);
- var w=document.createElement('div');w.id='stw';w.className='hid';document.body.appendChild(w);
- var tm=$('tm');if(tm){var b=document.createElement('button');b.id='tmStat';b.onclick=function(){stTog()};b.innerHTML='<span class="ic">📊</span><span class="lb">상태</span><kbd>C</kbd>';tm.insertBefore(b,tm.firstChild)}
+ var open=0;try{open=localStorage.getItem('arpg_stopen')=='1'}catch(e){}
  function dps(){var a=(S.wmin+S.wmax)/2*(1+(S.dmgp||0)/100),c=Math.min(100,S.crit)/100,cr=1+c*((S.critd||1.5)-1),sp=WT[S.wt].spd*(1+(S.aspd||0)/100);return a*cr*sp}
- function V(){return{atk:(S.wmin+S.wmax)/2,def:S.def,hp:S.hp,mp:S.mp,dps:dps(),dmgp:S.dmgp||0,crit:S.crit,critd:(S.critd||1.5)*100,cdr:S.cdr||0,aspd:S.aspd||0,ls:S.ls||0,hpr:S.hpr||0,mpr:S.mpr||0,ms:S.ms||0,mf:S.mf||0,gf:S.gf||0,xp:S.xp||0,mpc:Math.min(40,S.mpc||0),pk:S.pk||0,dr:Math.min(40,S.dr||0),rdr:Math.min(60,S.rdr||0)}}
- var last=null,dif={},dT=0;
- var _rc=recalc;recalc=function(){var o=S?V():null;_rc.apply(this,arguments);if(o&&P.zone!==undefined){var n=V(),ch=0;for(var k in n){var d=n[k]-o[k];if(Math.abs(d)>.05){dif[k]=d;ch=1}}if(ch){dT=3.5;if(!w.classList.contains('hid'))draw()}}};
- function f(v,u){v=Math.round(v*10)/10;return v+(u||'')}
- function dd(k,u,big){var d=dif[k];if(!d||dT<=0)return'';var c=d>0?'up':'dn';return'<span class="d '+c+'">'+(d>0?'▲':'▼')+f(Math.abs(d),u)+'</span>'}
+ function V(){return{atk:(S.wmin+S.wmax)/2,def:S.def,hp:S.hp,mp:S.mp,dps:dps(),crit:Math.min(100,S.crit),critd:(S.critd||1.5)*100,dmgp:S.dmgp||0,aspd:S.aspd||0,cdr:S.cdr||0,ls:S.ls||0,dr:Math.min(40,S.dr||0),rdr:Math.min(60,S.rdr||0),hpr:S.hpr||0,mpr:S.mpr||0,ms:S.ms||0,mf:S.mf||0,gf:S.gf||0,xp:S.xp||0,mpc:Math.min(40,S.mpc||0),pk:S.pk||0}}
+ var dif={},dT=0;
+ var _rc=recalc;recalc=function(){var o=S?V():null;_rc.apply(this,arguments);if(o&&P.zone!==undefined){var n=V(),ch=0;for(var k in n){var d=n[k]-o[k];if(Math.abs(d)>.05){dif[k]=d;ch=1}}if(ch){dT=3.5;upd()}}};
+ function f(v,u){return (Math.round(v*10)/10)+(u||'')}
  function cl(k){var d=dif[k];return d&&dT>0?(d>0?' class="up"':' class="dn"'):''}
- function R(n,k,v,u){return'<div class="r"><span>'+n+'</span><i'+cl(k)+'>'+v+dd(k,u)+'</i></div>'}
- function draw(){var n=V(),jb=P.job=='white'?'백마법사':P.job=='black'?'흑마법사':'마법사';
-  w.innerHTML='<div class="h"><b>상태 <span style="font-size:11px;color:#8a7a5a">(C)</span></b><em>Lv.'+P.lvl+' '+jb+'<span class="x" onclick="stTog()">✕</span></em></div>'
-  +'<div class="bg"><div><span>공격력</span><b'+cl('atk')+'>'+S.wmin+' ~ '+S.wmax+'</b>'+dd('atk','')+'</div><div><span>방어력</span><b'+cl('def')+'>'+Math.round(S.def)+'</b>'+dd('def','')+'</div>'
-  +'<div><span>생명력</span><b'+cl('hp')+'>'+Math.round(S.hp)+'</b>'+dd('hp','')+'</div><div><span>마나</span><b'+cl('mp')+'>'+Math.round(S.mp)+'</b>'+dd('mp','')+'</div>'
-  +'<div class="dps"><span>예상 초당 피해<small>기본 공격 기준</small></span><b'+cl('dps')+'>≈ '+Math.round(n.dps).toLocaleString()+'</b>'+dd('dps','')+'</div></div>'
-  +'<div class="k">공격</div>'+R('공격력 증가','dmgp','+'+f(n.dmgp,'%'),'%')+R('치명타 확률','crit',f(Math.min(100,n.crit),'%'),'%')+R('치명타 피해','critd',f(n.critd,'%'),'%')+R('공격 속도','aspd','+'+f(n.aspd,'%'),'%')+R('쿨타임 감소','cdr',f(n.cdr,'%'),'%')
-  +'<div class="k">생존</div>'+R('생명력 흡수','ls',f(n.ls,'%'),'%')+R('받는 피해 감소','dr',f(n.dr,'%'),'%')+R('원거리 피해 감소','rdr',f(n.rdr,'%'),'%')+R('생명력 재생','hpr',f(n.hpr,'/초'),'')+R('마나 재생','mpr',f(n.mpr,'/초'),'')
-  +'<div class="k">기타</div>'+R('이동 속도','ms','+'+f(n.ms,'%'),'%')+R('아이템 드랍 품질','mf','+'+f(n.mf,''),'')+R('골드 획득','gf','+'+f(n.gf,'%'),'%')+R('경험치 획득','xp','+'+f(n.xp,'%'),'%')+R('마나 소모 감소','mpc',f(n.mpc,'%'),'%')+R('줍기 범위','pk','+'+f(n.pk,'%'),'%')}
- window.stTog=function(){w.classList.toggle('hid');if(!w.classList.contains('hid'))draw();var t=$('tip');if(t)t.style.display='none'};
- window.stDraw=draw;
- var lt=0;setInterval(function(){if(dT>0){dT-=.5;if(dT<=0&&!w.classList.contains('hid'))draw()}if(!w.classList.contains('hid')&&++lt%2==0)draw()},500);
- document.addEventListener('keydown',function(e){var a=document.activeElement;if(a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA'))return;if(e.code=='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)stTog();if(e.code=='Escape')w.classList.add('hid')});
+ function dd(k,u){var d=dif[k];if(!d||dT<=0)return'';return'<span class="d '+(d>0?'up':'dn')+'">'+(d>0?'▲':'▼')+f(Math.abs(d),u)+'</span>'}
+ function T(l,k,v,col){return'<div><small>'+l+'</small><b'+(cl(k)||(col?' style="color:'+col+'"':' style="color:#ffd23a"'))+'>'+v+'</b>'+dd(k,'')+'</div>'}
+ function R(l,k,v,u){return'<div class="r"><span>'+l+'</span><i'+cl(k)+'>'+v+dd(k,u)+'</i></div>'}
+ function html(){var n=V(),jb=P.job=='white'?'백마법사':P.job=='black'?'흑마법사':P.job=='summon'?'소환술사':'마법사';
+  var h='<div class="hd"><b>능력치</b><span>Lv.'+P.lvl+' '+jb+'</span></div><div class="tl">'
+   +T('공격력','atk',S.wmin+'~'+S.wmax)+T('방어력','def',Math.round(S.def))+T('초당 피해','dps','≈ '+Math.round(n.dps).toLocaleString(),'#ffcf6a')
+   +T('생명력','hp',Math.round(S.hp),'#ff8a7a')+T('마나','mp',Math.round(S.mp),'#8cb4ff')+T('치명타','crit',f(n.crit,'%')+' · '+Math.round(n.critd)+'%')+'</div>'
+   +'<div class="tg" id="chtg">상세 능력치 '+(open?'▲':'▼')+'</div>';
+  if(open)h+='<div class="dt">'+R('공격력 증가','dmgp','+'+f(n.dmgp,'%'),'%')+R('공격 속도','aspd','+'+f(n.aspd,'%'),'%')+R('쿨타임 감소','cdr',f(n.cdr,'%'),'%')+R('생명력 흡수','ls',f(n.ls,'%'),'%')
+   +R('받는 피해 감소','dr',f(n.dr,'%'),'%')+R('원거리 피해 감소','rdr',f(n.rdr,'%'),'%')+R('생명력 재생','hpr',f(n.hpr,'/초'),'')+R('마나 재생','mpr',f(n.mpr,'/초'),'')
+   +R('이동 속도','ms','+'+f(n.ms,'%'),'%')+R('아이템 발견','mf','+'+f(n.mf),'')+R('골드 획득','gf','+'+f(n.gf,'%'),'%')+R('경험치 획득','xp','+'+f(n.xp,'%'),'%')+R('마나 소모 감소','mpc',f(n.mpc,'%'),'%')+R('줍기 범위','pk','+'+f(n.pk,'%'),'%')+'</div>';
+  return h}
+ function upd(){var e=document.getElementById('chst');if(e&&!$('inv').classList.contains('hid'))e.innerHTML=html()}
+ var _ri=renderInv;renderInv=function(){_ri.apply(this,arguments);var inv=$('inv'),t=inv.querySelector('h3');if(!t)return;t.firstChild.nodeValue='캐릭터';var d=document.createElement('div');d.id='chst';d.innerHTML=html();t.after(d)};
+ document.addEventListener('click',function(e){if(e.target&&e.target.id=='chtg'){open=!open;try{localStorage.setItem('arpg_stopen',open?'1':'0')}catch(_){}upd()}});
+ window.stTog=function(){tog('inv')};window.stDraw=upd;
+ setInterval(function(){if(dT>0){dT-=.5;if(dT<=0)upd()}},500);
+ document.addEventListener('keydown',function(e){var a=document.activeElement;if(a&&(a.tagName=='INPUT'||a.tagName=='TEXTAREA'))return;if(e.code=='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){if(typeof P!='undefined'&&!P.dead)tog('inv')}});
 })();
+
 
 /* ===== 마을 NPC 개편 ===== */
 function npcGlow(x,y,r,c,a){ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore()}
