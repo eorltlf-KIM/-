@@ -1466,17 +1466,17 @@ function enCost(it){return Math.round(Math.max(1,it.il)*20*Math.pow(1.45,it.en||
 function rfCost(it){return Math.round(Math.max(1,it.il)*[40,60,90,120,180][it.rar]*Math.pow(1.5,it.rf||0))}
 function smItem(){return SMSEL.s=='fq'?P.eq[SMSEL.k]:SMSEL.s=='fb'?P.inv[+SMSEL.k]:null}
 function smAfter(it){if(Object.values(P.eq).includes(it)){recalc();buildBar()}renderNpc();if(!$('inv').classList.contains('hid'))renderInv();try{saveGame()}catch(e){}}
-function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비싸지고 어려워지지. 실패해도 장비가 부서지진 않네."':'"마음에 안 드는 옵션 하나를 골라 보게. 새로 벼려 주지."'}</p><p>💰 ${P.gold}</p><b>장착 중</b><div class=grid style="margin:6px 0">`;
- for(const s of['weapon','armor','amulet','ring','boots','cloak'])h+=cell(P.eq[s],'fq',s);h+=`</div><b>가방 장비</b><div class=grid style="margin:6px 0">`;
- for(let i=0;i<24;i++){const it=P.inv[i];h+=cell(it&&!it.scr?it:null,'fb',i)}h+='</div>';
- const it=smItem();if(!it||it.scr)return h+`<div class=fbox style="color:#9a8a70">위에서 장비를 선택하세요</div>`;
- h+=`<div class=fbox>${enh?`<div class=fstage><div class=fres></div><div class=fham>🔨</div><div class="fslot${it.rar==4?' myth':''}${it.en>=15?' en15':''}" style="border-color:${RAR[it.rar].c}">${ic(it)}<span class=flv>${it.en?'+'+it.en:''}</span></div></div>`:''}<div style="color:${RAR[it.rar].c};font-weight:bold">${it.en?'+'+it.en+' ':''}${it.name}</div>`;
+function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비싸지고 어려워지지. 실패해도 장비가 부서지진 않네."':'"마음에 안 드는 옵션 하나를 골라 보게. 새로 벼려 주지."'}</p>`;let pk=`<b>장착 중</b><div class=grid style="margin:6px 0">`;
+ for(const s of['weapon','armor','amulet','ring','boots','cloak'])pk+=cell(P.eq[s],'fq',s);pk+=`</div><b>가방 장비</b><div class=grid style="margin:6px 0">`;
+ for(let i=0;i<24;i++){const it=P.inv[i];pk+=cell(it&&!it.scr?it:null,'fb',i)}pk+='</div>';
+ pk=rfPick();h+=pk;pk='';const it=smItem();if(!it||it.scr)return h+`<div class=fbox style="color:#9a8a70;text-align:center;padding:26px 10px">⬆ 위에서 ${enh?'강화':'재련'}할 장비를 선택하세요</div>`+pk;
+ h+=`<div class=fbox style="margin-top:0">${enh?`<div class=fstage><div class=fres></div><div class=fham>🔨</div><div class="fslot${it.rar==4?' myth':''}${it.en>=15?' en15':''}" style="border-color:${RAR[it.rar].c}">${ic(it)}<span class=flv>${it.en?'+'+it.en:''}</span></div></div>`:''}<div style="color:${RAR[it.rar].c};font-weight:bold">${it.en?'+'+it.en+' ':''}${it.name}</div>`;
  if(enh){const e=it.en||0;if(e>=15)h+=`<div style="color:#ffcf6a;margin-top:4px">최대 강화 단계입니다 ✦</div>`;else{const c=enCost(it),t=e+1,rt=ENR[e],bt=enBM(it)>1;
   h+=`<div class=row><span>강화 단계</span><b>+${e} → +${t}</b></div><div class=row><span>${bt?(it.slot=='weapon'?'무기 피해':'방어력'):'옵션 수치'}</span><b>+${e*(bt?2:1)}% → +${t*(bt?2:1)}%</b></div><div class=row><span>성공 확률</span><b style="color:${rt>=70?'#8f8':rt>=35?'#fd6':'#f86'}">${rt}%</b></div><div class=row><span>실패 시</span><b>${t<=6?'골드만 소모':'1단계 하락'}</b></div>
-  <button class="nb fbtn" onclick="doEnh()" ${FBUSY?'disabled style="opacity:.5"':''} ${P.gold<c?'style="opacity:.5"':''}>⚒ 강화하기 · ${c.toLocaleString()}G</button>`}}
+  <button class="nb fbtn" onclick="doEnh()" ${FBUSY?'disabled style="opacity:.5"':''} ${P.gold<c?'style="opacity:.5"':''}><div style="font-size:15px;text-align:center">⚒ 강화하기</div><div style="font-size:12px;margin-top:3px;color:#d8c8a0;text-align:center">소모 <b style="color:#ffd94a">${c.toLocaleString()}G</b> <span style="color:${P.gold<c?'#ff7a6a':'#9a8a70'}">(보유 ${P.gold.toLocaleString()}G)</span></div></button>${P.gold<c?'<div style="color:#ff7a6a;font-size:12px;text-align:center;margin-top:4px">골드가 '+(c-P.gold).toLocaleString()+'G 부족합니다</div>':''}`}}
  else{const ks=afOrd(it);if(!ks.length)h+=`<div style="color:#9a8a70;margin-top:4px">재련할 옵션이 없습니다 (일반 등급)</div>`;else{const c=rfCost(it);h+=`<div style="color:#9a8a70;margin:4px 0">다시 뽑을 옵션을 고르세요 · 재련 ${it.rf||0}회</div>`;
-  for(const k of ks){const ps=AF[k][2]=='/초';h+=`<button class="nb rfb" data-k="${k}" onclick="doRef('${k}')" ${P.gold<c?'style="opacity:.5"':''}><span class=rfv>${AF[k][0]} +${it.st[k]}${ps?'/초':AF[k][2]}</span><span style="color:#ffd94a">${c.toLocaleString()}G</span></button>`}}}
- return h+'</div>'}
+  for(const k of ks){const ps=AF[k][2]=='/초';h+=`<button class="nb rfb" data-k="${k}" onclick="doRef('${k}')" ${P.gold<c?'style="opacity:.5"':''}><span class=rfv>${AF[k][0]} +${it.st[k]}${ps?'/초':AF[k][2]}</span><span style="color:#ffd94a">${c.toLocaleString()}G</span></button>`}h+=`<div style="font-size:12px;text-align:right;color:${P.gold<c?'#ff7a6a':'#9a8a70'};margin-top:4px">보유 ${P.gold.toLocaleString()}G</div>`}}
+ return h+'</div>'+pk}
 var FBUSY=false;
 function fxEl(){return document.querySelector('#npc .fslot')}
 function fxBurst(n,cols,sp,up){const st=document.querySelector('#npc .fstage');if(!st)return;const w=st.clientWidth,h=st.clientHeight;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='fpt';p.style.background=cols[i%cols.length];p.style.left=w/2+'px';p.style.top=h/2+'px';st.appendChild(p);const a=Math.random()*6.28,d=sp*(.5+Math.random()*.7);p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d*(up?.6:.4)+(up?-20:40)}px)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
@@ -2380,14 +2380,14 @@ function drawJobMage(X,Y,d,job,o){o=o||{};var c=ctx,t=tt,fl=Math.sin(t*1.6)*1.5,
   for(var k in cells){var it=P.eq[k],c=cells[k];if(!it)continue;c.style.position='relative';c.style.boxShadow='0 0 0 1px '+RAR[it.rar].c+',0 0 10px '+RAR[it.rar].c+'66';var b=document.createElement('i');b.className='eqE';b.textContent='E';c.appendChild(b)}
   document.querySelectorAll('#inv .grid .cell').forEach(function(c){if(c.dataset.s!='inv')return;var it=P.inv[+c.dataset.i];if(!it||it.scr||!it.slot)return;var cur=P.eq[it.slot],v=cur?better(it,cur):1;if(!v)return;var a=document.createElement('i');a.className='cmpA';a.textContent=v>0?'▲':'▼';a.style.color=v>0?'#7fd17f':'#ff7a6a';c.style.position='relative';c.appendChild(a)});
   };
- function drawDoll(){
-  var w=dc.width,h=dc.height,g=dc.getContext('2d');if(cv.width<w||cv.height<h)return;
+ var TG=[];function drawDoll(){
+  var w=360,h=400;if(cv.width<w||cv.height<h)return;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w/2,h*.84);ctx.scale(P.job?2.9:3.4,P.job?2.9:3.4);ctx.globalAlpha=1;
   try{var wa=-1.05,my=typeof myOf=='function'?myOf():{};
    if(P.job&&typeof drawJobMage=='function')drawJobMage(0,0,1,P.job,{wa:wa,noCircle:1,my:my});
    else fig(0,0,1,{k:'mage',my:my,d:1,col:'#3a3056',eye:'#222',skin:'#c9a07a',helm:'#7d828f',leg:'#2a2a32',wt:S.wt,wa:wa})}catch(e){}
-  ctx.restore();g.clearRect(0,0,w,h);g.drawImage(cv,0,0,w,h,0,0,w,h)}
- var _dw=draw,dfc=0;draw=function(){if(dc&&dc.isConnected&&(dfc++&1)==0&&dc.offsetParent){try{drawDoll()}catch(e){}}return _dw.apply(this,arguments)};
+  ctx.restore();TG.forEach(function(t){var q=t.getContext('2d');q.clearRect(0,0,w,h);q.drawImage(cv,0,0,w,h,0,0,w,h)})}
+ var _dw=draw,dfc=0;draw=function(){if((dfc++&1)==0){TG=[];if(dc&&dc.isConnected&&dc.offsetParent)TG.push(dc);document.querySelectorAll('#npc canvas.dollcv').forEach(function(c){if(c.offsetParent)TG.push(c)});if(TG.length)try{drawDoll()}catch(e){}}return _dw.apply(this,arguments)};
 })();
 
 
@@ -2468,6 +2468,11 @@ function stunFx(X,Y,sd){var c=ctx,t=tt*4.2+sd,rx=18*FZ,ry=5.5*FZ,st=[];for(var i
  document.addEventListener('touchstart',function(e){if(cur&&!e.target.closest('#stbar'))hide()},{passive:true});
  setInterval(function(){if(cur)show()},150);
 })();
+
+/* 재련: 인형 + 가방 나란히 */
+function rfPick(){var L=['cloak','armor','weapon'],R=['amulet','ring','boots'];function cl(s){return cell(P.eq[s],'fq',s).replace(/<\/div>$/,(P.eq[s]?'':'<svg class="ico ghost" viewBox="0 0 64 64">'+ICP[s](ICS)+'</svg>')+'<i class=sln>'+SLN[s]+'</i></div>')}
+ var h='<div class=frow><div class="eq fdoll"><div class=dc>'+L.map(cl).join('')+'</div><canvas class=dollcv width=360 height=400></canvas><div class=dc>'+R.map(cl).join('')+'</div></div><div class=fbag><b>가방 장비</b><div class="grid fbg">';for(var i=0;i<24;i++){var it=P.inv[i];h+=cell(it&&!it.scr?it:null,'fb',i)}return h+'</div></div></div>'}
+(function(){var st=document.createElement('style');st.textContent='#npc .frow{display:flex;gap:12px;align-items:stretch;margin:8px 0 10px}#npc .fdoll{flex:0 0 290px;min-width:0;max-width:290px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:10px;margin:0;box-sizing:border-box;background:radial-gradient(ellipse at 50% 58%,#2a1e30 0%,#140e0c 72%);border:1px solid #3a2a18;border-radius:8px}#npc .fdoll .dc{display:flex;flex-direction:column;gap:12px}#npc .fdoll .cell{width:54px;height:54px;position:relative;overflow:hidden}#npc .fdoll canvas{position:static;inset:auto;display:block;pointer-events:none;flex:1 1 0;width:0;min-width:0;aspect-ratio:9/10;height:auto}#npc .fbag{flex:1;min-width:0}#npc .fbg{grid-template-columns:repeat(6,1fr)!important;gap:4px!important;margin:6px 0 0!important}#npc .fbg .cell{width:auto!important;height:auto!important;aspect-ratio:1}@media(max-width:640px){#npc .frow{flex-direction:column}#npc .fdoll{flex:none}}';document.head.appendChild(st)})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
