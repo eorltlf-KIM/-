@@ -1866,7 +1866,7 @@ function npcArt(n,X,Y){
   return 1}
  return 0}
 /* 마을 도착 시 물약 3개까지 무료 충전 */
-(function(){var _gt=goTown;goTown=function(){var b=P.pots;_gt.apply(this,arguments);if(P.pots<3){P.pots=3;setTimeout(function(){toast('🧪 생명력 물약이 3개로 충전되었습니다','#7f7')},600)}}})();
+(function(){var _gt=goTown;goTown=function(){var b=P.pots;_gt.apply(this,arguments);if(P.pots<10){P.pots=10;setTimeout(function(){toast('🧪 생명력 물약이 10개로 충전되었습니다','#7f7')},600)}}})();
 
 /* ===== 마을 장식 + 모닥불 회복 + 창고 ===== */
 function tdDraw(k,X,Y){var c=ctx;c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(X,Y,22,7,0,0,7);c.fill();
