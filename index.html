@@ -2315,6 +2315,20 @@ function drawJobMage(X,Y,d,job,o){o=o||{};var c=ctx,t=tt,fl=Math.sin(t*1.6)*1.5,
 (function(){var cv=document.getElementById('c');if(!cv)return;cv.style.transformOrigin='50% 46%';
  (function f(){if(typeof P!='undefined'&&P.dead&&P.dieMs){var k=Math.min(1,(performance.now()-P.dieMs)/1000),e=1-Math.pow(1-k,3);cv.style.transform='scale('+(1+.38*e).toFixed(4)+')';cv.style.filter='saturate('+(1-.45*e).toFixed(3)+')'}
   else if(cv.style.transform){cv.style.transform='';cv.style.filter=''}requestAnimationFrame(f)})()})();
+
+/* ===== 하단 HUD 재배치: 1번 스킬은 체력 왼쪽, E는 마나 오른쪽 ===== */
+(function(){
+ var st=document.createElement('style');
+ st.textContent='#hL,#hR{display:flex;align-items:flex-end;pointer-events:none}#hL .sk.big,#hR .sk{pointer-events:auto}'
+ +'#hL .spk{position:absolute;right:4px;top:3px;z-index:1;font:bold 9.5px/1 Arial,sans-serif;color:#2a1a08;background:linear-gradient(#f0d890,#c9a13a);border-radius:3px;padding:2px 4px;box-shadow:0 1px 0 #6a4a1a}@media (pointer:coarse){#hL .spk{display:none}}'
+ +'#hR #esl{width:96px;height:86px;border-color:#9a7acb;padding-top:4px}#hR #esl>b{font-size:14px!important;left:5px!important;top:2px!important}#hR #esi{height:48px!important;margin-top:4px!important;display:flex;align-items:center;justify-content:center}#hR #esi svg{width:44px;height:44px}#hR #est{font-size:11px!important;margin-top:2px!important}';
+ document.head.appendChild(st);
+ var hud=$('hud'),hp=hud&&hud.querySelector('.flask.hp'),mp=hud&&hud.querySelector('.flask.mp');if(!hud||!hp||!mp)return;
+ var L=document.createElement('div');L.id='hL';hud.insertBefore(L,hp);var Rr=document.createElement('div');Rr.id='hR';mp.after(Rr);
+ function place(){var big=$('bar').querySelector('.sk.big');if(big){L.innerHTML='';if(!big.querySelector('.spk')){var k=document.createElement('i');k.className='spk';k.textContent='Space';big.appendChild(k)}L.appendChild(big)}var e=$('esl');if(e&&e.parentElement!==Rr){Rr.innerHTML='';Rr.appendChild(e)}}
+ var _bb=buildBar;buildBar=function(){var r=_bb.apply(this,arguments);place();try{eHudId=-1;eHud(1)}catch(_){}return r};
+ place();
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
