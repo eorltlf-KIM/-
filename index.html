@@ -2674,6 +2674,57 @@ function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.device
   [[-170,10,1],[160,16,1.1],[-90,56,.9],[90,60,.95]].forEach(function(p){c.fillStyle='#070505';c.save();c.translate(p[0],p[1]);c.scale(p[2],p[2]);c.beginPath();c.moveTo(-18,0);c.lineTo(-12,-46);c.quadraticCurveTo(0,-78,12,-46);c.lineTo(18,0);c.fill();c.restore();c.fillStyle='rgba(255,150,60,.5)';c.fillRect(p[0]+(p[0]<0?8:-12),p[1]-50*p[2],4,26*p[2])});
   for(var q2=0;q2<18;q2++){var q=(t*.3+q2/18)%1;c.fillStyle='rgba(255,'+(140+q2*5)+',50,'+(.9*(1-q))+')';c.beginPath();c.arc(Math.sin(q2*1.9+t)*40+q*30*Math.sin(q2),-60-q*380,1.8*(1-q*.4),0,7);c.fill()}c.restore();
   requestAnimationFrame(fr)}requestAnimationFrame(fr)}
+/* ===== 로그인 배경 v2 ===== */
+function lgScene2(cv,host,V){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);V=V||'A';
+ function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
+ function G(x,y,r,rgb,a){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+ function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+ var STARS=[];for(var i=0;i<160;i++)STARS.push([hash(i),hash(i+.3)*.55,hash(i+.7)*1.4+.4,hash(i+.9)*6]);
+ var EMB=[];for(var i=0;i<70;i++)EMB.push([hash(i*3.1),hash(i*7.7),hash(i*1.9)]);
+ var ASH=[];for(var i=0;i<90;i++)ASH.push([hash(i*5.3),hash(i*2.1),hash(i*9.4)]);
+ var mx=0,my=0,tmx=0,tmy=0;addEventListener('mousemove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+ function ridge(seed,y0,amp,col,par,W,H,k){c.fillStyle=col;c.beginPath();c.moveTo(-60*k,H);for(var x=-60*k;x<=W+60*k;x+=14*k){var u=(x/k+par)*.004;var h=Math.sin(u*1.3+seed)*.5+Math.sin(u*3.1+seed*2)*.28+Math.sin(u*7.3+seed*3)*.12;c.lineTo(x,(y0-Math.abs(h)*amp)*k)}c.lineTo(W+60*k,H);c.fill()}
+ function fog(y,a,sp,t,W,k,rgb){for(var i=0;i<5;i++){var x=((i*0.27+t*sp)%1.4-.2)*W;var g=c.createRadialGradient(x,y*k,0,x,y*k,260*k);g.addColorStop(0,'rgba('+(rgb||'120,110,130')+','+a+')');g.addColorStop(1,'rgba('+(rgb||'120,110,130')+',0)');c.fillStyle=g;c.fillRect(x-300*k,(y-120)*k,600*k,240*k)}}
+ function hooded(x,y,s,cl,flick){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=cl;c.beginPath();c.moveTo(-18,0);c.quadraticCurveTo(-16,-30,-11,-46);c.quadraticCurveTo(0,-80,11,-46);c.quadraticCurveTo(16,-30,18,0);c.fill();if(flick){c.fillStyle='rgba(255,150,60,'+(.35*flick)+')';c.beginPath();c.moveTo(-11,-46);c.quadraticCurveTo(-15,-28,-17,-2);c.lineTo(-14,-2);c.quadraticCurveTo(-12,-28,-9,-44);c.fill()}c.restore()}
+ function fr(ms){if(host.classList.contains('hid'))return;var t=ms/1000,W=cv.width,H=cv.height,k=H/540;mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+  var fl=.85+.15*Math.sin(t*9)+.08*Math.sin(t*23);
+  if(V=='A'||V=='C'){
+   var sk=c.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#04050c');sk.addColorStop(.55,V=='C'?'#1a0c10':'#110b14');sk.addColorStop(1,V=='C'?'#2a120a':'#1a110b');c.fillStyle=sk;c.fillRect(0,0,W,H);
+   STARS.forEach(function(s){var a=.25+.35*(.5+.5*Math.sin(t*1.3+s[3]));c.fillStyle='rgba(225,225,255,'+a+')';c.fillRect(s[0]*W-mx*8*k,s[1]*H,s[2]*k,s[2]*k)});
+   var sh=(t%9)/9;if(sh<.08){var p=sh/.08,sx0=W*(.2+.5*hash(Math.floor(t/9))),sy0=H*.08;c.strokeStyle='rgba(255,255,255,'+(1-p)*.8+')';c.lineWidth=1.4*k;c.beginPath();c.moveTo(sx0+p*220*k,sy0+p*80*k);c.lineTo(sx0+p*220*k-50*k,sy0+p*80*k-18*k);c.stroke()}
+   var MX=W*(V=='C'?.86:.78)-mx*14*k,MY=H*.2;G(MX,MY,140*k,'200,210,255',.12);c.fillStyle='#d8dcef';c.beginPath();c.arc(MX,MY,26*k,0,7);c.fill();c.fillStyle='rgba(10,8,16,.18)';c.beginPath();c.arc(MX+8*k,MY-4*k,22*k,0,7);c.fill();
+   for(var i=0;i<3;i++){var cx=((t*.012+i*.37)%1.3-.15)*W;c.fillStyle='rgba(20,16,26,.55)';c.beginPath();c.ellipse(cx,MY+(i-1)*24*k,160*k,14*k,0,0,7);c.fill()}
+   ridge(1.2,300,90,'#120d16',t*6+mx*40,W,H,k);fog(300,.06,.006,t,W,k);ridge(2.7,350,70,'#0c080d',t*12+mx*80,W,H,k);
+   if(V=='C'){/* 멀리 불타는 성 */var cx2=W*.62-mx*60*k,cy2=318*k;G(cx2,cy2,170*k,'255,90,30',.28*fl);c.fillStyle='#0a0607';[[-40,-60,14],[-18,-90,16],[6,-70,12],[26,-110,18],[52,-56,12]].forEach(function(q){c.fillRect(cx2+q[0]*k,cy2+q[1]*k,q[2]*k,-q[1]*k);c.beginPath();c.moveTo(cx2+q[0]*k-3*k,cy2+q[1]*k);c.lineTo(cx2+(q[0]+q[2]/2)*k,cy2+(q[1]-22)*k);c.lineTo(cx2+(q[0]+q[2]+3)*k,cy2+q[1]*k);c.fill()});
+    for(var i=0;i<6;i++){var u=(t*.06+i/6)%1;c.fillStyle='rgba(40,30,30,'+(.35*(1-u))+')';c.beginPath();c.arc(cx2+(i-3)*12*k+u*60*k,cy2-110*k-u*160*k,(18+u*50)*k,0,7);c.fill()}}
+   fog(380,.07,.01,t+3,W,k);
+   c.fillStyle='#070506';c.beginPath();c.moveTo(0,H);c.lineTo(0,420*k);c.quadraticCurveTo(W*.3,395*k,W*.55,410*k);c.quadraticCurveTo(W*.8,425*k,W,400*k);c.lineTo(W,H);c.fill();
+   if(V=='A'){var fx=W>900*dpr?W*.7:W*.5,fy=440*k;fx-=mx*30*k;
+    G(fx,fy-30*k,340*k*fl,'255,120,40',.3);
+    for(var i=0;i<8;i++){var u=(t*.08+i/8)%1;c.fillStyle='rgba(60,50,55,'+(.22*(1-u))+')';c.beginPath();c.arc(fx+Math.sin(t*.7+i)*14*k+u*40*k,fy-70*k-u*260*k,(10+u*42)*k,0,7);c.fill()}
+    [[-150,8,1,1],[150,14,1.08,-1],[-86,48,.92,1],[92,52,.96,-1]].forEach(function(p){hooded(fx+p[0]*k,fy+p[1]*k,p[2]*k,'#060405',fl)});
+    c.save();c.translate(fx,fy);c.scale(k,k);c.fillStyle='#2a1a10';c.fillRect(-28,-3,56,8);var f=Math.sin(t*8)*.1;
+    [[1,'#c2410c',30,84],[.8,'#ff7a2a',24,70],[.55,'#ffd06a',13,44]].forEach(function(L,j){c.fillStyle=L[1];c.beginPath();c.moveTo(-L[2],0);c.bezierCurveTo(-L[2]*.6,-L[3]*.5,-6+Math.sin(t*7+j)*4,-L[3]*.8,Math.sin(t*5+j)*5,-L[3]*fl);c.bezierCurveTo(6+Math.sin(t*6+j)*4,-L[3]*.7,L[2]*.6,-L[3]*.4,L[2],0);c.fill()});
+    EMB.forEach(function(e,i){var q=(t*(.18+e[2]*.2)+e[0])%1;var x=Math.sin(q*6+i)*30*(1+q)+ (e[1]-.5)*40+q*50*Math.sin(t*.3);c.fillStyle='rgba(255,'+(150+e[2]*80|0)+',60,'+(1-q)+')';c.beginPath();c.arc(x,-50-q*420,1.6*(1-q*.5),0,7);c.fill()});c.restore()}
+   if(V=='C'){/* 절벽 위 사냥꾼 */var hx=W*.66-mx*90*k,hy=430*k,wd=Math.sin(t*1.6)*4;c.save();c.translate(hx,hy);c.scale(1.5*k,1.5*k);c.fillStyle='#050304';
+    c.beginPath();c.moveTo(-10,0);c.quadraticCurveTo(-12,-28,-8,-46);c.quadraticCurveTo(0,-66,8,-46);c.quadraticCurveTo(10,-30,9,-8);c.quadraticCurveTo(18+wd,-14,30+wd*1.6,-6);c.quadraticCurveTo(18+wd,-2,10,0);c.fill();
+    c.strokeStyle='#050304';c.lineWidth=2.2;c.beginPath();c.moveTo(-12,4);c.lineTo(-17,-58);c.stroke();var gl=.6+.4*Math.sin(t*2.4);G(-17,-60,16,'120,190,255',.5*gl);c.fillStyle='rgba(200,235,255,'+gl+')';c.beginPath();c.arc(-17,-60,2.2,0,7);c.fill();
+    c.fillStyle='rgba(150,220,255,'+(.7+.3*Math.sin(t*1.3))+')';c.fillRect(-2,-50,1.6,1.2);c.fillRect(2.4,-50,1.6,1.2);c.restore();
+    ASH.forEach(function(a){var q=(t*(.04+a[2]*.05)+a[1])%1;var x=(a[0]*W+q*120*k-mx*20*k)%W,y=q*H;c.fillStyle='rgba(255,'+(120+a[2]*90|0)+',70,'+(.55*Math.sin(q*3.14))+')';c.fillRect(x,y,1.8*k,1.8*k)})}
+  }
+  if(V=='B'){/* 지하성당 차원문 */
+   c.fillStyle='#07050a';c.fillRect(0,0,W,H);var px=W>900*dpr?W*.68:W*.5,py=H*.5;px-=mx*20*k;
+   for(var i=0;i<9;i++){var x=W*(i/8),d0=Math.abs(i-4)/4;c.fillStyle='rgba(28,20,30,'+(.9-d0*.4)+')';c.fillRect(x-30*k,0,60*k*(1-d0*.5),H)}
+   G(px,py,320*k,'140,60,220',.22+.05*Math.sin(t*1.2));
+   c.save();c.translate(px,py);c.scale(k,k);c.save();c.beginPath();c.moveTo(-96,190);c.lineTo(-96,-82);c.quadraticCurveTo(0,-196,96,-82);c.lineTo(96,190);c.closePath();c.clip();var ig=c.createRadialGradient(0,0,0,0,0,200);ig.addColorStop(0,'rgba(230,200,255,.55)');ig.addColorStop(.35,'rgba(120,50,200,.45)');ig.addColorStop(1,'rgba(20,8,40,.9)');c.fillStyle=ig;c.fillRect(-100,-200,200,400);for(var r=0;r<5;r++){c.save();c.rotate(t*(.25+r*.08)*(r%2?-1:1));c.strokeStyle='rgba('+(160+r*15)+','+(80+r*20)+',255,'+(.5-r*.07)+')';c.lineWidth=5-r*.7;c.beginPath();for(var a=0;a<12.56;a+=.08){var rr=10+a*8+r*5;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*1.3)}c.stroke();c.restore()}c.restore();
+   c.fillStyle='#0c0810';c.beginPath();c.moveTo(-120,190);c.lineTo(-120,-90);c.quadraticCurveTo(0,-230,120,-90);c.lineTo(120,190);c.lineTo(96,190);c.lineTo(96,-82);c.quadraticCurveTo(0,-196,-96,-82);c.lineTo(-96,190);c.fill();
+   c.font='bold 16px serif';c.fillStyle='rgba(200,140,255,'+(.4+.3*Math.sin(t*2))+')';for(var i=0;i<9;i++){var a=-2.6+i*.65;c.fillText('ᛟᛉᛊᛏᛞᛜᛗᚻᛝ'[i],Math.cos(a)*108-5,Math.sin(a)*130-30)}c.restore();
+   EMB.forEach(function(e,i){var q=(t*(.1+e[2]*.12)+e[0])%1;var a=e[1]*6.28+t*.2,rr=(1-q)*280*k;c.fillStyle='rgba(200,150,255,'+q*.8+')';c.fillRect(px+Math.cos(a)*rr,py+Math.sin(a)*rr*1.2,1.8*k,1.8*k)});
+   fog(470,.08,.008,t,W,k,'90,60,120');
+   c.fillStyle='#030204';c.fillRect(0,H-40*k,W,40*k)}
+  var vg=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+  requestAnimationFrame(fr)}requestAnimationFrame(fr)}
+
 var FB_CONFIG={apiKey:"AIzaSyAIAG_yjEdqU4eqeaN6zqhFyND0M4aoKqc",authDomain:"dark-hunter-93aaa.firebaseapp.com",projectId:"dark-hunter-93aaa",storageBucket:"dark-hunter-93aaa.firebasestorage.app",messagingSenderId:"498044062268",appId:"1:498044062268:web:4ace40c68f0c3e2e175139"};
 var FB_DOMAIN='darkhunter.game';
 (function(){
@@ -2694,7 +2745,7 @@ var FB_DOMAIN='darkhunter.game';
  +'<div class="row"><button type="submit" class="pri" id="lgin">로그인</button><button type="button" class="sec" id="lgup">회원가입</button></div>'
  +'<div class="msg" id="lgm"></div><button type="button" class="gst" id="lgf" style="display:block;margin:8px auto 0;color:#c9a13a">비밀번호를 잊으셨나요?</button><button type="button" class="gst" id="lgg">로그인 없이 이 PC에서만 플레이</button><div class="ft">아이디와 비밀번호는 Firebase 인증으로 안전하게 처리됩니다</div></form>';
  document.body.appendChild(w);
- var bg=document.createElement('canvas');bg.id='lgbg';w.insertBefore(bg,w.firstChild);lgScene(bg,w);
+ var bg=document.createElement('canvas');bg.id='lgbg';w.insertBefore(bg,w.firstChild);lgScene2(bg,w,'C');
  var $m=function(t,ok){var e=document.getElementById('lgm');e.textContent=t||'';e.className='msg'+(ok?' ok':'')};
  var busy=0;function setBusy(b){busy=b;['lgin','lgup','lgg','lgf'].forEach(function(i){document.getElementById(i).disabled=b})}
  var ERR={'auth/invalid-credential':'아이디 또는 비밀번호가 맞지 않습니다','auth/wrong-password':'아이디 또는 비밀번호가 맞지 않습니다','auth/user-not-found':'없는 아이디입니다','auth/email-already-in-use':'이미 사용 중인 아이디입니다','auth/weak-password':'비밀번호는 6자 이상이어야 합니다','auth/too-many-requests':'시도가 너무 많습니다. 잠시 후 다시 해주세요','auth/invalid-email':'이메일 형식이 올바르지 않습니다','auth/requires-recent-login':'보안을 위해 다시 로그인한 뒤 시도해 주세요','auth/missing-email':'이메일을 입력해 주세요','auth/network-request-failed':'서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요'};
