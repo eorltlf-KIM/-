@@ -1900,9 +1900,10 @@ function townDeco(L){
  var _na=npcArt;npcArt=function(n,X,Y){if(n.id=='stash'){var c=ctx,hv=npcAt(mx,my)===n,op=hv?3:0;c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(X,Y,24,7,0,0,7);c.fill();npcGlow(X,Y-14,30,'255,210,90',hv?.25:.12);
   c.fillStyle='#5a3a1a';c.fillRect(X-18,Y-24,36,22);c.strokeStyle='#c9a13a';c.lineWidth=2;c.strokeRect(X-18,Y-24,36,22);c.fillStyle='#6a4a24';c.fillRect(X-20,Y-34-op,40,11);c.strokeRect(X-20,Y-34-op,40,11);
   c.fillStyle='#c9a13a';c.fillRect(X-10,Y-24,3,22);c.fillRect(X+7,Y-24,3,22);c.fillStyle='#ffd94a';c.fillRect(X-3,Y-26,6,8);c.fillStyle='#3a2410';c.fillRect(X-1,Y-23,2,3);return 1}return _na(n,X,Y)};
- function sHTML(){var h='<p style="margin:2px 0 6px;opacity:.8">아이템을 클릭하면 창고 ↔ 가방으로 옮겨집니다.</p><b>창고 '+P.stash.length+'/'+SMAX+'</b><div class="grid stg" style="margin:6px 0 10px">';for(var i=0;i<SMAX;i++)h+=cell(P.stash[i],'st',i);h+='</div><b>내 가방 '+P.inv.length+'/24</b><div class="grid stg" style="margin-top:6px">';for(var j=0;j<24;j++)h+=cell(P.inv[j],'si',j);return h+'</div>'}
- var _rn=renderNpc;renderNpc=function(){var n=curNpc;if(n&&n.id=='stash'){$('npc').innerHTML='<h3>📦 창고<span class=x onclick="closeNpc()">✕</span></h3>'+sHTML();return}return _rn.apply(this,arguments)};
+ function sHTML(){var h='<p style="margin:2px 0 6px;opacity:.8">오른쪽 가방의 아이템을 <b>끌어다 놓거나 더블클릭</b>하면 창고에 넣어져요 · 창고 아이템을 클릭하면 가방으로 꺼내져요</p><b>창고 '+P.stash.length+'/'+SMAX+'</b><div class="grid stg" style="margin:6px 0 4px">';for(var i=0;i<SMAX;i++)h+=cell(P.stash[i],'st',i);return h+'</div>'}
+ var _rn=renderNpc;renderNpc=function(){var n=curNpc;if(n&&n.id=='stash'){$('npc').innerHTML='<h3>📦 창고<span class=x onclick="closeNpc()">✕</span></h3>'+sHTML();$('npc').classList.add('stw');if($('inv').classList.contains('hid')){window.__stInv=1;['tree','pet','gacha'].forEach(function(q){$(q).classList.add('hid')});INVT='eq';$('inv').classList.remove('hid');renderInv()}return}$('npc').classList.remove('stw');return _rn.apply(this,arguments)};
  var _nt=npcTipHTML;npcTipHTML=function(c){var k=c.dataset.s,i=+c.dataset.i;if(k=='st'){var it=P.stash[i];return it?tipHTML(it)+'<span style="color:#9fd">클릭: 가방으로 꺼내기</span>':''}if(k=='si'){var it2=P.inv[i];return it2?tipHTML(it2)+'<span style="color:#9fd">클릭: 창고에 넣기</span>':''}return _nt(c)};
+ window.stashMv=function(k,i){return mv(k,i)};
  function mv(k,i){if(k=='si'){var it=P.inv[i];if(!it)return;if(P.stash.length>=SMAX)return toast('창고가 가득 찼습니다','#f66');P.inv.splice(i,1);P.stash.push(it)}else{var it2=P.stash[i];if(!it2)return;if(P.inv.length>=24)return toast('가방이 가득 찼습니다','#f66');P.stash.splice(i,1);P.inv.push(it2)}try{sfx('pick')}catch(e){}$('tip').style.display='none';renderNpc();try{renderInv()}catch(e){}try{saveGame()}catch(e){}}
  $('npc').addEventListener('click',function(e){var c=e.target.closest('.cell');if(!c||!curNpc||curNpc.id!='stash')return;var k=c.dataset.s;if(k!='st'&&k!='si')return;e.stopImmediatePropagation();var i=+c.dataset.i,h=npcTipHTML(c);if(!h)return;var fn=function(){mv(k,i)};if(IS_TOUCH&&typeof tapAct=='function')tapAct(k+':'+i,h,fn);else fn()},true);
 })();
@@ -3474,6 +3475,15 @@ arriveFx=function(){var hit=0,L=.6;window.__hidePl=1;setTimeout(function(){windo
    c.fillStyle='rgba(255,255,255,'+.85*fd+')';c.fillRect(X-1,top+(head-top)*.25,2,(head-top)*.75);
    if(e>=.1){var q=Math.min(1,(e-.1)/.4),gr=c.createRadialGradient(X,Y,0,X,Y,34+q*26);gr.addColorStop(0,'rgba(220,235,255,'+.45*(1-q)+')');gr.addColorStop(1,'rgba(220,235,255,0)');c.fillStyle=gr;c.save();c.translate(X,Y);c.scale(1,.42);c.beginPath();c.arc(0,0,34+q*26,0,7);c.fill();c.restore()}
   }catch(_){}c.restore()}})};
+
+/* ===== 창고: 인벤토리에서 바로 넣기 ===== */
+(function(){var st=document.createElement('style');st.textContent='#npc.stw{left:calc((100% - var(--rpw,414px)) / 2)!important;transform:translateX(-50%)!important;right:auto!important}';document.head.appendChild(st);
+ function stOpen(){return typeof curNpc!='undefined'&&curNpc&&curNpc.id=='stash'&&!$('npc').classList.contains('hid')}
+ var dn=null;$('inv').addEventListener('pointerdown',function(e){if(e.button||!stOpen())return;var c=e.target.closest&&e.target.closest('.cell');if(!c||c.dataset.s!='inv')return;dn={i:+c.dataset.i,x:e.clientX,y:e.clientY}});
+ addEventListener('pointerup',function(e){var d=dn;dn=null;if(!d||!stOpen())return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest('#npc'))stashMv('si',d.i)});
+ $('inv').addEventListener('dblclick',function(e){if(!stOpen())return;var c=e.target.closest&&e.target.closest('.cell');if(!c||c.dataset.s!='inv')return;e.stopImmediatePropagation();stashMv('si',+c.dataset.i)},true);
+ var _cn=closeNpc;closeNpc=function(){var was=stOpen();var r=_cn.apply(this,arguments);$('npc').classList.remove('stw');if(was&&window.__stInv)$('inv').classList.add('hid');window.__stInv=0;return r};
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
