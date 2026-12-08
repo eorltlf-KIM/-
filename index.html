@@ -1354,6 +1354,8 @@ var RUNES=[
  {id:'wither',sk:'b2',n:'쇠약의 룬',e:'🥀',d:g=>`저주 지속 피해 +${Math.round(40*g)}%, 저주받은 적 이동속도 대폭 감소`},
  {id:'legion',sk:'s1',n:'군단의 룬',e:'⚔',d:g=>`해골 전사 +${g>=2.5?2:1}기 추가 소환`},
  {id:'boneburst',sk:'s1',n:'뼈 폭발의 룬',e:'🦴',d:g=>`해골이 사라질 때 폭발해 주변에 기본공격의 ${Math.round(150*g)}% 피해`},
+ {id:'overload',sk:'m6',n:'과부하의 룬',e:'⚡',d:g=>`튕기는 횟수 +1, 마지막에 맞은 적 자리에서 번개 폭발 (반경 120, 기본공격의 ${Math.round(60*g)}% 피해)`},
+ {id:'conduct',sk:'m6',n:'전도의 룬',e:'🔗',d:g=>`번개가 이미 맞은 적에게도 다시 튕길 수 있음 (다시 맞으면 피해 50%) · 튕기는 거리 +${Math.round(40*g)}`},
  {id:'echo',sk:'s2',n:'메아리의 룬',e:'🔔',d:g=>`0.8초 뒤 같은 자리에서 한 번 더 폭발 (피해 ${Math.round(50*g)}%)`},
  {id:'siphon',sk:'s2',n:'흡혼의 룬',e:'💚',d:g=>`맞은 적 1마리당 최대 생명력·마나의 ${(1*g).toFixed(1)}% 회복`}];
 var RBY={};for(const r of RUNES)RBY[r.id]=r;
@@ -1364,7 +1366,7 @@ function addRune(id,g,n){P.runes=P.runes||{};const a=P.runes[id]||(P.runes[id]=[
 function rCnt(id,g){return(P.runes&&P.runes[id]&&P.runes[id][g-1])||0}
 function rollRuneG(){const r=Math.random();return r<.02?3:r<.15?2:1}
 function freeze(e,dur){if(e.boss||e.dead)return;dur*=e.el?.5:1;e.stun=Math.max(e.stun||0,dur);e.frz=Math.max(e.frz||0,dur)}
-function rSkills(){const a=['m1','m2','m3','m5'];if(P.job&&JOBS&&JOBS[P.job])for(const n of JOBS[P.job].nodes)a.push(n.id);return a}
+function rSkills(){const a=['m1','m2','m3','m5','m6'];if(P.job&&JOBS&&JOBS[P.job])for(const n of JOBS[P.job].nodes)a.push(n.id);return a}
 function skName(id){for(const k in TREE)for(const n of TREE[k].nodes)if(n.id==id)return n.n;for(const j in JOBS)for(const n of JOBS[j].nodes)if(n.id==id)return n.n;return id}
 function skCls(id){return id[0]=='m'?'staff':'j'}
 /* ---- 스킬 후킹 ---- */
@@ -2820,9 +2822,12 @@ function arriveFx(){var hit=0,L=1.15;window.__hidePl=1;setTimeout(function(){win
  SK.m6=function(r){var hops=r+2,mx_=mwx(),my_=mwy(),alive=mon.filter(function(m){return !m.dead&&!(m.alt&&m.hp<=0)});
   var first=null,bd=1e9;alive.forEach(function(m){var dp=hyp(m.x-P.x,m.y-P.y);if(dp>520)return;var dc=hyp(m.x-mx_,m.y-my_);if(dc<bd){bd=dc;first=m}});
   if(!first){toast('주변에 적이 없습니다','#9cf');P.cd[5]=0;P.mp+=mpC(TREE.staff.nodes[3]);return}
-  var T=[first],cur=first;for(var h=1;h<=hops;h++){var nx=null,nd=1e9;alive.forEach(function(m){if(T.indexOf(m)>=0)return;var d=hyp(m.x-cur.x,m.y-cur.y);if(d<260&&d<nd){nd=d;nx=m}});if(!nx)break;T.push(nx);cur=nx}
+  var gO=rG('m6','overload'),gC=rG('m6','conduct');if(gO)hops++;var T=[first],cur=first;for(var h=1;h<=hops;h++){var nx=null,nd=1e9;alive.forEach(function(m){if(m===cur)return;var rep=T.indexOf(m)>=0;if(rep&&!gC)return;var d=hyp(m.x-cur.x,m.y-cur.y)+(rep?200:0),rg=260+40*gC;if(d<rg+(rep?200:0)&&d<nd){nd=d;nx=m}});if(!nx)break;T.push(nx);cur=nx}
   chainFx(T);var base=1.6+(r-1)*.3;if(typeof sfx=='function'){try{sfx('eqW')}catch(_){}}
-  T.forEach(function(m,i){setTimeout(function(){if(m.dead)return;dmg(m,base*Math.pow(.85,i),10);if(!m.boss)m.stun=Math.max(m.stun||0,.3)},i*70)})};
+  var seen=[];T.forEach(function(m,i){var rep=seen.indexOf(m)>=0;seen.push(m);setTimeout(function(){if(m.dead)return;dmg(m,base*Math.pow(.85,i)*(rep?.5:1),10);if(!m.boss)m.stun=Math.max(m.stun||0,.3)},i*70)});
+  if(gO){var L_=T[T.length-1],lx=L_.x,ly=L_.y;setTimeout(function(){if(!L_.dead){lx=L_.x;ly=L_.y}for(var q=0;q<mon.length;q++){var e=mon[q];if(!e.dead&&hyp(e.x-lx,e.y-ly)<120+e.r)dmg(e,.6*gO,30)}
+   sfxs(lx,ly,.55,function(k,X,Y){ctx.globalCompositeOperation='lighter';var a=1-k;bGl(ctx,X,Y-10,70*(.5+k*.6),'150,200,255',.75*a);ctx.strokeStyle='rgba(190,225,255,'+(.8*a)+')';ctx.lineWidth=2*a+.5;ctx.beginPath();ctx.ellipse(X,Y,120*Math.min(1,k*2.2),60*Math.min(1,k*2.2),0,0,6.283);ctx.stroke();
+    for(var j=0;j<7;j++){var an=j*.9+1.3,rr=110*Math.min(1,k*2.5);var p=bPath(X,Y-12,X+Math.cos(an)*rr,Y+Math.sin(an)*rr*.5,6,12,j*13+7);bStroke(ctx,p,1,1.4,'rgba(200,232,255,'+a+')',6)}})},T.length*70+40)}};
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
