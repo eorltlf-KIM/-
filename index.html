@@ -273,7 +273,7 @@ const PETS=[
 {id:0,t:0,e:'🦊',n:'불꽃여우 카이',trait:'장난꾸러기 사냥꾼',desc:'겁 없이 적에게 먼저 달려드는 개구쟁이. 꼬리 끝에서 꺼지지 않는 불꽃이 타오른다. 주인 주위를 쉬지 않고 뛰어다닌다.',ab:'fire',sty:'orbit',st:[['dmgp',9],['crit',4],['aspd',6]],q:{idle:['심심해~ 빨리 사냥하자!','킁킁, 적 냄새가 나!','내 꼬리 멋지지?'],cast:['이거나 먹어라!','불꽃 간다~!','헤헷, 명중!'],hurt:['앗! 괜찮아?!']}},
 {id:1,t:1,e:'🐢',n:'이끼거북 모모',trait:'느긋한 수호자',desc:'등껍질에 이끼와 작은 꽃이 핀 늙은 거북. 서두르는 법이 없지만 주인이 위험할 때만큼은 누구보다 먼저 방패가 되어 준다.',ab:'shell',sty:'slow',st:[['hpp',10],['def',14],['hpr',2]],q:{idle:['천천히… 천천히 가세…','오늘도 평화롭구먼.','쉬엄쉬엄 하게나.'],cast:['내 등 뒤로 오게!','걱정 말게나.'],hurt:['허허, 아프구먼…']}},
 {id:2,t:2,e:'🦉',n:'별빛 올빼미 루나',trait:'지혜로운 점성술사',desc:'밤하늘의 별을 읽는 올빼미. 주인의 머리 위를 맴돌며 별빛을 모아 적에게 떨어뜨리고, 지친 마력을 채워 준다.',ab:'star',sty:'hover',st:[['mpr',2.5],['mp',25],['dmgp',6]],q:{idle:['별들이 말하고 있어…','마력의 흐름이 좋군요.','호오, 흥미로운 밤이네요.'],cast:['별이여, 내려라!','운명은 정해졌어요.'],hurt:['주인님, 조심하세요!']}},
-{id:3,t:3,e:'🐺',n:'서리늑대 피엔',trait:'충성스러운 전사',desc:'설원에서 온 과묵한 늑대. 말은 적지만 언제나 주인의 곁을 지키며, 신호가 떨어지면 적진을 관통해 달린다.',ab:'rush',sty:'side',st:[['ms',10],['aspd',7],['ls',3]],q:{idle:['…주인, 곁에 있다.','으르릉…','앞장서겠다.'],cast:['돌격!','내가 길을 연다.'],hurt:['…크르릉!']}},
+{id:3,t:3,e:'🐺',n:'서리늑대 피엔',trait:'충성스러운 전사',desc:'설원에서 온 과묵한 늑대. 말은 적지만 언제나 주인의 곁을 지키며, 신호가 떨어지면 적진을 관통해 달린다.',ab:'rush',sty:'side',st:[['ms',10],['aspd',7],['ls',1]],q:{idle:['…주인, 곁에 있다.','으르릉…','앞장서겠다.'],cast:['돌격!','내가 길을 연다.'],hurt:['…크르릉!']}},
 {id:4,t:4,e:'🐲',n:'보물용 드라고',trait:'탐욕스러운 보물 수집가',desc:'아직 어린 황금빛 용. 반짝이는 건 뭐든 모으고 싶어 한다. 황금 브레스에 맞은 적은 반드시 금화를 떨어뜨린다고 믿는다.',ab:'breath',sty:'circle',st:[['gf',20],['mf',15],['dmgp',8]],q:{idle:['금화다! …아니네.','내 보물 어딨지?','반짝반짝~ 갖고 싶다!'],cast:['황금 브레스~!','다 내 거야!'],hurt:['내 비늘이 상했잖아!']}}];
 const GEMP=.15,PW=[1,1,1,1,1],PREF=[3,3,3,3,3];
 const AB={fire:{n:'불꽃 연사',cd:3.5,d:(lv,w)=>`가장 가까운 적에게 불꽃 ${2+(lv>>1)}발 연사 (각 공격력의 ${Math.round(w*90)}%, 폭발 범위)`},
@@ -1644,11 +1644,11 @@ renderPet=function(){var g=Math.min(P.gems,5),on=P.sumT>0,pe=P.petEq;
   :'<div class="pgb'+(g>=5?' full':'')+'" onclick="castSummon()"><span>💎</span><div class=pgs>'+[0,1,2,3,4].map(function(i){return '<i'+(i<g?' class=f':'')+'></i>'}).join('')+'</div><b>'+P.gems+'/5</b></div>';
  var h='<h3>🐾 소환 <span class=phq data-tp="help">?</span><span class=x onclick="tog(\'pet\')">✕</span></h3>'+bar+'<div class=pls>';
  PETS.forEach(function(p,i){var sel=pe==p.id,L=sel&&on?(P.pets[p.id]||1):1,col=PT[p.t].c;
-  h+='<div class="prw'+(sel?' sel':'')+'" data-tp="'+p.id+'" onclick="petPick('+p.id+')"><img src="'+petIcon(p.id,48)+'"><div class=pif><div><b style="color:'+col+'">'+p.n+'</b> <small>'+PROLE[i]+'</small>'+(sel&&on?' <small style="color:'+GR[P.sumG||0].c+'">· '+GR[P.sumG||0].n+'</small>':'')+'</div><div class=pss>'+p.st.map(function(q){return PSM[q[0]][0]+' +'+petVal(q[1],L)+PSM[q[0]][1]}).join(' · ')+'</div></div>'+(sel?'<b class=pck>✓ 선택</b>':'')+'</div>'});
- h+='</div><div class=pft>'+(on?'소환 중에는 다른 소환수를 고를 수 없습니다':'클릭하면 선택 · 마우스를 올리면 스킬 정보')+'</div>';
+  h+='<div class="prw'+(sel?' sel':'')+'" data-tp="'+p.id+'" onclick="petPick('+p.id+')"><img src="'+petIcon(p.id,48)+'"><div class=pif><div><b style="color:'+col+'">'+p.n+'</b> <small>'+PROLE[i]+'</small>'+(sel&&on?' <small style="color:'+GR[P.sumG||0].c+'">· '+GR[P.sumG||0].n+'</small>':'')+'</div><div class=pss>'+p.st.map(function(q){return PSM[q[0]][0]+' +'+petVal(q[1],L)+PSM[q[0]][1]}).join(' · ')+'</div></div>'+(sel&&on?'<b class=pck>소환 중</b>':'')+'</div>'});
+ h+='</div><div class=pft>'+(on?'소환수는 영석이 깨어날 때 5종 중 무작위로 나와요':'소환수는 영석조각 5개가 모이면 5종 중 무작위로 소환돼요 · 마우스를 올리면 스킬 정보')+'</div>';
  $('pet').innerHTML=h;
  $('pet').querySelectorAll('[data-tp]').forEach(function(el){el.onmouseenter=function(){petTip(el)};el.onmouseleave=function(){var t=$('ptip');if(t)t.style.display='none'}})};
-function petPick(id){if(P.sumT>0||SM.t>=0){if(P.petEq!=id)toast('소환 중에는 다른 소환수를 선택할 수 없습니다','#fc6');return}P.petEq=P.petEq==id?null:id;recalc();renderPet();sumHud();sfx('ui')}
+function petPick(id){return toast('소환수는 무작위로 소환돼요','#9cf');if(P.sumT>0||SM.t>=0){if(P.petEq!=id)toast('소환 중에는 다른 소환수를 선택할 수 없습니다','#fc6');return}P.petEq=P.petEq==id?null:id;recalc();renderPet();sumHud();sfx('ui')}
 function petTip(el){var t=$('ptip');if(!t){t=document.createElement('div');t.id='ptip';document.body.appendChild(t)}var k=el.dataset.tp,h;
  if(k=='help')h='<b>영석조각 5개</b>가 모이면 사냥터에서 <b style="color:#9cf">자동 소환</b> · 3분 지속<br>고르지 않으면 무작위로 소환됩니다<br>등급: <b style="color:#ffa030">전설 10%</b> · <b style="color:#c86aff">영웅 15%</b> · <b style="color:#4aa8ff">희귀 20%</b> · <b style="color:#5ad85a">고급 25%</b> · 일반 30%<br>등급이 높을수록 강해집니다 (×1.0 ~ ×2.65)<br>영석조각: 정예 몬스터(15%) · 보스 처치';
  else{var p=PETS[+k],on=P.sumT>0&&P.petEq==p.id,L=on?(P.pets[p.id]||1):1,ab=AB[p.ab];h='<b style="color:#ffd94a">✦ '+ab.n+'</b> <span style="color:#7a6a50">· '+petCd(p,L).toFixed(1)+'초</span><br>'+ab.d(L,petPw(p,L))+'<div class=ptq>“'+p.trait+'” — '+p.desc+'</div>'}
@@ -3536,6 +3536,12 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   if(it.scr){it.ty=='sheet'?openSheetTab():it.ty=='mbox'?openMBox():recall();return}
   var old=P.eq[it.slot];P.eq[it.slot]=it;if(old)P.inv[i]=old;else P.inv.splice(i,1);recalc();buildBar();renderInv();$('tip').style.display='none';toast(it.name+' 장착',RAR[it.rar].c);try{saveGame()}catch(_){}});
 })();
+
+/* ===== 소환수 무작위 소환 ===== */
+(function(){var _cs=castSummon;castSummon=function(auto){if(P.sumT<=0&&SM.t<0&&!P.dead&&P.zone!='town'&&P.gems>=5)P.petEq=RI(0,PETS.length-1);return _cs.apply(this,arguments)};
+ var _ds=dismissSummon;dismissSummon=function(){if(P.petEq==null){P.sumT=0;return}var r=_ds.apply(this,arguments);P.petEq=null;try{sumHud();if(!$('pet').classList.contains('hid'))renderPet()}catch(_){}return r};
+ if(P.sumT<=0)P.petEq=null;
+ setTimeout(function(){if(P.sumT<=0&&SM.t<0){P.petEq=null;try{recalc();sumHud()}catch(_){}}},800);})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
