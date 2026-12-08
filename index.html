@@ -1472,7 +1472,7 @@ function enCost(it){return Math.round(Math.max(1,it.il)*20*Math.pow(1.45,it.en||
 function rfCost(it){return Math.round(Math.max(1,it.il)*[40,60,90,120,180][it.rar]*Math.pow(1.5,it.rf||0))}
 function smItem(){return SMSEL.s=='fq'?P.eq[SMSEL.k]:SMSEL.s=='fb'?P.inv[+SMSEL.k]:null}
 function smAfter(it){if(Object.values(P.eq).includes(it)){recalc();buildBar()}renderNpc();if(!$('inv').classList.contains('hid'))renderInv();try{saveGame()}catch(e){}}
-function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비싸지고 어려워지지. 실패해도 장비가 부서지진 않네."':'"마음에 안 드는 옵션 하나를 골라 보게. 새로 벼려 주지."'}</p>`;let pk=`<b>장착 중</b><div class=grid style="margin:6px 0">`;
+function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비싸지고 어려워지지. 실패해도 장비가 부서지진 않네."':'"옵션은 그대로 두고 수치만 다시 벼려 주지. 운이 좋으면 최고치까지 오를 걸세."'}</p>`;let pk=`<b>장착 중</b><div class=grid style="margin:6px 0">`;
  for(const s of['weapon','armor','amulet','ring','boots','cloak'])pk+=cell(P.eq[s],'fq',s);pk+=`</div><b>가방 장비</b><div class=grid style="margin:6px 0">`;
  for(let i=0;i<24;i++){const it=P.inv[i];pk+=cell(it&&!it.scr?it:null,'fb',i)}pk+='</div>';
  pk=rfPick();h+=pk;pk='';const it=smItem();if(!it||it.scr)return h+`<div class=fbox style="color:#9a8a70;text-align:center;padding:26px 10px">⬆ 위에서 ${enh?'강화':'재련'}할 장비를 선택하세요</div>`+pk;
@@ -1480,7 +1480,7 @@ function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비�
  if(enh){const e=it.en||0;if(e>=15)h+=`<div style="color:#ffcf6a;margin-top:4px">최대 강화 단계입니다 ✦</div>`;else{const c=enCost(it),t=e+1,rt=ENR[e],bt=enBM(it)>1;
   h+=`<div class=row><span>강화 단계</span><b>+${e} → +${t}</b></div><div class=row><span>${bt?(it.slot=='weapon'?'무기 피해':'방어력'):'옵션 수치'}</span><b>+${e*(bt?2:1)}% → +${t*(bt?2:1)}%</b></div><div class=row><span>성공 확률</span><b style="color:${rt>=70?'#8f8':rt>=35?'#fd6':'#f86'}">${rt}%</b></div><div class=row><span>실패 시</span><b>${t<=6?'골드만 소모':'1단계 하락'}</b></div>
   <button class="nb fbtn" onclick="doEnh()" ${FBUSY?'disabled style="opacity:.5"':''} ${P.gold<c?'style="opacity:.5"':''}><div style="font-size:15px;text-align:center">⚒ 강화하기</div><div style="font-size:12px;margin-top:3px;color:#d8c8a0;text-align:center">소모 <b style="color:#ffd94a">${c.toLocaleString()}G</b> <span style="color:${P.gold<c?'#ff7a6a':'#9a8a70'}">(보유 ${P.gold.toLocaleString()}G)</span></div></button>${P.gold<c?'<div style="color:#ff7a6a;font-size:12px;text-align:center;margin-top:4px">골드가 '+(c-P.gold).toLocaleString()+'G 부족합니다</div>':''}`}}
- else{const ks=afOrd(it);if(!ks.length)h+=`<div style="color:#9a8a70;margin-top:4px">재련할 옵션이 없습니다 (일반 등급)</div>`;else{const c=rfCost(it);h+=`<div style="color:#9a8a70;margin:4px 0">다시 뽑을 옵션을 고르세요 · 재련 ${it.rf||0}회</div>`;
+ else{const ks=afOrd(it);if(!ks.length)h+=`<div style="color:#9a8a70;margin-top:4px">재련할 옵션이 없습니다 (일반 등급)</div>`;else{const c=rfCost(it);h+=`<div style="color:#9a8a70;margin:4px 0">수치를 다시 뽑을 옵션을 고르세요 · 옵션 종류는 바뀌지 않아요 · 재련 ${it.rf||0}회</div>`;
   for(const k of ks){const ps=AF[k][2]=='/초';h+=`<button class="nb rfb" data-k="${k}" onclick="doRef('${k}')" ${P.gold<c?'style="opacity:.5"':''}><span class=rfv>${AF[k][0]} +${it.st[k]}${ps?'/초':AF[k][2]}</span><span style="color:#ffd94a">${c.toLocaleString()}G</span></button>`}h+=`<div style="font-size:12px;text-align:right;color:${P.gold<c?'#ff7a6a':'#9a8a70'};margin-top:4px">보유 ${P.gold.toLocaleString()}G</div>`}}
  return h+'</div>'+pk}
 var FBUSY=false;
@@ -3500,6 +3500,23 @@ arriveFx=function(){var hit=0,L=.6;window.__hidePl=1;setTimeout(function(){windo
 })();
 
 (function(){var st=document.createElement('style');st.textContent='#npc .slrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;padding:8px 10px;border:1px solid #3a2c1c;border-radius:6px;background:#0f0b08}#npc .slh{font-size:12px;color:#a8946c;margin-top:3px}#npc .slh b{color:#e8d0a0;font-weight:normal}#npc .slb{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 14px;border:1px solid #8a6a2a;border-radius:5px;background:linear-gradient(#3a2a12,#1e150a);color:#ffe0a0;cursor:pointer;font-family:inherit;width:auto!important}#npc .slb:hover{border-color:#e0b040;background:linear-gradient(#4a3616,#261a0c)}#npc .slb .t{font-size:12.5px;font-weight:bold}#npc .slb .s{font-size:11px;color:#d9b24a}#npc .slb:disabled{opacity:.45;cursor:default}';document.head.appendChild(st)})();
+
+/* ===== 재련: 옵션은 유지, 수치만 다시 뽑기 (최대치면 중단) ===== */
+(function(){
+ window.rfRange=function(it,k){var sl=it.slot,il=it.il||1,rar=it.rar,b,lo,hi;
+  if(sl=='ring'||sl=='cloak'){b=AF[k][1]*Math.min(1+il*.02,3)*RAR[rar].m;lo=.8;hi=1.2}
+  else{b=AF[k][1]*(AF[k][2]=='%'?Math.min(1+il*.03,4):1+il*.12)*(rar==4?1.9:rar==3?1.4:1)*(rar>=2&&sl!='cloak'?.5:1)*(sl=='cloak'&&k=='ms'?.5:1);lo=.7;hi=1.3}
+  var mn=Math.max(1,Math.round(b*lo)),mx=Math.max(1,Math.round(b*hi)),cur=it.st[k];if(cur>mx)mx=cur;if(cur<mn)mn=cur;return [mn,mx]};
+ var LAST=null;
+ doRef=function(k){if(FBUSY)return;var it=smItem();if(!it||!it.st||it.st[k]==null)return;var rg=rfRange(it,k),cur=it.st[k];if(cur>=rg[1])return toast('이미 최대 수치입니다','#ffcf6a');var c=rfCost(it);if(P.gold<c)return toast('골드 부족 ('+c.toLocaleString()+'G 필요)','#f66');P.gold-=c;
+  var v=rg[0]+Math.floor(Math.random()*(rg[1]-rg[0]+1)),ps=AF[k][2]=='/초',u=ps?'/초':AF[k][2];FBUSY=true;var bt=document.querySelector('#npc .rfb[data-k="'+k+'"] .rfv'),n=0;
+  var step=function(){if(bt){bt.textContent=AF[k][0]+' +'+(rg[0]+Math.floor(Math.random()*(rg[1]-rg[0]+1)))+u;bt.style.color='#b8a888'}try{sfx('frf')}catch(_){}n++;if(n<12)setTimeout(step,40+n*8);else{it.st[k]=v;it.rf=(it.rf||0)+1;FBUSY=false;LAST={it:it,k:k,o:cur,v:v,t:performance.now()};smAfter(it);try{sfx('frfend')}catch(_){}var d=v-cur;toast('🔮 '+AF[k][0]+' +'+cur+u+' → +'+v+u+(d>0?' ▲'+d:d<0?' ▼'+(-d):' (변화 없음)')+(v>=rg[1]?' · 최대치!':''),d>0?'#8f8':d<0?'#f99':'#c9a0ff')}};step()};
+ function deco(){var it=smItem&&smItem();if(!it||!it.st)return;document.querySelectorAll('#npc .rfb[data-k]').forEach(function(b){var k=b.dataset.k;if(it.st[k]==null)return;var rg=rfRange(it,k),cur=it.st[k],mx=cur>=rg[1],v=b.querySelector('.rfv');if(!v||b.dataset.dc)return;b.dataset.dc=1;
+  var ex='<small style="color:#8a7a60;margin-left:6px">'+rg[0]+'~'+rg[1]+'</small>';if(LAST&&LAST.it===it&&LAST.k==k&&performance.now()-LAST.t<6000){var d=LAST.v-LAST.o;ex+=d>0?'<b style="color:#7f7;margin-left:6px">▲'+d+'</b>':d<0?'<b style="color:#f88;margin-left:6px">▼'+(-d)+'</b>':'<b style="color:#aaa;margin-left:6px">=</b>'}
+  if(mx){ex+='<b style="color:#ffcf6a;margin-left:6px">MAX</b>';b.disabled=true;b.style.opacity='.6';b.style.cursor='default';var g=b.querySelector('span:last-child');if(g&&g!==v)g.textContent='최대 수치'}
+  v.insertAdjacentHTML('beforeend',ex)})}
+ var _rn=renderNpc;renderNpc=function(){var r=_rn.apply(this,arguments);try{deco()}catch(e){}return r};
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
