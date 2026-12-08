@@ -1366,7 +1366,7 @@ function rSlots(){return P.job&&P.lvl>=60?2:1}
 function rG(sk,id){const a=P.rsl&&P.rsl[sk];if(!a)return 0;const f=a.find(q=>q.id==id);return f?GM[f.g]:0}
 function addRune(id,g,n){P.runes=P.runes||{};const a=P.runes[id]||(P.runes[id]=[0,0,0]);a[g-1]+=n||1}
 function rCnt(id,g){return(P.runes&&P.runes[id]&&P.runes[id][g-1])||0}
-function rollRuneG(){const r=Math.random();return r<.02?3:r<.15?2:1}
+function rollRuneG(lv){lv=lv||60;const t=lv>=60?[.007,.07]:lv>=40?[.004,.05]:[.002,.03];const r=Math.random();return r<t[0]?3:r<t[0]+t[1]?2:1}
 function freeze(e,dur){if(e.boss||e.dead)return;dur*=e.el?.5:1;e.stun=Math.max(e.stun||0,dur);e.frz=Math.max(e.frz||0,dur)}
 function rSkills(){const a=['m1','m2','m3','m5','m6','m7'];if(P.job&&JOBS&&JOBS[P.job])for(const n of JOBS[P.job].nodes)a.push(n.id);return a}
 function skName(id){for(const k in TREE)for(const n of TREE[k].nodes)if(n.id==id)return n.n;for(const j in JOBS)for(const n of JOBS[j].nodes)if(n.id==id)return n.n;return id}
@@ -1402,7 +1402,7 @@ function runeOnVoid(x,y,m){const g=rG('b1','shatter');if(!g)return;const n=Math.
 /* 처치 훅: 전염 + 룬 드랍 */
 (function(){const ok=kill;kill=function(m){const cu=m.cu>0,cuv=m.cuv,cud=m.cud,mx2=m.x,my2=m.y;const r=ok.apply(this,arguments);
  const gc=rG('b2','contagion');if(cu&&gc){const R0=120+30*gc;for(const e of mon)if(!e.dead&&e!==m&&hyp(e.x-mx2,e.y-my2)<R0){e.cu=4;e.cuv=cuv;e.cud=cud;e.cuT=tt;const ex=e.x,ey=e.y;sfxs(mx2,my2,.45,(k,X,Y)=>{const TX=sx(ex,ey),TY=sy(ex,ey)-25;ctx.strokeStyle='rgba(190,90,255,'+(1-k)+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,Y-25);ctx.quadraticCurveTo((X+TX)/2,Math.min(Y,TY)-40,X+(TX-X)*k,Y-25+(TY-Y)*k);ctx.stroke()})}}
- if(P.zone=='field'&&m.l>=60){const ch=m.boss?.6:m.el?.04:.003;if(Math.random()<ch){const rr=pick(RUNES);loot.push({k:'r',x:mx2+R(-20,20),y:my2+R(-20,20),rid:rr.id,g:rollRuneG()})}}return r}})();
+ if(P.zone=='field'&&m.l>=15){const ch=m.boss?.01:m.el?.02:.001;if(Math.random()<ch){const rr=pick(RUNES);loot.push({k:'r',x:mx2+R(-20,20),y:my2+R(-20,20),rid:rr.id,g:rollRuneG(m.l)})}}return r}})();
 /* 결계 가시 */
 (function(){const oh=hurt;hurt=function(d,ml){const w=P.ward>0,h0=P.hp;const r=oh.apply(this,arguments);const g=rG('w2','thorns');if(w&&g&&P.hp<h0&&tt-(P.thT||0)>.4){P.thT=tt;for(const e of mon)if(!e.dead&&hyp(e.x-P.x,e.y-P.y)<170){dmg(e,.8*g,20);const ex=e.x,ey=e.y;sfxs(P.x,P.y,.3,(k,X,Y)=>{const TX=sx(ex,ey),TY=sy(ex,ey)-25;ctx.strokeStyle='rgba(255,220,130,'+(1-k)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X+(TX-X)*k*.6,Y-30+(TY-Y+30)*k*.6);ctx.lineTo(X+(TX-X)*Math.min(1,k*1.4),Y-30+(TY-Y+30)*Math.min(1,k*1.4));ctx.stroke()})}}return r}})();
 /* 매 프레임 룬 효과 */
@@ -1428,14 +1428,14 @@ function drawRuneLoot(l,X,Y){const c=RGC[l.g],r=RBY[l.rid];if(l.g>=2){const bh=l
  ctx.font=(11*FZ)+'px Georgia,serif';ctx.textAlign='center';const t=r.n+' ('+RGN[l.g]+')',w=ctx.measureText(t).width+10;ctx.fillStyle='#000b';ctx.fillRect(X-w/2,Y-38,w,15);ctx.fillStyle=c;ctx.fillText(t,X,Y-27)}
 /* UI */
 function renderGacha(){const e=$('gacha');if(!e)return;const SS=rSlots(),sks=rSkills();P.rsl=P.rsl||{};P.runes=P.runes||{};
- let h=`<h3>💠 룬<span class=pts>룬 가루 ${P.rdust||0}</span><span class=x onclick="tog('gacha')">✕</span></h3><div class=note style="font-size:12.5px;line-height:1.7">스킬마다 룬을 끼워 스킬의 성질을 바꿉니다. 룬 칸 <b>${SS}개</b>${SS<2?' (2차 전직 후 2개)':''} · 같은 룬 3개 = 한 단계 위 등급 · 60레벨 이상 정예·보스가 드랍</div>`;
+ let h=`<h3>💠 룬<span class=pts>룬 가루 ${P.rdust||0}</span><span class=x onclick="tog('gacha')">✕</span></h3><div class=note style="font-size:12.5px;line-height:1.7">스킬마다 룬을 끼워 스킬의 성질을 바꿉니다. 룬 칸 <b>${SS}개</b>${SS<2?' (2차 전직 후 2개)':''} · 같은 룬 3개 = 한 단계 위 등급 · 15레벨 이상 몬스터가 아주 드물게 드랍</div>`;
  h+=`<div class=rsec>스킬 룬 칸</div>`;
  for(const sid of sks){const eq=P.rsl[sid]||[];h+=`<div class=rrow><div class=rsk>${skIcon(sid,skCls(sid),30)}<b>${skName(sid)}</b>${sk(sid)?'':'<small style="color:#a88"> (미습득)</small>'}</div><div class=rslots>`;for(let i=0;i<SS;i++){const q=eq[i];h+=q?`<div class="rs on" style="border-color:${RGC[q.g]}" onclick="unequipRune('${sid}',${i})" title="클릭하면 해제"><span>${RBY[q.id].e}</span><i style="color:${RGC[q.g]}">${RBY[q.id].n.replace('의 룬','')}</i></div>`:`<div class=rs><i style="color:#776">비어 있음</i></div>`}h+=`</div></div>`}
  h+=`<div class=rsec>보유 룬</div>`;let any=0;
  for(const r of RUNES){for(let g=3;g>=1;g--){const n=rCnt(r.id,g);if(!n)continue;any=1;const mine=sks.includes(r.sk);
   h+=`<div class=rcard style="border-color:${RGC[g]}66"><div class=rch><span class=re style="border-color:${RGC[g]};box-shadow:0 0 8px ${RGC[g]}66">${r.e}</span><div><b style="color:${RGC[g]}">${r.n}</b> <small style="color:${RGC[g]}">${RGN[g]}</small> <small style="color:#bba">×${n}</small><div class=rsn>${skName(r.sk)}</div></div></div><div class=rd>${r.d(GM[g])}</div><div class=rb2>${mine?`<button class=pbtn onclick="equipRune('${r.id}',${g})">장착</button>`:`<button class=pbtn disabled title="해당 스킬이 없습니다">장착 불가</button>`}${g<3?`<button class=pbtn ${n>=3?'':'disabled'} onclick="fuseRune('${r.id}',${g})">합성 (3→1)</button>`:''}<button class=pbtn onclick="dustRune('${r.id}',${g})">분해 +${[0,5,20,80][g]}</button></div></div>`}}
- if(!any)h+=`<div style="color:#998;font-size:13px;padding:8px 2px">아직 룬이 없습니다. 60레벨 이상 정예 몬스터와 보스가 룬을 떨어뜨립니다.</div>`;
- h+=`<div class=rsec>룬 제작</div><div class=note style="font-size:12.5px">룬 가루 <b>40</b> → 무작위 룬 1개 (일반 87% · 희귀 11% · 전설 2%)<br><button class=pbtn style="margin-top:6px;width:100%;padding:8px" ${(P.rdust||0)>=40?'':'disabled'} onclick="craftRune()">💠 룬 제작</button></div>`;
+ if(!any)h+=`<div style="color:#998;font-size:13px;padding:8px 2px">아직 룬이 없습니다. 15레벨 이상 몬스터가 아주 드물게 룬을 떨어뜨립니다.</div>`;
+ h+=`<div class=rsec>룬 제작</div><div class=note style="font-size:12.5px">룬 가루 <b>40</b> → 무작위 룬 1개 (희귀 7% · 전설 0.7%)<br><button class=pbtn style="margin-top:6px;width:100%;padding:8px" ${(P.rdust||0)>=40?'':'disabled'} onclick="craftRune()">💠 룬 제작</button></div>`;
  e.innerHTML=h}
 function equipRune(id,g){const r=RBY[id];if(!rSkills().includes(r.sk))return;P.rsl[r.sk]=P.rsl[r.sk]||[];const a=P.rsl[r.sk];const ex=a.findIndex(q=>q.id==id);if(ex>=0){addRune(a[ex].id,a[ex].g);a.splice(ex,1)}if(a.length>=rSlots()){const old=a.shift();addRune(old.id,old.g)}if(rCnt(id,g)<1)return;P.runes[id][g-1]--;a.push({id,g});toast(r.e+' '+r.n+' ('+RGN[g]+') 장착 → '+skName(r.sk),RGC[g]);renderGacha();try{saveGame()}catch(e){}}
 function unequipRune(sid,i){const a=P.rsl[sid];if(!a||!a[i])return;const q=a.splice(i,1)[0];addRune(q.id,q.g);renderGacha();try{saveGame()}catch(e){}}
