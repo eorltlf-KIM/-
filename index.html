@@ -2790,7 +2790,7 @@ function boltE(c,e,X,Y){c.save();c.globalCompositeOperation='lighter';var pr=Mat
  if(e>=.3){var q=(e-.3)/.6;bGl(c,X,Y-24,100,'190,220,255',.65*(1-q));for(var r=0;r<2;r++){var kk=Math.max(0,q-r*.12);c.strokeStyle='rgba(150,200,255,'+(1-kk)*(r?.5:1)+')';c.lineWidth=2-r*.6;c.beginPath();c.ellipse(X,Y,24+kk*140,(24+kk*140)*.5,0,0,7);c.stroke()}
   for(var i=0;i<8;i++){var a=i*.785+e*5,L=20+q*40;var ar=bPath(X,Y-20,X+Math.cos(a)*L,Y-20+Math.sin(a)*L*.6,3,5,i+90+Math.floor(e*15));bStroke(c,ar,1,1,'rgba(200,230,255,'+(1-q)+')',4)}}
  c.restore()}
-function apWrap(fn,self,args){var ap=window.__apT?(performance.now()-window.__apT)/320:1;if(ap>=1)return fn.apply(self,args);ctx.save();ctx.globalAlpha*=Math.max(0,ap);var r=fn.apply(self,args);ctx.restore();return r}
+function apWrap(fn,self,args){var ap=window.__apT?(performance.now()-window.__apT)/200:1;if(ap>=1)return fn.apply(self,args);ctx.save();ctx.globalAlpha*=Math.max(0,ap);var r=fn.apply(self,args);ctx.restore();return r}
 (function(){var _f=fig;fig=function(X,Y,s,o){if(o&&o.col=='#3a3056'){if(window.__hidePl)return;return apWrap(_f,this,arguments)}return _f.apply(this,arguments)};var _j=drawJobMage;drawJobMage=function(){if(window.__hidePl&&!window.__dollDraw)return;return apWrap(_j,this,arguments)}})();
 function arriveFx(){var hit=0,L=1.15;window.__hidePl=1;setTimeout(function(){window.__hidePl=0},1000);try{fx=fx.filter(function(f){return !(f.life==.3&&f.t<.05&&Math.abs(f.x-P.x)<1&&Math.abs(f.y-P.y)<1)})}catch(_){}
  fx.push({x:0,y:0,life:L,t:0,dr:function(k){var e=k*L;if(e>=.5&&!hit){hit=1;window.__hidePl=0;window.__apT=performance.now();if(typeof sfx=='function'){try{sfx('eqW');sfx('eqR')}catch(_){}}}ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);try{boltE(ctx,e,sx(P.x,P.y),sy(P.x,P.y))}catch(_){}ctx.restore()}})}
@@ -3464,6 +3464,16 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
 
 /* ===== 빈 부위 장비는 주우면 바로 착용 ===== */
 (function(){var _pk=pickup;pickup=function(l){var it=l&&l.it;if(it&&!it.scr&&it.slot&&!P.eq[it.slot]&&['weapon','armor','amulet','ring','boots','cloak'].indexOf(it.slot)>=0){P.eq[it.slot]=it;loot.splice(loot.indexOf(l),1);recalc();buildBar();renderInv();toast(it.name+' 착용',RAR[it.rar].c);try{sfx('eqA')}catch(_){}try{saveGame()}catch(_){}return}return _pk.apply(this,arguments)}})();
+
+/* ===== 이동 연출: 빛 한 줄기 (빠르게) ===== */
+arriveFx=function(){var hit=0,L=.6;window.__hidePl=1;setTimeout(function(){window.__hidePl=0},400);
+ fx.push({x:P.x,y:P.y,life:L,t:0,dr:function(k){var e=k*L;if(e>=.13&&!hit){hit=1;window.__hidePl=0;window.__apT=performance.now();try{tn(880,.35,'sine',.03);tn(1320,.45,'sine',.02,{at:.05})}catch(_){}}
+  var c=ctx;c.save();c.setTransform(ZOOM,0,0,ZOOM,0,0);try{var X=sx(P.x,P.y),Y=sy(P.x,P.y),top=-20,d=Math.min(1,e/.13),head=top+(Y-top)*d,fd=e<.13?1:Math.max(0,1-(e-.13)/(L-.13));
+   c.globalCompositeOperation='lighter';
+   var w=7*fd+2,g=c.createLinearGradient(0,top,0,head);g.addColorStop(0,'rgba(200,220,255,0)');g.addColorStop(.7,'rgba(210,228,255,'+.35*fd+')');g.addColorStop(1,'rgba(235,245,255,'+.75*fd+')');c.fillStyle=g;c.fillRect(X-w,top,w*2,head-top);
+   c.fillStyle='rgba(255,255,255,'+.85*fd+')';c.fillRect(X-1,top+(head-top)*.25,2,(head-top)*.75);
+   if(e>=.1){var q=Math.min(1,(e-.1)/.4),gr=c.createRadialGradient(X,Y,0,X,Y,34+q*26);gr.addColorStop(0,'rgba(220,235,255,'+.45*(1-q)+')');gr.addColorStop(1,'rgba(220,235,255,0)');c.fillStyle=gr;c.save();c.translate(X,Y);c.scale(1,.42);c.beginPath();c.arc(0,0,34+q*26,0,7);c.fill();c.restore()}
+  }catch(_){}c.restore()}})};
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
