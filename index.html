@@ -1469,7 +1469,7 @@ function enBM(it){return it&&(it.slot=='weapon'||it.slot=='armor')?1+(it.en||0)*
 function enOM(it){return it&&(it.slot=='amulet'||it.slot=='ring'||it.slot=='boots'||it.slot=='cloak')?1+(it.en||0)*.01:1}
 function enView(it){const v=Object.assign({},it),bm=enBM(it),om=enOM(it),r1=x=>Math.round(x*om*10)/10;v.name='+'+it.en+' '+it.name;if(it.dmg)v.dmg=it.dmg.map(x=>Math.round(x*bm));if(it.def)v.def=Math.round(it.def*bm*om);if(it.ms)v.ms=r1(it.ms);if(it.cdr)v.cdr=r1(it.cdr);v.st={};for(const k in it.st)v.st[k]=r1(it.st[k]);return v}
 function enCost(it){return Math.round(Math.max(1,it.il)*20*Math.pow(1.45,it.en||0))}
-function rfCost(it){return Math.round(Math.max(1,it.il)*[40,60,90,120,180][it.rar]*Math.pow(1.5,it.rf||0))}
+function rfCost(it){return [500,1000,2500,6000,12000][it.rar]||1000}
 function smItem(){return SMSEL.s=='fq'?P.eq[SMSEL.k]:SMSEL.s=='fb'?P.inv[+SMSEL.k]:null}
 function smAfter(it){if(Object.values(P.eq).includes(it)){recalc();buildBar()}renderNpc();if(!$('inv').classList.contains('hid'))renderInv();try{saveGame()}catch(e){}}
 function forgeHTML(){const enh=SMT=='enh';let h=`<p>${enh?'"강화할수록 비싸지고 어려워지지. 실패해도 장비가 부서지진 않네."':'"옵션은 그대로 두고 수치만 다시 벼려 주지. 운이 좋으면 최고치까지 오를 걸세."'}</p>`;let pk=`<b>장착 중</b><div class=grid style="margin:6px 0">`;
