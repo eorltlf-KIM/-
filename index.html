@@ -2970,7 +2970,7 @@ function arriveFx(){var hit=0,L=1.15;window.__hidePl=1;setTimeout(function(){win
   var V=window.BKV||'A',n0=loot.length,_t=toast,nm=m.name;toast=function(s){if(typeof s=='string'&&s.indexOf('처치!')>=0)return;return _t.apply(this,arguments)};
   var r;try{r=_k.apply(this,arguments)}finally{toast=_t}
   var nl=loot.splice(n0);BDY.push({x:m.x,y:m.y,m:{t:m.t,r:m.r,el:m.el},s:m.r/15*.95*(m.el?1.25:1),dr:sx(P.x,P.y)>=sx(m.x,m.y)?1:-1,V:V,t0:performance.now()});
-  SL=performance.now();banner(nm);snd(V);if(V=='C')setTimeout(function(){shake(7,380)},950);else if(V=='A')shake(3,250);
+  banner(nm);snd(V);if(V=='C')setTimeout(function(){shake(7,380)},950);else if(V=='A')shake(3,250);
   setTimeout(function(){for(var i=0;i<nl.length;i++){nl[i].x=m.x+(nl[i].x-m.x)*.3;nl[i].y=m.y+(nl[i].y-m.y)*.3;loot.push(nl[i])}},HOLD[V]*1000);
   BDY=BDY.filter(function(b){return !b.done});return r};
 })();
