@@ -892,7 +892,7 @@ function pc(ic,cnt,src,i,bc){return `<div class="cell" data-s="${src}" data-i="$
 function bbAdd(it){P.bb=P.bb||[];P.bb.unshift(it);if(P.bb.length>12)P.bb.length=12}
 function buyBack(i){const it=(P.bb||[])[i];if(!it)return;if(P.inv.length>=24)return toast('가방이 가득 찼습니다','#f66');const c=price(it);if(P.gold<c)return toast('골드 부족 ('+c+'G 필요)','#f66');P.gold-=c;P.bb.splice(i,1);P.inv.push(it);toast('↩ '+it.name+' 되사기 -'+c+'G',RAR[it.rar].c);renderNpc();renderInv();try{saveGame()}catch(e){}}
 function bbHTML(){const b=P.bb||[];if(!b.length)return '';let h=`<div style="margin-top:10px"><b>최근 판매한 장비 (클릭=되사기)</b> <small style="opacity:.7">최근 12개 · 판매가 그대로</small></div><div class=grid style="margin-top:6px">`;for(let i=0;i<12;i++)h+=cell(b[i],'bb',i);return h+'</div>'}
-function sellHTML(){let h=`<b>내 가방 (클릭=판매)</b><button class=nb style="margin:0 0 0 8px;padding:2px 8px" id="sellLowB" onclick="sellLow()">희귀 이하 일괄 판매</button><div class=grid style="margin-top:6px">`;for(let i=0;i<24;i++)h+=cell(P.inv[i],'inv',i);return h+'</div>'+bbHTML()}
+function sellHTML(){let h=`<div style="margin-top:8px"><b>판매</b><button class=nb style="margin:0 0 0 8px;padding:2px 8px" id="sellLowB" onclick="sellLow()">희귀 이하 일괄 판매</button></div><div style="margin:6px 0 2px;font-size:12.5px;color:#cbb994">오른쪽 가방의 아이템을 <b>끌어다 놓거나 더블클릭</b>하면 판매돼요</div>`;return h+bbHTML()}
 function renderNpc(){const n=curNpc;if(!n)return;let h=`<h3>${n.icon} ${n.name}<span class=x onclick="closeNpc()">✕</span></h3>`;
  if(n.id=='arch')h+=archHTML();
  else if(n.id=='potion')h+=`<p>"상처엔 이 물약이 최고지."</p><p>생명력 물약 ${P.pots}/15 · 💰 ${P.gold} · 가방 ${P.inv.length}/24</p><b>판매 중 (클릭=구매)</b><div class=grid style="margin:6px 0 10px">`+PS.map((p,i)=>pc('🧪',p.cnt,'pot',i,'#c44')).join('')+`</div>`+sellHTML();
@@ -3483,6 +3483,20 @@ arriveFx=function(){var hit=0,L=.6;window.__hidePl=1;setTimeout(function(){windo
  addEventListener('pointerup',function(e){var d=dn;dn=null;if(!d||!stOpen())return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest('#npc'))stashMv('si',d.i)});
  $('inv').addEventListener('dblclick',function(e){if(!stOpen())return;var c=e.target.closest&&e.target.closest('.cell');if(!c||c.dataset.s!='inv')return;e.stopImmediatePropagation();stashMv('si',+c.dataset.i)},true);
  var _cn=closeNpc;closeNpc=function(){var was=stOpen();var r=_cn.apply(this,arguments);$('npc').classList.remove('stw');if(was&&window.__stInv)$('inv').classList.add('hid');window.__stInv=0;return r};
+})();
+
+/* ===== NPC 창 + 인벤토리 함께 (상점 판매 · 대장간 선택) ===== */
+(function(){var st=document.createElement('style');st.textContent='#npc.npw{left:calc((100% - var(--rpw,414px)) / 2)!important;top:calc(50% - 45px)!important;bottom:auto!important;transform:translate(-50%,-50%)!important;right:auto!important;max-width:calc(100% - var(--rpw,414px) - 24px);max-height:calc(100vh - 170px);overflow-y:auto}#npc.npw .fbag{display:none!important}#npc .fhint{font-size:12.5px;color:#cbb994;margin:6px 0 0}';document.head.appendChild(st);
+ function mode(){if(typeof curNpc=='undefined'||!curNpc||$('npc').classList.contains('hid'))return null;if(curNpc.id=='stash')return 'stash';var n=$('npc');if(n.querySelector('#sellLowB'))return 'sell';if(n.querySelector('.fbag'))return 'forge';return null}
+ window.npcInvMode=mode;
+ function openInv(){if($('inv').classList.contains('hid')){window.__stInv=1;['tree','pet','gacha'].forEach(function(q){$(q).classList.add('hid')});INVT='eq';$('inv').classList.remove('hid');renderInv()}}
+ var _rn=renderNpc;renderNpc=function(){var r=_rn.apply(this,arguments);try{var m=mode(),n=$('npc');if(m=='sell'||m=='forge'){n.classList.add('npw');openInv();if(m=='forge'&&!n.querySelector('.fhint')){var fr=n.querySelector('.frow');if(fr)fr.insertAdjacentHTML('beforebegin','<div class="fhint">강화·재련할 장비를 고르세요: 왼쪽 착용 칸을 누르거나, 오른쪽 가방의 장비를 <b>더블클릭</b>하세요</div>')}}else n.classList.remove('npw')}catch(e){}return r};
+ var _on=openNpc;openNpc=function(){var r=_on.apply(this,arguments);try{renderNpc()}catch(e){}return r};
+ function act(m,k,i){if(m=='sell'){if(k=='inv')sellInv(i);return true}if(m=='forge'){if(k=='inv'){var it=P.inv[i];if(!it||it.scr)return true;SMSEL={s:'fb',k:String(i)}}else if(k=='eq'){if(!P.eq[i])return true;SMSEL={s:'fq',k:i}}SMMAT=null;SMINS=null;$('tip').style.display='none';renderNpc();try{sfx('sel')}catch(_){}return true}return false}
+ $('inv').addEventListener('dblclick',function(e){var m=mode();if(m!='sell'&&m!='forge')return;var c=e.target.closest&&e.target.closest('.cell');if(!c)return;var k=c.dataset.s;if(k!='inv'&&k!='eq')return;e.stopImmediatePropagation();act(m,k,k=='inv'?+c.dataset.i:c.dataset.i)},true);
+ var dn=null;$('inv').addEventListener('pointerdown',function(e){var m=mode();if(e.button||(m!='sell'&&m!='forge'))return;var c=e.target.closest&&e.target.closest('.cell');if(!c||c.dataset.s!='inv')return;dn={i:+c.dataset.i,x:e.clientX,y:e.clientY}});
+ addEventListener('pointerup',function(e){var d=dn;dn=null;var m=mode();if(!d||(m!='sell'&&m!='forge'))return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest('#npc'))act(m,'inv',d.i)});
+ var _cn=closeNpc;closeNpc=function(){var f=window.__stInv;var r=_cn.apply(this,arguments);$('npc').classList.remove('npw');if(f){$('inv').classList.add('hid');window.__stInv=0}return r};
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
