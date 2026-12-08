@@ -3357,7 +3357,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  document.head.appendChild(st);
  var tip=document.createElement('div');tip.id='rtip';document.body.appendChild(tip);
  window.INVT=window.INVT||'eq';var SEL=null,NEW={};
- function stacks(){var a=[];for(var g=3;g>=1;g--)for(var i=0;i<RUNES.length;i++){var r=RUNES[i],n=rCnt(r.id,g);if(n>0)a.push({id:r.id,g:g,n:n})}return a}
+ function stacks(){var a=[];for(var g=3;g>=1;g--)for(var i=0;i<RUNES.length;i++){var r=RUNES[i],n=rCnt(r.id,g)-(window.fsRes?fsRes(r.id,g):0);if(n>0)a.push({id:r.id,g:g,n:n})}return a}
  function totalNew(){for(var k in NEW)if(NEW[k])return 1;return 0}
  function tabsHtml(){return '<div id="ivtabs"><span class="'+(INVT=='eq'?'on':'')+'" data-t="eq">⚔ 장비</span><span class="'+(INVT=='rune'?'on':'')+'" data-t="rune">💠 룬'+(totalNew()?'<i class="dot"></i>':'')+'</span></div>'}
  function skRow(sid,pop,R){var SS=rSlots(),eq=(P.rsl&&P.rsl[sid])||[],h='';
@@ -3375,15 +3375,15 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   h+='<h5>룬 주머니 <small>'+S.length+' / '+N+' · 더블클릭: 장착</small></h5><div id="rbag">';
   for(var i=0;i<N;i++){var s=S[i];h+=s?'<div class="rc'+(SEL&&SEL.id==s.id&&SEL.g==s.g?' sel':'')+(NEW[s.id+s.g]?' nw':'')+'" data-id="'+s.id+'" data-g="'+s.g+'" style="border-color:'+RGC[s.g]+'99;box-shadow:0 0 6px '+RGC[s.g]+'33">'+runeSvg(s.id,s.g)+(s.n>1?'<b>×'+s.n+'</b>':'')+'</div>':'<div class="rc emp"></div>'}
   h+='</div><div id="rsel">';
-  if(SEL&&rCnt(SEL.id,SEL.g)>0){var r=RBY[SEL.id],g=SEL.g,n=rCnt(SEL.id,g);h+='<div class="t" style="color:'+RGC[g]+'">'+r.n+' <small>'+RGN[g]+' ×'+n+'</small></div><div style="font-size:11px;color:#9a8a70">'+'전설·신화 장비 소켓용'+'</div><div class="d">'+r.d(GM[g])+'</div><div class="bt"><button class="pbtn" data-act="eq">장착</button>'+(g<3?'<button class="pbtn" data-act="fuse" '+(n>=3?'':'disabled')+'>합성 3개 (성공 20%)</button>':'')+'</div>'}
-  else h+='<div style="color:#8a7a60">룬을 누르면 정보와 합성 버튼이 나와요. 같은 룬 3개를 넣으면 20% 확률로 한 단계 위 등급이 되고, 실패하면 1개만 돌아와요. 더블클릭하면 바로 장착 창이 열려요.</div>';
-  h+='</div></div>';
+  if(SEL&&rCnt(SEL.id,SEL.g)>0){var r=RBY[SEL.id],g=SEL.g,n=rCnt(SEL.id,g);h+='<div class="t" style="color:'+RGC[g]+'">'+r.n+' <small>'+RGN[g]+' ×'+n+'</small></div><div style="font-size:11px;color:#9a8a70">'+'전설·신화 장비 소켓용'+'</div><div class="d">'+r.d(GM[g])+'</div><div class="bt"><button class="pbtn" data-act="eq">장착</button>'+(g<3?'<button class="pbtn" data-act="fsadd" '+(n-(window.fsRes?fsRes(SEL.id,g):0)>0?'':'disabled')+'>합성 칸에 넣기</button>':'')+'</div>'}
+  else h+='<div style="color:#8a7a60">룬을 누르면 정보가 나오고, [합성 칸에 넣기]로 아래 합성 칸에 담을 수 있어요. 더블클릭하면 바로 장착 창이 열려요.</div>';
+  h+='</div>'+(window.fuseHTML?fuseHTML():'')+'</div>';
   return h}
  function draw(){var inv=$('inv');if(!inv||inv.classList.contains('hid'))return;var t=inv.querySelector('#ivtabs');if(t)t.outerHTML=tabsHtml();else{var h3=inv.querySelector('h3');if(!h3)return;h3.insertAdjacentHTML('afterend',tabsHtml())}
   var tabs=inv.querySelector('#ivtabs'),old=inv.querySelector('#rtab');if(old)old.remove();
   var kids=[].slice.call(inv.children);kids.forEach(function(k){if(k.tagName=='H3'||k.id=='ivtabs'||k.id=='rtab')return;k.style.display=INVT=='rune'?'none':''});
   if(INVT=='rune'){var sc=window.__rbs||0;tabs.insertAdjacentHTML('afterend',runeTab());var b=$('rbag');if(b)b.scrollTop=sc;if(SEL)NEW[SEL.id+SEL.g]=0}}
- window.renderRuneTab=draw;
+ window.renderRuneTab=draw;window.__rsel=function(){return SEL};
  var _ri=renderInv;renderInv=function(){var r=_ri.apply(this,arguments);try{draw()}catch(e){console.log(e)}return r};
  var _rg=renderGacha;renderGacha=function(){try{if(!$('inv').classList.contains('hid')&&INVT=='rune'){var b=$('rbag');window.__rbs=b?b.scrollTop:0;draw()}}catch(e){}if(!$('gacha').classList.contains('hid'))return _rg.apply(this,arguments)};
  var _tg=tog;tog=function(id){if(id=='gacha'){var inv=$('inv');if(!inv.classList.contains('hid')&&INVT=='rune'){_tg('inv');return}INVT='rune';if(inv.classList.contains('hid'))_tg('inv');else renderInv();return}
@@ -3490,7 +3490,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  var _th=tipHTML;tipHTML=function(it){return _th.apply(this,arguments)+sockHTML(it)};
  var _ce=cell;cell=function(it){var h=_ce.apply(this,arguments);if(!it||it.scr||!it.sock)return h;var d='<i class="skd" style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none">';for(var i=0;i<it.sock;i++){var q=it.rn&&it.rn[i];d+='<b style="width:6px;height:6px;border-radius:50%;'+(q?'background:'+RGC[q.g]+';box-shadow:0 0 3px '+RGC[q.g]:'border:1px solid #9a8ab0;background:#0a080e')+'"></b>'}d+='</i>';return h.replace(/<\/div>$/,d+'</div>')};
  /* 소켓에 끼우기/빼기 */
- window.sockIn=function(it,i,id,g){if(!it||!it.sock||i>=it.sock||rCnt(id,g)<1)return false;it.rn=it.rn||[];var old=it.rn[i];if(old)addRune(old.id,old.g);P.runes[id][g-1]--;it.rn[i]={id:id,g:g};REG.add(it);recalc();try{sfx('eqJ')}catch(_){}toast(RBY[id].n+' ('+RGN[g]+') → '+it.name,RGC[g]);renderGacha();try{saveGame()}catch(_){}return true};
+ window.sockIn=function(it,i,id,g){if(!it||!it.sock||i>=it.sock||rCnt(id,g)<1)return false;if(window.fsRes&&rCnt(id,g)-fsRes(id,g)<1){toast('그 룬은 합성 칸에 들어가 있어요','#fc6');return false}it.rn=it.rn||[];var old=it.rn[i];if(old)addRune(old.id,old.g);P.runes[id][g-1]--;it.rn[i]={id:id,g:g};REG.add(it);recalc();try{sfx('eqJ')}catch(_){}toast(RBY[id].n+' ('+RGN[g]+') → '+it.name,RGC[g]);renderGacha();try{saveGame()}catch(_){}return true};
  window.sockOut=function(it,i){var q=it&&it.rn&&it.rn[i];if(!q)return;addRune(q.id,q.g);it.rn[i]=null;recalc();try{sfx('uneq')}catch(_){}renderGacha();try{saveGame()}catch(_){}};
  addEventListener('mousemove',function(){var t=$('tip');if(!t||t.style.display=='none')return;var h=t.offsetHeight,tp=parseFloat(t.style.top)||0;if(tp+h>innerHeight-6)t.style.top=Math.max(4,innerHeight-h-6)+'px'});
  /* 로드 후 마이그레이션 */
@@ -3498,26 +3498,43 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  var _lg=typeof loadGame=='function'?loadGame:null;if(_lg)loadGame=function(){var r=_lg.apply(this,arguments);mig();return r};
  setTimeout(mig,500);setInterval(function(){try{var bad=0;for(var id in (P.runes||{}))if(!RBY[id])bad=1;if(P.rsl&&Object.keys(P.rsl).length)bad=1;if(bad)mig()}catch(_){}},1500);
 })();
-/* ===== 룬 합성 가챠 (성공 20%) ===== */
+/* 룬 합성 연출 스타일 */
+(function(){var st=document.createElement('style');st.textContent='#fuse{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:Georgia,"Noto Serif KR",serif}#fuse .bx{width:340px;height:280px;position:relative;text-align:center}#fuse .r{position:absolute;width:58px;height:58px;left:141px;top:90px;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .3s}#fuse .r svg{width:100%;height:100%}#fuse .core{position:absolute;left:170px;top:119px;width:10px;height:10px;margin:-5px;border-radius:50%;transition:all .5s}#fuse .res{position:absolute;left:0;right:0;top:40px;opacity:0;transition:opacity .35s,transform .35s;transform:scale(.8)}#fuse .res.on{opacity:1;transform:none}#fuse .res .ic{width:96px;height:96px;margin:0 auto}#fuse .res .ic svg{width:100%;height:100%}#fuse .res .t{font-size:22px;font-weight:bold;margin-top:8px}#fuse .res .s{font-size:13px;color:#d8ccb4;margin-top:6px}#fuse .k{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#8a7a60}@keyframes fshk{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}';document.head.appendChild(st);
+ })();
+/* ===== 룬 합성 v2: 같은 등급 아무 룬 3개 → 20% 무작위 상위 룬 ===== */
 (function(){
- var st=document.createElement('style');st.textContent='#fuse{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:Georgia,"Noto Serif KR",serif}#fuse .bx{width:340px;height:280px;position:relative;text-align:center}#fuse .r{position:absolute;width:58px;height:58px;left:141px;top:90px;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .3s}#fuse .r svg{width:100%;height:100%}#fuse .core{position:absolute;left:170px;top:119px;width:10px;height:10px;margin:-5px;border-radius:50%;transition:all .5s}#fuse .res{position:absolute;left:0;right:0;top:40px;opacity:0;transition:opacity .35s,transform .35s;transform:scale(.8)}#fuse .res.on{opacity:1;transform:none}#fuse .res .ic{width:96px;height:96px;margin:0 auto}#fuse .res .ic svg{width:100%;height:100%}#fuse .res .t{font-size:22px;font-weight:bold;margin-top:8px}#fuse .res .s{font-size:13px;color:#d8ccb4;margin-top:6px}#fuse .k{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#8a7a60}@keyframes fshk{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}';document.head.appendChild(st);
- var BUSY=0;
- window.FUSE_P=.2;
- fuseRune=function(id,g){if(BUSY||g>=3||rCnt(id,g)<3)return;BUSY=1;P.runes[id][g-1]-=3;var ok=Math.random()<FUSE_P;if(ok)addRune(id,g+1);else addRune(id,g,1);try{saveGame()}catch(_){}
-  var r=RBY[id],c=RGC[g],c2=RGC[g+1],d=document.createElement('div');d.id='fuse';
-  d.innerHTML='<div class="bx"><div class="core"></div>'+[0,1,2].map(function(i){return '<div class="r" data-i="'+i+'">'+runeSvg(id,g)+'</div>'}).join('')+'<div class="res"></div><div class="k">클릭하면 닫혀요</div></div>';document.body.appendChild(d);
+ window.FS=[];
+ window.fsRes=function(id,g){return FS.filter(function(q){return q.id==id&&q.g==g}).length};
+ window.fuseHTML=function(){var g=FS[0]&&FS[0].g,h='<h5>룬 합성 <small>같은 등급 아무 룬 3개 · 성공 20%</small></h5><div style="display:flex;align-items:center;gap:8px">';
+  for(var i=0;i<3;i++){var q=FS[i];h+='<span class="rso'+(q?' on':'')+'" data-fs="'+i+'" style="width:40px;height:40px;'+(q?'border-color:'+RGC[q.g]+';box-shadow:0 0 8px '+RGC[q.g]+'66':'')+'" title="'+(q?'클릭: 빼기':'룬을 누르고 [합성 칸에 넣기]')+'">'+(q?runeSvg(q.id,q.g).replace('class="rsv"','class="rsv" style="width:36px;height:36px"'):'')+'</span>'}
+  h+='<span style="color:#ffd36a;font-size:16px">→</span><span class="rso" style="width:40px;height:40px;border-color:'+(g?RGC[Math.min(3,g+1)]:'#5a4a6a')+'"><b style="color:'+(g?RGC[Math.min(3,g+1)]:'#776')+';font-size:15px">?</b></span>';
+  h+='<button class="pbtn" data-act="fsgo" style="flex:1;padding:9px 0" '+(FS.length==3&&g<3?'':'disabled')+'>합성</button></div>';
+  h+='<div style="font-size:11px;color:#8a7a60;margin-top:5px">성공하면 한 단계 위 등급의 <b>무작위 룬</b> 1개 · 실패하면 넣은 룬 중 무작위 1개만 돌아와요</div>';return h};
+ function add(id,g){if(g>=3)return toast('전설 룬은 더 이상 합성할 수 없어요','#fc6');if(FS.length>=3)return toast('합성 칸이 가득 찼어요','#fc6');if(FS.length&&FS[0].g!=g)return toast('같은 등급의 룬만 함께 합성할 수 있어요','#fc6');if(rCnt(id,g)-fsRes(id,g)<1)return toast('남은 룬이 없어요','#fc6');FS.push({id:id,g:g});try{sfx('tick')}catch(_){}renderGacha()}
+ document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#rtab'))return;var a=t.closest('[data-act]');
+  if(a&&a.dataset.act=='fsadd'){var S_=window.__rsel&&__rsel();if(S_)add(S_.id,S_.g);e.stopPropagation();return}
+  if(a&&a.dataset.act=='fsgo'){go();e.stopPropagation();return}
+  var f=t.closest('[data-fs]');if(f&&FS[+f.dataset.fs]){FS.splice(+f.dataset.fs,1);renderGacha();e.stopPropagation()}},true);
+ /* 탭 다시 열 때 비우기 */
+ var _tg=tog;tog=function(id){var r=_tg.apply(this,arguments);if($('inv').classList.contains('hid'))FS.length=0;return r};
+ var BUSY=0;window.FUSE_P=.2;
+ function go(){if(BUSY||FS.length<3)return;var g=FS[0].g;for(var i=0;i<3;i++)if(rCnt(FS[i].id,g)<fsRes(FS[i].id,g)){FS.length=0;renderGacha();return toast('합성 칸의 룬이 부족해서 비웠어요','#fc6')}
+  var ins=FS.slice();FS.length=0;ins.forEach(function(q){P.runes[q.id][g-1]--});var ok=Math.random()<FUSE_P,out;
+  if(ok){out={id:pick(RUNES).id,g:g+1}}else{out=pick(ins)}addRune(out.id,out.g);if(window.__runeNew)__runeNew[out.id+out.g]=1;try{saveGame()}catch(_){}BUSY=1;
+  var c=RGC[g],c2=RGC[out.g],r=RBY[out.id],d=document.createElement('div');d.id='fuse';
+  d.innerHTML='<div class="bx"><div class="core"></div>'+ins.map(function(q,i){return '<div class="r">'+runeSvg(q.id,q.g)+'</div>'}).join('')+'<div class="res"></div><div class="k">클릭하면 닫혀요</div></div>';document.body.appendChild(d);
   var rs=d.querySelectorAll('.r'),core=d.querySelector('.core'),res=d.querySelector('.res');var P0=[[-90,40],[0,-70],[90,40]];
   rs.forEach(function(e,i){e.style.transform='translate('+P0[i][0]+'px,'+P0[i][1]+'px)'});
   try{tn(330,.25,'sine',.04);tn(392,.25,'sine',.04,{at:.25});tn(494,.3,'sine',.04,{at:.5})}catch(_){}
   setTimeout(function(){rs.forEach(function(e){e.style.transform='translate(0,0) scale(.6)';e.style.filter='drop-shadow(0 0 10px '+c+')'})},350);
   setTimeout(function(){rs.forEach(function(e){e.style.opacity='0'});core.style.cssText+='width:70px;height:70px;margin:-35px;background:radial-gradient(rgba(255,255,255,.55),'+c+' 40%,transparent 70%);box-shadow:0 0 18px '+c;d.querySelector('.bx').style.animation='fshk .25s 3'},1050);
   setTimeout(function(){core.style.opacity='0';
-   if(ok){res.innerHTML='<div class="ic" style="filter:drop-shadow(0 0 18px '+c2+')">'+runeSvg(id,g+1)+'</div><div class="t" style="color:'+c2+'">합성 성공!</div><div class="s"><b style="color:'+c2+'">'+r.n+'</b> '+RGN[g+1]+' 등급<br>'+r.d(GM[g+1])+'</div>';
+   if(ok){res.innerHTML='<div class="ic" style="filter:drop-shadow(0 0 18px '+c2+')">'+runeSvg(out.id,out.g)+'</div><div class="t" style="color:'+c2+'">합성 성공!</div><div class="s"><b style="color:'+c2+'">'+r.n+'</b> '+RGN[out.g]+' 등급<br>'+r.d(GM[out.g])+'</div>';
     try{tn(523,.4,'sine',.05);tn(659,.5,'sine',.045,{at:.1});tn(784,.6,'sine',.04,{at:.2});tn(1046,.8,'sine',.035,{at:.32})}catch(_){}}
-   else{res.innerHTML='<div class="ic" style="opacity:.8;filter:grayscale(.3) drop-shadow(0 0 6px '+c+')">'+runeSvg(id,g)+'</div><div class="t" style="color:#c9a090">합성 실패…</div><div class="s">룬 2개가 부서지고 <b style="color:'+c+'">'+r.n+' '+RGN[g]+'</b> 1개만 돌아왔어요</div>';
+   else{res.innerHTML='<div class="ic" style="opacity:.8;filter:grayscale(.3) drop-shadow(0 0 6px '+c+')">'+runeSvg(out.id,out.g)+'</div><div class="t" style="color:#c9a090">합성 실패…</div><div class="s">룬 2개가 부서지고 <b style="color:'+c+'">'+r.n+' '+RGN[g]+'</b> 1개만 돌아왔어요</div>';
     try{tn(220,.35,'sawtooth',.03,{to:110});tn(147,.5,'sine',.04,{at:.15})}catch(_){}}
    res.classList.add('on');BUSY=2;renderGacha()},1650);
-  d.addEventListener('click',function(){if(BUSY!==2)return;d.remove();BUSY=0;renderGacha()})};
+  d.addEventListener('click',function(){if(BUSY!==2)return;d.remove();BUSY=0;renderGacha()})}
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
