@@ -1243,7 +1243,7 @@ function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVEK)||'nu
  for(const k of SKEYS)if(d[k]!==undefined)P[k]=d[k];if(P.lvl>MAXLV)P.lvl=MAXLV;if(P.map>=MAPS.length||P.lvl<MAPS[P.map].lv||MAPS[P.map].hide)P.map=0;P.inv=(P.inv||[]).filter(it=>it&&!(it.scr&&it.ty=='scr')).slice(0,24);P.sk=P.sk||{};P.eq=P.eq||{};for(const it of[...P.inv,...Object.values(P.eq)])if(it&&it.slot=='boots'&&it.ms!=null)it.ms=bootMs(it.il,it.rar);
  let mid=0;for(const it of[...P.inv,...Object.values(P.eq),...(Array.isArray(P.stash)?P.stash:[])])if(it&&it.id>mid)mid=it.id;if(typeof uid!=='undefined'&&uid<=mid)uid=mid+1;
  try{recalc();buildBar();renderInv();P.hp=S.hp;P.mp=S.mp}catch(e){}return true}
-function resetChar(){const b=$('rst');if(!b.dataset.c){b.dataset.c=1;b.textContent='⚠ 정말 초기화할까요? 한 번 더 클릭';setTimeout(()=>{b.dataset.c='';b.textContent='🗑 캐릭터 초기화 (테스트용)'},3000);return}noSave=true;try{localStorage.removeItem(SAVEK)}catch(e){}location.reload()}
+
 if(loadGame())setTimeout(()=>toast('💾 저장된 캐릭터를 불러왔습니다 (Lv.'+P.lvl+')','#9f9'),900);
 setInterval(saveGame,5000);addEventListener('beforeunload',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 ;(function(){const g=goTown;goTown=function(){const r=g.apply(this,arguments);saveGame();return r}})();
