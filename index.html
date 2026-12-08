@@ -3395,7 +3395,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   var L=[];for(var sl in P.eq){var it=P.eq[sl];if(it&&!it.scr)L.push([it,'착용 중'])}(P.inv||[]).forEach(function(it){if(it&&!it.scr&&it.rar>=3)L.push([it,'가방'])});
   L.sort(function(a,b){return (b[0].sock?1:0)-(a[0].sock?1:0)});
   var h='<h4><span style="width:40px;height:40px;display:inline-block">'+runeSvg(id,g)+'</span><span style="color:'+RGC[g]+'">'+R.n+'<br><small style="font-size:12px">'+RGN[g]+' · ×'+rCnt(id,g)+'</small></span><span class="x">✕</span></h4><div class="d">'+R.d(GM[g])+'</div><div style="font-size:12px;color:#c9a65a;margin-bottom:6px">꽂을 장비를 고르세요 · 빈 소켓(＋)을 누르면 장착, 찬 소켓을 누르면 교체</div>';
-  window.__pl=L.map(function(x){return x[0]});
+  window.__pl=L.map(function(x){return x[0]});var W0=runeWhere(id);if(W0)h+='<div style="font-size:12px;color:#ffb860;margin:-2px 0 8px">⚠ 같은 종류 룬이 <b>'+W0.name+'</b>에 장착되어 있어요. 같은 종류는 1개만 장착할 수 있어요 (그 소켓에서는 등급 교체 가능).</div>';
   L.forEach(function(x,j){var it=x[0],ok=it.sock>0;h+='<div class="rk'+(ok?'':' no')+'"><span style="width:28px;height:28px;border:1px solid '+RAR[it.rar].c+';border-radius:4px;display:inline-block;flex:none;background:#0c0907"></span><div class="nm"><span style="color:'+RAR[it.rar].c+'">'+it.name+'</span><br><small style="color:#8a7a60">'+x[1]+' · '+SLN[it.slot]+' · '+RAR[it.rar].n+(ok?'':' · 소켓 없음')+'</small></div>';
    for(var i=0;i<(it.sock||0);i++){var q=it.rn&&it.rn[i];h+='<span class="rso'+(q?' on':'')+'" data-pj="'+j+'" data-pi="'+i+'" style="'+(q?'border-color:'+RGC[q.g]:'color:#ffd36a;font-size:14px')+'">'+(q?runeSvg(q.id,q.g):'＋')+'</span>'}h+='</div>'});
   if(!L.length)h+='<div style="color:#8a7a60;font-size:12.5px">전설·신화 장비가 없어요. 전설 장비는 소켓 1~2개, 신화 장비는 2~3개가 붙어 떨어져요.</div>';
@@ -3453,7 +3453,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  RUNES.length=0;NR.forEach(function(r){RUNES.push(r)});for(var k in RBY)delete RBY[k];RUNES.forEach(function(r){RBY[r.id]=r});
  window.RUNE_V=2;
  /* 소켓 */
- function rollSock(it){if(!it||it.scr||it.sock!=null||it.rar<3)return;it.sock=it.rar==4?(Math.random()<.6?2:3):(Math.random()<.65?1:2);it.rn=[]}
+ function rollSock(it){if(!it||it.scr||it.sock!=null||it.rar<3)return;it.sock=it.rar==4?(Math.random()<.5?1:2):(Math.random()<.5?0:1);it.rn=[]}
  var _gi=genItem;genItem=function(){var it=_gi.apply(this,arguments);try{rollSock(it)}catch(_){}return it};
  function allItems(){var a=[];for(var k in P.eq)if(P.eq[k])a.push(P.eq[k]);(P.inv||[]).forEach(function(i){if(i&&!i.scr)a.push(i)});(Array.isArray(P.stash)?P.stash:[]).forEach(function(i){if(i&&!i.scr)a.push(i)});loot.forEach(function(l){if(l.k=='i'&&l.it)a.push(l.it)});return a}
  window.runeItems=allItems;
@@ -3462,11 +3462,11 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   if(P.rsl){for(var s in P.rsl)(P.rsl[s]||[]).forEach(function(q){if(q){var a=P.runes[q.id]||(P.runes[q.id]=[0,0,0]);a[q.g-1]++}});P.rsl={};}
   for(var id in P.runes){if(RBY[id])continue;var a=P.runes[id];for(var g=1;g<=3;g++)for(var n=0;n<(a[g-1]||0);n++){var r=pick(RUNES);addRune(r.id,g);ch++}delete P.runes[id]}
   loot.forEach(function(l){if(l.k=='r'&&!RBY[l.rid])l.rid=pick(RUNES).id});
-  allItems().forEach(function(it){if(it.sock==null&&it.rar>=3){rollSock(it);ch++}if(it.rn)it.rn=it.rn.map(function(q){return q&&RBY[q.id]?q:null})});
+  var seen={};var eqs=[];for(var k in P.eq)if(P.eq[k])eqs.push(P.eq[k]);var ord=eqs.concat(allItems().filter(function(x){return eqs.indexOf(x)<0}));ord.forEach(function(it){if(it.sock==null&&it.rar>=3){rollSock(it);ch++}if(it.rn)it.rn=it.rn.map(function(q){return q&&RBY[q.id]?q:null});var mx=it.rar==4?2:it.rar==3?1:0;if(it.sock>mx){for(var i=mx;i<(it.rn||[]).length;i++){var q=it.rn[i];if(q){addRune(q.id,q.g);ch++}}if(it.rn)it.rn=it.rn.slice(0,mx);it.sock=mx;ch++}(it.rn||[]).forEach(function(q,i){if(!q)return;if(seen[q.id]){addRune(q.id,q.g);it.rn[i]=null;ch++}else seen[q.id]=1})});P.__rv=3;
   return ch}
  window.runeMigrate=migrate;
  /* 효과값 */
- var EFF={};function effRecalc(){EFF={};for(var k in P.eq){var it=P.eq[k];if(!it||!it.rn)continue;it.rn.forEach(function(q){if(!q)return;var r=RBY[q.id];if(!r)return;var key=r.st||r.fx;EFF[key]=(EFF[key]||0)+r.v[q.g-1]})}}
+ var EFF={};function effRecalc(){EFF={};var seen={};for(var k in P.eq){var it=P.eq[k];if(!it||!it.rn)continue;it.rn.forEach(function(q){if(!q||seen[q.id])return;seen[q.id]=1;var r=RBY[q.id];if(!r)return;var key=r.st||r.fx;EFF[key]=(EFF[key]||0)+r.v[q.g-1]})}}
  window.runeEff=function(k){return EFF[k]||0};
  var _rc=recalc;recalc=function(){var r=_rc.apply(this,arguments);try{effRecalc();var s=S;
    s.dmgp+=EFF.dmgp||0;s.crit+=EFF.crit||0;s.critd+=(EFF.critd||0)/100;s.aspd+=EFF.aspd||0;if(EFF.hpp)s.hp=Math.round(s.hp*(1+EFF.hpp/100));if(EFF.mpp)s.mp=Math.round(s.mp*(1+EFF.mpp/100));if(EFF.defp)s.def=Math.round(s.def*(1+EFF.defp/100));
@@ -3493,13 +3493,14 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  var _th=tipHTML;tipHTML=function(it){return _th.apply(this,arguments)+sockHTML(it)};
  var _ce=cell;cell=function(it){var h=_ce.apply(this,arguments);if(!it||it.scr||!it.sock)return h;var d='<i class="skd" style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none">';for(var i=0;i<it.sock;i++){var q=it.rn&&it.rn[i];d+='<b style="width:6px;height:6px;border-radius:50%;'+(q?'background:'+RGC[q.g]+';box-shadow:0 0 3px '+RGC[q.g]:'border:1px solid #9a8ab0;background:#0a080e')+'"></b>'}d+='</i>';return h.replace(/<\/div>$/,d+'</div>')};
  /* 소켓에 끼우기/빼기 */
- window.sockIn=function(it,i,id,g){if(!it||!it.sock||i>=it.sock||rCnt(id,g)<1)return false;if(window.fsRes&&rCnt(id,g)-fsRes(id,g)<1){toast('그 룬은 합성 칸에 들어가 있어요','#fc6');return false}it.rn=it.rn||[];var old=it.rn[i];if(old)addRune(old.id,old.g);P.runes[id][g-1]--;it.rn[i]={id:id,g:g};REG.add(it);recalc();try{sfx('eqJ')}catch(_){}toast(RBY[id].n+' ('+RGN[g]+') → '+it.name,RGC[g]);renderGacha();try{saveGame()}catch(_){}return true};
+ window.runeWhere=function(id,exIt,exI){var f=null;allItems().forEach(function(x){if(f||!x.rn)return;x.rn.forEach(function(q,j){if(!f&&q&&q.id==id&&!(x===exIt&&j===exI))f=x})});return f};
+ window.sockIn=function(it,i,id,g){if(!it||!it.sock||i>=it.sock||rCnt(id,g)<1)return false;var w=runeWhere(id,it,i);if(w){toast('같은 종류 룬은 1개만 장착할 수 있어요 ('+w.name+'에 장착 중)','#fc6');return false}if(window.fsRes&&rCnt(id,g)-fsRes(id,g)<1){toast('그 룬은 합성 칸에 들어가 있어요','#fc6');return false}it.rn=it.rn||[];var old=it.rn[i];if(old)addRune(old.id,old.g);P.runes[id][g-1]--;it.rn[i]={id:id,g:g};REG.add(it);recalc();try{sfx('eqJ')}catch(_){}toast(RBY[id].n+' ('+RGN[g]+') → '+it.name,RGC[g]);renderGacha();try{saveGame()}catch(_){}return true};
  window.sockOut=function(it,i){var q=it&&it.rn&&it.rn[i];if(!q)return;addRune(q.id,q.g);it.rn[i]=null;recalc();try{sfx('uneq')}catch(_){}renderGacha();try{saveGame()}catch(_){}};
  addEventListener('mousemove',function(){var t=$('tip');if(!t||t.style.display=='none')return;var h=t.offsetHeight,tp=parseFloat(t.style.top)||0;if(tp+h>innerHeight-6)t.style.top=Math.max(4,innerHeight-h-6)+'px'});
  /* 로드 후 마이그레이션 */
  function mig(){try{if(migrate()){recalc();try{saveGame()}catch(_){}}reg()}catch(e){}}
  var _lg=typeof loadGame=='function'?loadGame:null;if(_lg)loadGame=function(){var r=_lg.apply(this,arguments);mig();return r};
- setTimeout(mig,500);setInterval(function(){try{var bad=0;for(var id in (P.runes||{}))if(!RBY[id])bad=1;if(P.rsl&&Object.keys(P.rsl).length)bad=1;if(bad)mig()}catch(_){}},1500);
+ setTimeout(mig,500);setInterval(function(){try{var bad=0;for(var id in (P.runes||{}))if(!RBY[id])bad=1;if(P.rsl&&Object.keys(P.rsl).length)bad=1;if(P.__rv!==3)bad=1;if(bad)mig()}catch(_){}},1500);
 })();
 /* 룬 합성 연출 스타일 */
 (function(){var st=document.createElement('style');st.textContent='#fuse{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:Georgia,"Noto Serif KR",serif}#fuse .bx{width:340px;height:280px;position:relative;text-align:center}#fuse .r{position:absolute;width:58px;height:58px;left:141px;top:90px;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .3s}#fuse .r svg{width:100%;height:100%}#fuse .core{position:absolute;left:170px;top:119px;width:10px;height:10px;margin:-5px;border-radius:50%;transition:all .5s}#fuse .res{position:absolute;left:0;right:0;top:40px;opacity:0;transition:opacity .35s,transform .35s;transform:scale(.8)}#fuse .res.on{opacity:1;transform:none}#fuse .res .ic{width:96px;height:96px;margin:0 auto}#fuse .res .ic svg{width:100%;height:100%}#fuse .res .t{font-size:22px;font-weight:bold;margin-top:8px}#fuse .res .s{font-size:13px;color:#d8ccb4;margin-top:6px}#fuse .k{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#8a7a60}@keyframes fshk{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}';document.head.appendChild(st);
