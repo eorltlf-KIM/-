@@ -3375,8 +3375,8 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   h+='<h5>룬 주머니 <small>'+S.length+' / '+N+' · 더블클릭: 장착</small></h5><div id="rbag">';
   for(var i=0;i<N;i++){var s=S[i];h+=s?'<div class="rc'+(SEL&&SEL.id==s.id&&SEL.g==s.g?' sel':'')+(NEW[s.id+s.g]?' nw':'')+'" data-id="'+s.id+'" data-g="'+s.g+'" style="border-color:'+RGC[s.g]+'99;box-shadow:0 0 6px '+RGC[s.g]+'33">'+runeSvg(s.id,s.g)+(s.n>1?'<b>×'+s.n+'</b>':'')+'</div>':'<div class="rc emp"></div>'}
   h+='</div><div id="rsel">';
-  if(SEL&&rCnt(SEL.id,SEL.g)>0){var r=RBY[SEL.id],g=SEL.g,n=rCnt(SEL.id,g);h+='<div class="t" style="color:'+RGC[g]+'">'+r.n+' <small>'+RGN[g]+' ×'+n+'</small></div><div style="font-size:11px;color:#9a8a70">'+'전설·신화 장비 소켓용'+'</div><div class="d">'+r.d(GM[g])+'</div><div class="bt"><button class="pbtn" data-act="eq">장착</button>'+(g<3?'<button class="pbtn" data-act="fuse" '+(n>=3?'':'disabled')+'>합성 3→1</button>':'')+'</div>'}
-  else h+='<div style="color:#8a7a60">룬을 누르면 정보와 합성 버튼이 나와요. 더블클릭하면 바로 장착 창이 열려요.</div>';
+  if(SEL&&rCnt(SEL.id,SEL.g)>0){var r=RBY[SEL.id],g=SEL.g,n=rCnt(SEL.id,g);h+='<div class="t" style="color:'+RGC[g]+'">'+r.n+' <small>'+RGN[g]+' ×'+n+'</small></div><div style="font-size:11px;color:#9a8a70">'+'전설·신화 장비 소켓용'+'</div><div class="d">'+r.d(GM[g])+'</div><div class="bt"><button class="pbtn" data-act="eq">장착</button>'+(g<3?'<button class="pbtn" data-act="fuse" '+(n>=3?'':'disabled')+'>합성 3개 (성공 20%)</button>':'')+'</div>'}
+  else h+='<div style="color:#8a7a60">룬을 누르면 정보와 합성 버튼이 나와요. 같은 룬 3개를 넣으면 20% 확률로 한 단계 위 등급이 되고, 실패하면 1개만 돌아와요. 더블클릭하면 바로 장착 창이 열려요.</div>';
   h+='</div></div>';
   return h}
  function draw(){var inv=$('inv');if(!inv||inv.classList.contains('hid'))return;var t=inv.querySelector('#ivtabs');if(t)t.outerHTML=tabsHtml();else{var h3=inv.querySelector('h3');if(!h3)return;h3.insertAdjacentHTML('afterend',tabsHtml())}
@@ -3497,6 +3497,27 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  function mig(){try{if(migrate()){recalc();try{saveGame()}catch(_){}}reg()}catch(e){}}
  var _lg=typeof loadGame=='function'?loadGame:null;if(_lg)loadGame=function(){var r=_lg.apply(this,arguments);mig();return r};
  setTimeout(mig,500);setInterval(function(){try{var bad=0;for(var id in (P.runes||{}))if(!RBY[id])bad=1;if(P.rsl&&Object.keys(P.rsl).length)bad=1;if(bad)mig()}catch(_){}},1500);
+})();
+/* ===== 룬 합성 가챠 (성공 20%) ===== */
+(function(){
+ var st=document.createElement('style');st.textContent='#fuse{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:Georgia,"Noto Serif KR",serif}#fuse .bx{width:340px;height:280px;position:relative;text-align:center}#fuse .r{position:absolute;width:58px;height:58px;left:141px;top:90px;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .3s}#fuse .r svg{width:100%;height:100%}#fuse .core{position:absolute;left:170px;top:119px;width:10px;height:10px;margin:-5px;border-radius:50%;transition:all .5s}#fuse .res{position:absolute;left:0;right:0;top:40px;opacity:0;transition:opacity .35s,transform .35s;transform:scale(.8)}#fuse .res.on{opacity:1;transform:none}#fuse .res .ic{width:96px;height:96px;margin:0 auto}#fuse .res .ic svg{width:100%;height:100%}#fuse .res .t{font-size:22px;font-weight:bold;margin-top:8px}#fuse .res .s{font-size:13px;color:#d8ccb4;margin-top:6px}#fuse .k{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#8a7a60}@keyframes fshk{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}';document.head.appendChild(st);
+ var BUSY=0;
+ window.FUSE_P=.2;
+ fuseRune=function(id,g){if(BUSY||g>=3||rCnt(id,g)<3)return;BUSY=1;P.runes[id][g-1]-=3;var ok=Math.random()<FUSE_P;if(ok)addRune(id,g+1);else addRune(id,g,1);try{saveGame()}catch(_){}
+  var r=RBY[id],c=RGC[g],c2=RGC[g+1],d=document.createElement('div');d.id='fuse';
+  d.innerHTML='<div class="bx"><div class="core"></div>'+[0,1,2].map(function(i){return '<div class="r" data-i="'+i+'">'+runeSvg(id,g)+'</div>'}).join('')+'<div class="res"></div><div class="k">클릭하면 닫혀요</div></div>';document.body.appendChild(d);
+  var rs=d.querySelectorAll('.r'),core=d.querySelector('.core'),res=d.querySelector('.res');var P0=[[-90,40],[0,-70],[90,40]];
+  rs.forEach(function(e,i){e.style.transform='translate('+P0[i][0]+'px,'+P0[i][1]+'px)'});
+  try{tn(330,.25,'sine',.04);tn(392,.25,'sine',.04,{at:.25});tn(494,.3,'sine',.04,{at:.5})}catch(_){}
+  setTimeout(function(){rs.forEach(function(e){e.style.transform='translate(0,0) scale(.6)';e.style.filter='drop-shadow(0 0 10px '+c+')'})},350);
+  setTimeout(function(){rs.forEach(function(e){e.style.opacity='0'});core.style.cssText+='width:70px;height:70px;margin:-35px;background:radial-gradient(rgba(255,255,255,.55),'+c+' 40%,transparent 70%);box-shadow:0 0 18px '+c;d.querySelector('.bx').style.animation='fshk .25s 3'},1050);
+  setTimeout(function(){core.style.opacity='0';
+   if(ok){res.innerHTML='<div class="ic" style="filter:drop-shadow(0 0 18px '+c2+')">'+runeSvg(id,g+1)+'</div><div class="t" style="color:'+c2+'">합성 성공!</div><div class="s"><b style="color:'+c2+'">'+r.n+'</b> '+RGN[g+1]+' 등급<br>'+r.d(GM[g+1])+'</div>';
+    try{tn(523,.4,'sine',.05);tn(659,.5,'sine',.045,{at:.1});tn(784,.6,'sine',.04,{at:.2});tn(1046,.8,'sine',.035,{at:.32})}catch(_){}}
+   else{res.innerHTML='<div class="ic" style="opacity:.8;filter:grayscale(.3) drop-shadow(0 0 6px '+c+')">'+runeSvg(id,g)+'</div><div class="t" style="color:#c9a090">합성 실패…</div><div class="s">룬 2개가 부서지고 <b style="color:'+c+'">'+r.n+' '+RGN[g]+'</b> 1개만 돌아왔어요</div>';
+    try{tn(220,.35,'sawtooth',.03,{to:110});tn(147,.5,'sine',.04,{at:.15})}catch(_){}}
+   res.classList.add('on');BUSY=2;renderGacha()},1650);
+  d.addEventListener('click',function(){if(BUSY!==2)return;d.remove();BUSY=0;renderGacha()})};
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
