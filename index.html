@@ -1402,7 +1402,7 @@ function runeOnVoid(x,y,m){const g=rG('b1','shatter');if(!g)return;const n=Math.
 /* 처치 훅: 전염 + 룬 드랍 */
 (function(){const ok=kill;kill=function(m){const cu=m.cu>0,cuv=m.cuv,cud=m.cud,mx2=m.x,my2=m.y;const r=ok.apply(this,arguments);
  const gc=rG('b2','contagion');if(cu&&gc){const R0=120+30*gc;for(const e of mon)if(!e.dead&&e!==m&&hyp(e.x-mx2,e.y-my2)<R0){e.cu=4;e.cuv=cuv;e.cud=cud;e.cuT=tt;const ex=e.x,ey=e.y;sfxs(mx2,my2,.45,(k,X,Y)=>{const TX=sx(ex,ey),TY=sy(ex,ey)-25;ctx.strokeStyle='rgba(190,90,255,'+(1-k)+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,Y-25);ctx.quadraticCurveTo((X+TX)/2,Math.min(Y,TY)-40,X+(TX-X)*k,Y-25+(TY-Y)*k);ctx.stroke()})}}
- if(P.zone=='field'&&m.l>=15){const ch=m.boss?.01:m.el?.02:.001;if(Math.random()<ch){const rr=pick(RUNES);loot.push({k:'r',x:mx2+R(-20,20),y:my2+R(-20,20),rid:rr.id,g:rollRuneG(m.l)})}}return r}})();
+ if(P.zone=='field'&&m.l>=15){const ch=m.boss?.3:m.el?.08:.005;if(Math.random()<ch){const rr=pick(RUNES);loot.push({k:'r',x:mx2+R(-20,20),y:my2+R(-20,20),rid:rr.id,g:rollRuneG(m.l)})}}return r}})();
 /* 결계 가시 */
 (function(){const oh=hurt;hurt=function(d,ml){const w=P.ward>0,h0=P.hp;const r=oh.apply(this,arguments);const g=rG('w2','thorns');if(w&&g&&P.hp<h0&&tt-(P.thT||0)>.4){P.thT=tt;for(const e of mon)if(!e.dead&&hyp(e.x-P.x,e.y-P.y)<170){dmg(e,.8*g,20);const ex=e.x,ey=e.y;sfxs(P.x,P.y,.3,(k,X,Y)=>{const TX=sx(ex,ey),TY=sy(ex,ey)-25;ctx.strokeStyle='rgba(255,220,130,'+(1-k)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X+(TX-X)*k*.6,Y-30+(TY-Y+30)*k*.6);ctx.lineTo(X+(TX-X)*Math.min(1,k*1.4),Y-30+(TY-Y+30)*Math.min(1,k*1.4));ctx.stroke()})}}return r}})();
 /* 매 프레임 룬 효과 */
