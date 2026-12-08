@@ -1022,7 +1022,7 @@ function tapAct(key,html,fn){if(!IS_TOUCH){fn();return}if(tcKey!==key){tcKey=key
  const tEnd=e=>{for(const t of e.changedTouches)if(t.identifier===tdown){tdown=null;P.atk=false}};
  cv.addEventListener('touchend',tEnd);cv.addEventListener('touchcancel',tEnd)})();
 const KM={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'};
-addEventListener('keydown',e=>{const k=KM[e.code];if(k){keys[k]=1;e.preventDefault();return}const c=e.code;
+addEventListener('keydown',e=>{const _ae=document.activeElement;if(_ae&&(_ae.tagName=='INPUT'||_ae.tagName=='TEXTAREA'||_ae.isContentEditable))return;const k=KM[e.code];if(k){keys[k]=1;e.preventDefault();return}const c=e.code;
  if((c=='Digit1'||c=='Digit2'||c=='Digit3')&&!e.repeat&&typeof hkUse=='function')hkUse(+c.slice(5)-1);if(c=='Space'){e.preventDefault();useSkill(P.slot)}
  if(c=='KeyQ')drinkPot();
  if(c=='Tab'){e.preventDefault();if(!e.repeat)tog('inv')}if(c=='KeyT')tog('tree');if(c=='KeyM')mmOn=!mmOn;if(c=='KeyP')tog('pet');if(c=='KeyH')recall();if(c=='Escape'){$('inv').classList.add('hid');$('tree').classList.add('hid');$('pet').classList.add('hid');$('gacha').classList.add('hid');closeNpc()}if(c=='KeyB')tog('gacha');if(c=='KeyF'&&!e.repeat)useE();if(c=='KeyR')tog('gacha')});
