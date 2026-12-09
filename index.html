@@ -3637,6 +3637,58 @@ document.addEventListener('touchstart',function(e){if(joy.id==null)return;var t=
  var el=tg.closest('[onclick],button');if(!el)return;if(el.closest('.panel,#npc,#inv,#tree,#sndp,#mbo,#gacha,#pet,#potcfg,#deadov'))return;
  e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:t.clientX,clientY:t.clientY,view:window}))},{capture:true,passive:false});
 })();
+</script>
+<style id="mlaycss">
+body.mob #hud{display:contents!important;transform:none!important}
+body.mob .flask{display:none!important}
+body.mob #hkb{display:none!important}
+body.mob #top{left:6px!important;top:6px!important;max-width:calc(100% - 206px)!important;font-size:11px!important;line-height:1.4!important;padding:4px 8px!important}
+body.mob #top .sp{margin:0 5px!important}
+body.mob #tm{right:6px!important;top:6px!important;bottom:auto!important;gap:4px!important}
+body.mob #tm button{width:44px!important;height:44px!important;padding:0!important;border-radius:9px!important}
+body.mob #tm .ic{transform:scale(.8)}
+body.mob #tm .lb{font-size:9px!important;margin-top:-3px}
+body.mob #tm .lki{transform:scale(.7);left:-4px!important;top:-4px!important}
+body.mob #mm{left:6px!important;top:auto!important;transform:scale(.56)!important;transform-origin:top left!important}
+body.mob #cfg{right:6px!important;top:56px!important;bottom:auto!important;width:36px!important;height:36px!important;font-size:18px!important;line-height:34px!important}
+body.mob #zmb{right:48px!important;left:auto!important;top:56px!important;bottom:auto!important;width:36px!important;height:36px!important;font-size:16px!important;line-height:34px!important}
+body.mob #hb{left:6px!important;transform:none!important;bottom:auto!important;font-size:10px!important;padding:3px 7px!important}
+body.mob #mbars{position:fixed;left:6px;right:6px;bottom:9px;display:flex;gap:6px;z-index:6;pointer-events:none}
+body.mob #mbars .b{flex:1;height:15px;border:1px solid #6a4a24;border-radius:8px;background:#0e0908e6;position:relative;overflow:hidden;box-shadow:0 1px 4px #000}
+body.mob #mbars .b i{position:absolute;left:0;top:0;bottom:0;width:100%;transition:width .12s}
+body.mob #mbars .hp i{background:linear-gradient(#f04040,#8a1010)}body.mob #mbars .mp i{background:linear-gradient(#4a90f0,#123a8a)}
+body.mob #mbars .b span{position:absolute;inset:0;text-align:center;font:bold 10px/15px sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+body.mob #joy{left:12px!important;bottom:34px!important;width:118px!important;height:118px!important}
+body.mob #hL{position:fixed!important;right:10px;bottom:34px;display:block!important}
+body.mob #hL .sk.big{width:80px!important;height:80px!important;border-radius:14px!important;padding-top:2px!important}
+body.mob #hL .sk.big svg{width:52px!important;height:52px!important}
+body.mob #hL .sk.big>div{font-size:10px!important}
+body.mob #hL .sk.big small{display:none!important}
+body.mob #bar{position:fixed!important;right:96px;bottom:34px;display:flex!important;flex-direction:column-reverse;gap:6px!important}
+body.mob #bar .sk,body.mob #hR #esl{width:52px!important;height:52px!important;border-radius:10px!important;padding-top:2px!important;font-size:10px!important}
+body.mob #bar .sk svg{width:26px!important;height:26px!important}
+body.mob #hR{position:fixed!important;right:154px;bottom:34px;display:block!important}
+body.mob #hR #esl #esi{height:30px!important;margin-top:0!important}
+body.mob #hR #esl #esi svg{width:28px!important;height:28px!important}
+body.mob #hR #esl small{font-size:9px!important}
+body.mob #rcb{position:fixed!important;right:158px;bottom:94px;width:44px!important;height:44px!important;margin:0!important}
+body.mob #rcb .rcr{width:44px!important;height:44px!important;left:-2px;top:-2px}
+body.mob #chips{right:10px!important;bottom:124px!important;gap:6px!important}
+body.mob #chips button{width:42px!important;height:42px!important;font-size:15px!important}
+body.mob #chips .echip{display:none!important}
+body.mob #xp{bottom:0!important;height:4px!important}
+body.mob #potln,body.mob #potlb{display:none!important}
+body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:150px!important}
+body.mob.land #mm{transform:scale(.48)!important}
+</style>
+<script>
+/* MLAY: 모바일 화면 배치 (조이스틱 + 오른손 버튼 묶음, 하단 HP/MP 바) */
+(function(){if(!IS_TOUCH)return;document.body.classList.add('mob');
+ var bars=document.createElement('div');bars.id='mbars';bars.innerHTML='<div class="b hp"><i id="mhpf"></i><span id="mhpt"></span></div><div class="b mp"><i id="mmpf"></i><span id="mmpt"></span></div>';document.body.appendChild(bars);
+ function place(){var land=innerWidth>innerHeight;document.body.classList.toggle('land',land);var t=$('top'),mm=$('mm'),hb=$('hb');var tb=t?t.getBoundingClientRect().bottom:50;var y=Math.max(tb,50)+6;if(mm)mm.style.setProperty('top',y+'px','important');var mh=mm?mm.getBoundingClientRect().height:90;if(hb)hb.style.setProperty('top',(y+mh+4)+'px','important')}
+ function upd(){try{var h=Math.max(0,Math.min(1,P.hp/S.hp)),m=Math.max(0,Math.min(1,P.mp/S.mp));$('mhpf').style.width=(h*100)+'%';$('mmpf').style.width=(m*100)+'%';$('mhpt').textContent=Math.ceil(P.hp)+' / '+Math.round(S.hp);$('mmpt').textContent=Math.floor(P.mp)+' / '+Math.round(S.mp)}catch(e){}}
+ setInterval(upd,100);setInterval(place,500);addEventListener('resize',place);setTimeout(place,50);upd();
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
