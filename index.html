@@ -3764,20 +3764,17 @@ var FB_DOMAIN='darkhunter.game';
    var go_=function(){sessionStorage.setItem('dh_intro','1');outro(function(){location.reload()})};
    if(!(snap.exists&&snap.data().data)&&localSave()){return ref(uid).set({data:localSave(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(go_)}
    go_()})}
- function outro(cb){var done=0,fin=function(){if(done)return;done=1;cb()};window.__lgz=performance.now();var bx=w.querySelector('.bx');if(bx){bx.style.transition='opacity .6s,transform .8s';bx.style.opacity='0';bx.style.transform='translateY(10px)';bx.style.pointerEvents='none'}
-  var ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1s ease .9s;display:flex;align-items:center;justify-content:center;z-index:5';var TX='불씨가 꺼지기 전에, 사냥을 시작한다',sp='';for(var i=0;i<TX.length;i++)sp+='<span style="display:inline-block;opacity:0;transform:translateY(6px);filter:blur(3px);animation:dhch .9s ease forwards;animation-delay:'+(1.2+i*.085).toFixed(2)+'s">'+(TX[i]==' '?'&nbsp;':TX[i])+'</span>';
-  if(!document.getElementById('dhchs')){var st2=document.createElement('style');st2.id='dhchs';st2.textContent='@keyframes dhch{to{opacity:1;transform:none;filter:none}}';document.head.appendChild(st2)}
-  ov.innerHTML='<div style="font:22px Georgia,serif;letter-spacing:4px;color:#e0c48a;text-shadow:0 0 14px #ff8a2a66;padding:0 20px;text-align:center">'+sp+'</div>';w.appendChild(ov);
-  requestAnimationFrame(function(){ov.style.opacity='1'});
-  var sk=function(){fin()};setTimeout(function(){w.addEventListener('click',sk);addEventListener('keydown',sk)},300);setTimeout(fin,4600)}
+ function outro(cb){var done=0,fin=function(){if(done)return;done=1;cb()};window.__lgz=performance.now();var bx=w.querySelector('.bx');if(bx){bx.style.transition='opacity .35s,transform .5s';bx.style.opacity='0';bx.style.transform='scale(.96)';bx.style.pointerEvents='none'}
+  var bg=document.getElementById('lgbg');if(bg){bg.style.transformOrigin='50% 55%';bg.style.transition='transform 1.2s cubic-bezier(.5,0,.75,0)';requestAnimationFrame(function(){bg.style.transform='scale(1.45)'})}
+  var ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s ease .75s;z-index:5;pointer-events:none';w.appendChild(ov);requestAnimationFrame(function(){ov.style.opacity='1'});
+  setTimeout(fin,1300)}
  function intro(){try{sessionStorage.removeItem('dh_intro')}catch(e){}
   var ov=document.getElementById('dhin');if(!ov){ov=document.createElement('div');ov.id='dhin';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:250;pointer-events:none';document.body.appendChild(ov)}
   window.__hidePl=1;
-  var z0=performance.now();(function zl(){var p=Math.min(1,(performance.now()-z0)/3600),e=1-Math.pow(1-p,3);try{var zu=1;try{zu=+localStorage.getItem('arpg_zoom')||1}catch(_){}ZOOM=(TCH?.7:1)*Math.max(1,Math.min(1.8,innerWidth/1280,innerHeight/720))*zu*(1+.25*(1-e));W=innerWidth/ZOOM;H=innerHeight/ZOOM}catch(_){}if(p<1)requestAnimationFrame(zl)})();
-  setTimeout(function(){ov.style.transition='opacity 1.4s ease';ov.style.opacity='.6'},300);
-  setTimeout(function(){try{arriveFx()}catch(e){window.__hidePl=0}},1300);
-  setTimeout(function(){ov.style.transition='opacity 1.6s ease';ov.style.opacity='0'},2500);
-  setTimeout(function(){window.__hidePl=0;ov.remove()},4300)}
+  var z0=performance.now();(function zl(){var p=Math.min(1,(performance.now()-z0)/2000),e=1-Math.pow(1-p,3);try{var zu=1;try{zu=+localStorage.getItem('arpg_zoom')||1}catch(_){}ZOOM=(TCH?.7:1)*Math.max(1,Math.min(1.8,innerWidth/1280,innerHeight/720))*zu*(1+.25*(1-e));W=innerWidth/ZOOM;H=innerHeight/ZOOM}catch(_){}if(p<1)requestAnimationFrame(zl)})();
+  setTimeout(function(){ov.style.transition='opacity 1.1s ease';ov.style.opacity='0'},120);
+  setTimeout(function(){try{arriveFx()}catch(e){window.__hidePl=0}},450);
+  setTimeout(function(){window.__hidePl=0;ov.remove()},2000)}
  function introBolt(){var x=P.x,y=P.y,pts=[],n=12;for(var i=0;i<=n;i++)pts.push([i==n?0:(Math.random()*2-1)*(i==0?30:16),-560+530*i/n]);
   var br=[];for(var b=0;b<3;b++){var at=3+Math.floor(Math.random()*6),q=[pts[at]];for(var j=1;j<4;j++)q.push([q[j-1][0]+(Math.random()*2-1)*18+(b%2?14:-14),q[j-1][1]+22]);br.push([at,q])}
   var hit=0;
