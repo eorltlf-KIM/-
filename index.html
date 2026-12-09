@@ -461,7 +461,7 @@ m1(r){const a=curA();P.face=a;P.spin=.3;P.sh=new Set();P.sm=(2+(r-1)*.5)*1.15;P.
 m2(r){const[x,y]=toward(450);zones.push({x,y,r:Math.round(60*Math.sqrt(r)),t:3,tk:0,m:(2+(r-1)*.5)*1.15*.7*.5*.75*.7,d:3})},
 m5(r){const[x,y]=toward(800),rd=170+(r-1)*15,m=5+(r-1);mets.push({x,y,t:0,dur:1.2,m,rd});ring(x,y,50,'#ff8a2a');const n=r-1,a0=R(0,6.283);for(let i=0;i<n;i++){const a=a0+i/n*6.283,d=rd*R(.9,1.3),ex=x+Math.cos(a)*d,ey=y+Math.sin(a)*d;mets.push({x:ex,y:ey,t:0,dur:.7,delay:1.2+i*.35,m:m*.3,rd:Math.round(rd*.55),ex:1})}},
 m3(r){let[x,y]=toward(600+50*r);const m=.6+(r-1)*.15,rd=140+(r-1)*15;if(D&&!walk(x,y,12)){const dx=x-P.x,dy=y-P.y,L=hyp(dx,dy)||1;let f=false;for(let d=L;d>=0;d-=12){const cx=P.x+dx/L*d,cy=P.y+dy/L*d;if(walk(cx,cy,12)){x=cx;y=cy;f=true;break}}if(!f){x=P.x;y=P.y}}dash(x,y,.14,()=>{nova(90,1.5,40)});P.dash.th=1}};
-function mpC(n){return Math.round(n.mp*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
+function mpC(n){if(n&&n.act=='E')return 0;/* 특수마법은 마나 소모 없음 */return Math.round(n.mp*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
 function useSkill(i){if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');const n=SN(i),r=sk(n.id);if(!r)return toast('스킬 트리(T)에서 습득하세요','#fc6');if(P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();P.mp-=mpC(n);P.cd[i]=cdOf(n);SK[n.id](r)}
 function leftSkill(){const i=P.slot,n=SN(i);if(!n||!sk(n.id)||P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();useSkill(i)}
 function basic(){if(P.zone=='town'||P.atkcd>0||P.dash)return;P.atkcd=1/(WT[S.wt].spd*(1+S.aspd/100));
@@ -854,7 +854,7 @@ function openSheetTab(){$('inv').classList.add('hid');if($('nsl').classList.cont
 function renderTree(){let h=`<h3>스킬 트리<span class=pts>포인트: ${P.sp} · 📘 패시브 강화서 ${shN()}</span><button class=rst onclick="resetSkills()">스킬 초기화 (200G)</button><span class=x onclick="tog('tree')">✕</span></h3><div class=tabs>${Object.keys(TREE).sort((a,b)=>(b=='staff')-(a=='staff')).map(k=>`<button class="tb ${k==treeTab?'on':''}" onclick="setTab('${k}')">${TREE[k].n}</button>`).join('')}</div><div class=cols>`;
  for(const c in TREE){const T=TREE[c];h+=`<div class="col ${c==treeTab?'act':''}"><h4 style="color:${T.c}">${T.n}</h4>`;
   T.nodes.forEach((n,i)=>{const r=sk(n.id),lv=lvReq(c,i),msg=lv>P.lvl?'필요 레벨 '+lv:(c!='c'&&c!='sp'&&c!='staff'&&i>0&&!sk(T.nodes[i-1].id)?'이전 스킬 필요':(r<n.max?(c=='c'?'다음 단계 필요: 📘 패시브 강화서 1개':'다음 단계 필요 포인트: '+(r+1)+'P'):'최대 단계'));
-   h+=`<div class="node ${r?'on':''} ${can(c,i)?'can':''}" data-c="${c}" data-i="${i}"><div class=ni>${skIcon(n.id,c,40)}</div><div class=nt><b>${n.n}</b><i class=rk><button class=rb onclick="skMinus('${n.id}')">−</button>${r}/${n.max}<button class=rb onclick="skPlus('${c}',${i})">+</button></i><small>${n.act?`${n.act=='E'?'[특수마법 · Space]':'[액티브 · 끌어서 장착]'} MP ${mpC(n)} · 쿨 ${+cdOf(n).toFixed(2)}s${n.cdf?' (5단계 '+n.cdf(5)+'s)':''}`:'[패시브]'}</small><p>${n.d(Math.max(r,1))}</p><em>${msg}</em></div></div>`});h+='</div>'}
+   h+=`<div class="node ${r?'on':''} ${can(c,i)?'can':''}" data-c="${c}" data-i="${i}"><div class=ni>${skIcon(n.id,c,40)}</div><div class=nt><b>${n.n}</b><i class=rk><button class=rb onclick="skMinus('${n.id}')">−</button>${r}/${n.max}<button class=rb onclick="skPlus('${c}',${i})">+</button></i><small>${n.act?`${n.act=='E'?'[특수마법 · Space] 마나 소모 없음':'[액티브 · 끌어서 장착] MP '+mpC(n)} · 쿨 ${+cdOf(n).toFixed(2)}s${n.cdf?' (5단계 '+n.cdf(5)+'s)':''}`:'[패시브]'}</small><p>${n.d(Math.max(r,1))}</p><em>${msg}</em></div></div>`});h+='</div>'}
  $('tree').innerHTML=h+'</div>'}
 function tog(id){if(curNpc)closeNpc();for(const q of['inv','tree','pet','gacha','nsl'])if(q!=id&&$(q))$(q).classList.add('hid');const e=$(id);e.classList.toggle('hid');tcKey=null;if(!e.classList.contains('hid')){id=='nsl'?renderNsl():id=='inv'?renderInv():id=='pet'?renderPet():id=='gacha'?renderGacha():renderTree()}$('tip').style.display='none'}
 function skPlus(c,i){const n=TREE[c].nodes[i];if(sk(n.id)>=n.max)return toast('이미 최대 단계입니다','#fc6');if(c=='c'){if(shN()<1)return toast('패시브 강화서가 필요합니다 (몬스터가 아주 드물게 드랍)','#fc6')}else if(P.sp<sk(n.id)+1)return toast('스킬 포인트가 부족합니다 (필요 '+(sk(n.id)+1)+'P)','#fc6');if(P.lvl<lvReq(c,i))return toast('필요 레벨 '+lvReq(c,i),'#f66');if(c!='c'&&c!='sp'&&c!='staff'&&i>0&&!sk(TREE[c].nodes[i-1].id))return toast('이전 스킬을 먼저 배워야 합니다','#f66');if(c=='c')useStk('sheet');else P.sp-=sk(n.id)+1;P.sk[n.id]=sk(n.id)+1;recalc();buildBar();renderTree();renderInv()}
@@ -1689,7 +1689,7 @@ SK.e1=function(r){P.shT=P.shM=2.5+.25*(r-1);P.shR=.5+.025*(r-1);
 SFXD.sk_e1=function(){tn(196,.6,'sine',.16,{to:392});tn(784,.5,'triangle',.05,{at:.03});tn(1176,.45,'sine',.035,{at:.08});ns(.35,.07,{f0:2500,f1:7000,ft:'highpass'});ns(.25,.12,{f0:500,f1:120,ft:'lowpass'})};
 (function(){var _h=hurt;hurt=function(d,ml){if(P.shT>0&&!P.dead){d*=1-(P.shR||.5);P.shHit=tt}return _h.call(this,d,ml)}})();
 (function(){var lt=performance.now();(function tk(){var n=performance.now(),dt=Math.min(.1,(n-lt)/1000);lt=n;if(P.ecd>0)P.ecd=Math.max(0,P.ecd-dt);if(P.shT>0)P.shT=Math.max(0,P.shT-dt);requestAnimationFrame(tk)})()})();
-var eHudId=-1;function eHud(force){var i=$('esi');if(!i)return;var id=eCur();if(force||id!==eHudId){eHudId=id;i.innerHTML=id?skIcon(id,'sp',30):'<span style="font-size:22px;color:#6a5a7a">✦</span>';$('est').textContent=id?eNode(id).n:'특수마법';$('est').style.color=id?'#e0c8ff':'#7a6a8a';$('esl').title=id?eNode(id).n+' (Space) · MP '+mpC(eNode(id))+' · 쿨 '+(+cdOf(eNode(id)).toFixed(1))+'초':'특수마법 (Space) — 스킬 트리에서 배우세요'}
+var eHudId=-1;function eHud(force){var i=$('esi');if(!i)return;var id=eCur();if(force||id!==eHudId){eHudId=id;i.innerHTML=id?skIcon(id,'sp',30):'<span style="font-size:22px;color:#6a5a7a">✦</span>';$('est').textContent=id?eNode(id).n:'특수마법';$('est').style.color=id?'#e0c8ff':'#7a6a8a';$('esl').title=id?eNode(id).n+' (Space) · 마나 소모 없음 · 쿨 '+(+cdOf(eNode(id)).toFixed(1))+'초':'특수마법 (Space) — 스킬 트리에서 배우세요'}
  var c=$('cde');if(c)c.style.height=P.ecd>0?(P.ecd/P.ecdM*100)+'%':'0'}
 setInterval(eHud,80);
 (function(){var _bb=buildBar;buildBar=function(){_bb.apply(this,arguments);eHudId=-1;eHud()};
@@ -3768,7 +3768,7 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
  function tIdx(c,i){if(c==S.wt&&i<3)return i;if(c==S.wt&&i==3)return 5;if(c==S.wt&&i==4)return 6;if(c=='j')return 3+i;return null}
  function close(){box.classList.remove('on')}
  function open(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n)return;var r=sk(n.id),idx=tIdx(c,i);
-  var info=n.act?((n.act=='E'?'특수마법':'액티브')+' · MP '+mpC(n)+' · 쿨 '+(+cdOf(n).toFixed(2))+'초'):'패시브';
+  var info=n.act?((n.act=='E'?'특수마법 · 마나 소모 없음':'액티브 · MP '+mpC(n))+' · 쿨 '+(+cdOf(n).toFixed(2))+'초'):'패시브';
   var h='<div class="hd"><div>'+skIcon(n.id,c,40)+'</div><div><b>'+n.n+'</b><small>'+r+' / '+n.max+'단계 · '+info+'</small></div><span class="x">✕</span></div>';
   h+='<div class="ds">'+n.d(Math.max(r,1))+'</div>';
   if(!r)h+='<div class="ms">아직 배우지 않은 스킬이에요. + 버튼으로 배울 수 있어요.</div>';
@@ -4266,8 +4266,8 @@ body.mob #rtab>div[style*='display:flex']{flex-wrap:wrap!important;gap:6px!impor
 <script>
 /* SKSTAT: 스킬 MP·쿨타임 크게 (툴팁 + 스킬 트리 줄) */
 (function(){
- function info(n){var mp=mpC(n),cd=cdOf(n),mpt,cdt;if(n.id=='m7'){mpt='초당 '+Math.round(12*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100));}else mpt=String(mp);cdt=cd<=0?'없음':(cd<1?cd.toFixed(1):(+cd.toFixed(1)))+'초';if(n.id=='m6')cdt=cd.toFixed(1)+'초 · 누르고 있기';if(n.id=='m7')cdt='유지형';return{mp:mpt,cd:cdt}}
- window.skStatBox=function(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n||!n.act)return '';var o=info(n),ty=n.act=='E'?'특수마법 · Space':'액티브 · 끌어서 장착';
+ function info(n){var mp=mpC(n),cd=cdOf(n),mpt,cdt;if(n.act=='E')mpt='없음';else if(n.id=='m7'){mpt='초당 '+Math.round(12*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100));}else mpt=String(mp);cdt=cd<=0?'없음':(cd<1?cd.toFixed(1):(+cd.toFixed(1)))+'초';if(n.id=='m6')cdt=cd.toFixed(1)+'초 · 누르고 있기';if(n.id=='m7')cdt='유지형';return{mp:mpt,cd:cdt}}
+ window.skStatBox=function(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n||!n.act)return '';var o=info(n),ty=n.act=='E'?'특수마법 · Space · 마나 소모 없음':'액티브 · 끌어서 장착';
   return '<div class="sksb"><div class="mp"><small>마나 소모</small><b>💧 '+o.mp+'</b></div><div class="cd"><small>쿨타임</small><b>⏱ '+o.cd+'</b></div></div><div class="skty">'+ty+'</div>'};
  var _rt=renderTree;renderTree=function(){_rt.apply(this,arguments);var t=$('tree');if(!t)return;t.querySelectorAll('.node[data-c]').forEach(function(nd){var n=TREE[nd.dataset.c]&&TREE[nd.dataset.c].nodes[+nd.dataset.i];if(!n||!n.act)return;var nt=nd.querySelector('.nt');if(!nt||nt.querySelector('.skst'))return;var o=info(n),b=nt.querySelector('b');var e=document.createElement('span');e.className='skst';e.innerHTML='<i class="m">💧'+o.mp+'</i><i class="c">⏱'+o.cd.replace(' · 누르고 있기','')+'</i>';if(b)b.insertAdjacentElement('afterend',e);else nt.appendChild(e)})};
  var st=document.createElement('style');st.textContent='.sksb{display:flex;gap:6px;margin:2px 0 6px}.sksb>div{flex:1;border-radius:7px;padding:5px 8px;display:flex;flex-direction:column;line-height:1.2}.sksb small{font-size:10.5px;opacity:.85}.sksb b{font-size:18px;font-weight:bold;white-space:nowrap}'+
