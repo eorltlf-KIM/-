@@ -3272,6 +3272,8 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   h+='<h5>장착 장비 소켓 <small>클릭: 룬 빼기</small></h5>';var EQ=[];for(var sl in P.eq){var it=P.eq[sl];if(it&&it.sock)EQ.push(it)}
   if(!EQ.length)h+='<div style="color:#8a7a60;font-size:12px;padding:4px 2px 2px">소켓이 있는 장비를 착용하고 있지 않아요. 전설 장비는 소켓 1~2개, 신화 장비는 2~3개가 붙어 있어요.</div>';
   EQ.forEach(function(it){h+='<div class="rk"><span style="width:26px;height:26px;border:1px solid '+RAR[it.rar].c+';border-radius:4px;display:inline-block;flex:none;background:#0c0907"></span><div class="nm" style="color:'+RAR[it.rar].c+'">'+it.name+'</div>';for(var i=0;i<it.sock;i++){var q=it.rn&&it.rn[i];h+='<span class="rso'+(q?' on':'')+'" data-isl="'+it.slot+'" data-si="'+i+'" style="'+(q?'border-color:'+RGC[q.g]+';box-shadow:0 0 7px '+RGC[q.g]+'66':'')+'" title="'+(q?'클릭: 빼기':'빈 소켓')+'">'+(q?runeSvg(q.id,q.g):'')+'</span>'}h+='</div>'});
+  var BG=[];(P.inv||[]).forEach(function(it,ix){if(it&&!it.scr&&it.sock&&it.rn&&it.rn.some(Boolean))BG.push([it,ix])});
+  if(BG.length){h+='<h5 style="margin-top:10px!important">가방 장비에 꽂힌 룬 <small>클릭: 룬 빼기</small></h5>';BG.forEach(function(x){var it=x[0];h+='<div class="rk"><span style="width:26px;height:26px;border:1px solid '+RAR[it.rar].c+';border-radius:4px;display:inline-block;flex:none;background:#0c0907"></span><div class="nm" style="color:'+RAR[it.rar].c+'">'+it.name+' <small class="rbagt">가방</small></div>';for(var i=0;i<it.sock;i++){var q=it.rn&&it.rn[i];h+='<span class="rso'+(q?' on':'')+'" data-iinv="'+x[1]+'" data-si="'+i+'" style="'+(q?'border-color:'+RGC[q.g]+';box-shadow:0 0 7px '+RGC[q.g]+'66':'')+'" title="'+(q?'클릭: 빼기':'빈 소켓')+'">'+(q?runeSvg(q.id,q.g):'')+'</span>'}h+='</div>'})}
   var RF=window.RF||(window.RF={g:0,k:'all',so:'g'}),tot=0;S.forEach(function(x){tot+=x.n});
   var F=S.filter(function(x){var r=RBY[x.id];return (!RF.g||x.g==RF.g)&&(RF.k=='all'||(RF.k=='st'?!!r.st:!!r.fx))});
   if(RF.so=='n')F.sort(function(a,b){return RBY[a.id].n.localeCompare(RBY[b.id].n)||b.g-a.g});
@@ -3307,7 +3309,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   toast(r.e+' '+r.n+' ('+RGN[g]+') 장착 → '+skName(r.sk),RGC[g]);try{sfx('eqJ')}catch(_){}if(rCnt(id,g)<1)SEL=null;renderGacha();try{saveGame()}catch(_){}}
  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var tb=t.closest('#ivtabs span');if(tb){INVT=tb.dataset.t;SEL=null;try{sfx('tick')}catch(_){}renderInv();return}
   if(!t.closest('#rtab'))return;var c=t.closest('#rbag .rc');if(c&&c.dataset.id){var nw=performance.now(),key=c.dataset.id+c.dataset.g;if(window.__rlc&&__rlc[0]==key&&nw-__rlc[1]<380){window.__rlc=null;popup(c.dataset.id,+c.dataset.g);return}window.__rlc=[key,nw];SEL={id:c.dataset.id,g:+c.dataset.g};NEW[SEL.id+SEL.g]=0;window.__rbs=$('rbag').scrollTop;try{sfx('sel')}catch(_){}draw();return}
-  var so=t.closest('.rso[data-isl]');if(so){var it=P.eq[so.dataset.isl];if(it&&it.rn&&it.rn[+so.dataset.si]){sockOut(it,+so.dataset.si);renderInv()}return}
+  var so=t.closest('.rso[data-isl]');if(so){var it=P.eq[so.dataset.isl];if(it&&it.rn&&it.rn[+so.dataset.si]){sockOut(it,+so.dataset.si);renderInv()}return}var sb=t.closest('.rso[data-iinv]');if(sb){var it2=P.inv[+sb.dataset.iinv];if(it2&&it2.rn&&it2.rn[+sb.dataset.si]){sockOut(it2,+sb.dataset.si);renderInv()}return}
   var ac=t.closest('[data-act]');if(ac){var k=ac.dataset.act;if(k=='craft'){craftRune();return}if(!SEL)return;if(k=='eq')popup(SEL.id,SEL.g);else if(k=='fuse')fuseRune(SEL.id,SEL.g);else if(k=='dust'){dustRune(SEL.id,SEL.g);if(rCnt(SEL.id,SEL.g)<1)SEL=null;renderGacha()}}},true);
  document.addEventListener('keydown',function(e){if(e.code=='Escape')closePop()});
  document.addEventListener('mousemove',function(e){if($('rpop')){tip.style.display='none';return}var c=e.target.closest&&e.target.closest('#rbag .rc,.rso.on');if(!c){tip.style.display='none';return}var id,g;if(c.dataset.id){id=c.dataset.id;g=+c.dataset.g}else{var it0=P.eq[c.dataset.isl],q=it0&&it0.rn&&it0.rn[+c.dataset.si];if(!q){tip.style.display='none';return}id=q.id;g=q.g}
@@ -4247,7 +4249,7 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 <style id="rtabread">
 #rtab h5{font-size:15px!important;color:#ffe2a0!important;margin:12px 0 7px!important;display:flex;align-items:baseline;gap:8px}
 #rtab h5 small{font-size:12.5px!important;color:#d0c0a0!important;margin-left:auto;font-weight:normal}
-#rtab .rk .nm{font-size:14px!important;font-weight:bold}
+#rtab .rk .nm{font-size:14px!important;font-weight:bold}#rtab .rbagt{font-size:10.5px;font-weight:normal;color:#d9bf86;border:1px solid #6a5636;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
 #rtab .rfb{gap:4px!important}#rtab .rfb span{font-size:12.5px!important;padding:4px 7px!important;color:#e6d6b6!important;border-color:#6a5636!important;background:#1a130e}
 #rtab .rfb span.on{color:#1a1208!important;background:#e0b860!important;border-color:#ffe08a!important;font-weight:bold}
 #rtab #rbag .rc em{font-size:12px!important;color:#f0e4c8!important;font-style:normal;text-shadow:0 0 3px #000,0 0 2px #000;opacity:1!important}
