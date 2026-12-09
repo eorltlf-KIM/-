@@ -471,7 +471,7 @@ function explode(x,y,r,m,kd){if(kd=='void'||kd=='voidS'){fx.push({x,y,life:.55,t
 function spawn(){const mr=MAPS[P.map].ml,ml=RI(mr[0],mr[1]),ts=MT.filter(t=>ml>=t.min&&(t.mp||0)==P.map),t=pick(ts),el=ml>=2&&Math.random()<(P.map?.12:.08),a=R(0,7),d=R(650,900)/ZOOM;
  const hp=Math.max(1,Math.round((20+ml*13)*t.hp*(el?4:1)*.4));mon.push({x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,t,l:ml,el,r:t.r*(el?1.35:1),hp,mh:hp,dm:(3+ml*1.6)*t.dm*(el?1.4:1),ac:R(0,1),rg:t.rg,fl:0,stun:0,sl:0,name:el?'정예 '+t.n:t.n})}
 function kill(m){m.dead=1;if(m.boss)bossKill(m);P.kills++;P.xp+=Math.round((6+m.l*3)*(m.el?4:1)*XPM*(1+(S.xp||0)/100));while(P.lvl<MAXLV&&P.xp>=need()){P.xp-=need();P.lvl++;P.sp++;recalc();P.hp=S.hp;P.mp=S.mp;txs.push({fl:1,x:P.x,y:P.y,s:'⬆ 레벨 업!  스킬 포인트 +1',col:'#ffd94a',sz:19,dur:2.2,t:0});ring(P.x,P.y,90,'#6cb4ff');levelBlast();renderTree();if(!$('gacha').classList.contains('hid'))renderGacha()}
- const lb=sk('c3')*.25+(S.mf||0);if(m.el&&Math.random()<GEMP){P.gems+=1;txt(m.x,m.y-34,'💎 영석조각 획득!','#6cf',1);ring(m.x,m.y,60,'#6cf');toast('💎 영석조각을 얻었다!  (보유 '+P.gems+')','#6cf');if(!$('pet').classList.contains('hid'))renderPet()}loot.push({k:'g',x:m.x,y:m.y,v:Math.round(RI(2,6)*m.l*(m.el?4:1)*(1+(S.gf||0)/100))});if(Math.random()<.08)loot.push({k:'p',x:m.x+10,y:m.y});if(Math.random()<(m.boss?.30:m.el?.03:.003))loot.push({k:'h',x:m.x+14,y:m.y+8});
+ const lb=sk('c3')*.25+(S.mf||0);if(m.el&&Math.random()<GEMP){P.gems+=1;txt(m.x,m.y-34,'💎+1','#6cf');if(!$('pet').classList.contains('hid'))renderPet()}loot.push({k:'g',x:m.x,y:m.y,v:Math.round(RI(2,6)*m.l*(m.el?4:1)*(1+(S.gf||0)/100))});if(Math.random()<.08)loot.push({k:'p',x:m.x+10,y:m.y});if(Math.random()<(m.boss?.30:m.el?.03:.003))loot.push({k:'h',x:m.x+14,y:m.y+8});
  let n=m.el?RI(1,3):0;if(Math.random()<.2+lb/200)n++;for(let i=0;i<n;i++){const it=genItem(m.l+RI(0,2),lb+(m.el?5:0),null,null,true);if(Math.random()<.5)continue;if(it.rar>=2&&Math.random()<.4)continue;if(it.rar==4){toast('✦ 신화 아이템 등장! ✦','#e63cff');mythicDrop(m.x,m.y)}loot.push({k:'i',x:m.x+R(-30,30),y:m.y+R(-30,30),it,t:0})}}
 function pickup(l){if(P.inv.length>=24)return toast('가방이 가득 찼습니다','#f66');P.inv.push(l.it);loot.splice(loot.indexOf(l),1);toast(l.it.name,RAR[l.it.rar].c);renderInv()}
 function update(dt){if(P.dead)return;tt+=dt;petUpd(dt);cloneUpd(dt);metUpd(dt);if(IS_TOUCH&&tdown===null){if(joy.on){mx=W/2+joy.x*200;my=H/2+joy.y*200}else if(P.tg){mx=sx(P.tg.x,P.tg.y);my=sy(P.tg.x,P.tg.y)}}
@@ -1641,7 +1641,7 @@ function smTab(k,t){var lk=(k=='enh'||k=='ref')?!ulOn('forge'):k=='bt'?!ulOn('bt
 var PROLE=['공격','수호','마력','속도','재물'];
 renderPet=function(){var g=Math.min(P.gems,5),on=P.sumT>0,pe=P.petEq;
  var bar=on?'<div class="pgb on" style="border-color:'+GR[P.sumG||0].c+'"><span>✨</span><b style="color:'+GR[P.sumG||0].c+'">['+GR[P.sumG||0].n+'] '+PETS[pe].n+' 소환 중</b><em>'+fmtT(P.sumT)+'</em></div>'
-  :'<div class="pgb'+(g>=5?' full':'')+'" onclick="castSummon()"><span>💎</span><div class=pgs>'+[0,1,2,3,4].map(function(i){return '<i'+(i<g?' class=f':'')+'></i>'}).join('')+'</div><b>'+P.gems+'/5</b></div>';
+  :'<div class="pgb'+(g>=5?' full':'')+'" onclick="castSummon()"><span>💎</span><div class=pgs>'+[0,1,2,3,4].map(function(i){return '<i'+(i<g?' class=f':'')+'></i>'}).join('')+'</div><b>'+Math.min(P.gems,5)+'/5</b></div><div class=pgo>💎 보유 영석조각 <b>'+P.gems+'</b>개</div>';
  var h='<h3>🐾 소환 <span class=phq data-tp="help">?</span><span class=x onclick="tog(\'pet\')">✕</span></h3>'+bar+'<div class=pls>';
  PETS.forEach(function(p,i){var sel=pe==p.id,L=sel&&on?(P.pets[p.id]||1):1,col=PT[p.t].c;
   h+='<div class="prw'+(sel?' sel':'')+'" data-tp="'+p.id+'" onclick="petPick('+p.id+')"><img src="'+petIcon(p.id,48)+'"><div class=pif><div><b style="color:'+col+'">'+p.n+'</b> <small>'+PROLE[i]+'</small>'+(sel&&on?' <small style="color:'+GR[P.sumG||0].c+'">· '+GR[P.sumG||0].n+'</small>':'')+'</div><div class=pss>'+p.st.map(function(q){return PSM[q[0]][0]+' +'+petVal(q[1],L)+PSM[q[0]][1]}).join(' · ')+'</div></div>'+(sel&&on?'<b class=pck>소환 중</b>':'')+'</div>'});
@@ -3870,7 +3870,7 @@ body.mob .sk .bcdt{font-size:34px!important}
  setInterval(function(){try{put(document.querySelector('#hL .sk.big'),P.cd[P.slot]||0)}catch(e){}try{put($('esl'),P.ecd||0)}catch(e){}},100)})();
 </script>
 <style>
-#ncards{position:fixed;right:10px;top:120px;z-index:31;display:flex;flex-direction:column;gap:6px;width:min(260px,62vw);pointer-events:none}
+#ncards{position:fixed;right:10px;top:120px;z-index:7;display:flex;flex-direction:column;gap:6px;width:min(260px,62vw);pointer-events:none}
 .ncard{pointer-events:auto;position:relative;background:linear-gradient(#241a10f2,#140e08f2);border:1px solid #8a6a32;border-left:3px solid #ffd94a;border-radius:8px;padding:7px 28px 7px 10px;color:#f0e0b0;box-shadow:0 3px 12px #000a;cursor:pointer;animation:ncin .3s ease;font-family:'Pretendard','Noto Sans KR',sans-serif}
 .ncard b{display:block;font-size:13px;color:#ffd94a;line-height:1.3}.ncard span{display:block;font-size:11.5px;line-height:1.4;color:#d8c8a0;margin-top:2px}
 .ncard .nx{position:absolute;right:4px;top:3px;width:22px;height:22px;border:0;background:none;color:#9a8a70;font-size:15px;cursor:pointer;padding:0;line-height:22px}
@@ -3906,7 +3906,7 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
  var st=document.createElement('style');st.textContent='.sk.big.mhold,#chips .chip.mhold{filter:brightness(1.25);transform:scale(.95)}';document.head.appendChild(st);
 })();
 </script>
-<style>#hb{display:none!important}</style>
+<style>#hb{display:none!important}#pet .pgo{text-align:right;font-size:12.5px;color:#9fd0ff;margin:-2px 4px 8px}#pet .pgo b{color:#fff;font-size:14px}</style>
 <script>
 /* HIDELOW: 일반·매직 아이템 숨기기 → 환경설정 */
 (function(){try{if(localStorage.getItem('arpg_hidelow')=='1'&&!hideLow)toggleHide()}catch(e){}
