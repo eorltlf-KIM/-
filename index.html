@@ -3843,6 +3843,16 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
   u.style.height=cd>0?Math.min(100,cd/mx*100)+'%':'0';t.textContent=cd>0?(cd>=1?Math.ceil(cd):cd.toFixed(1)):'';el.classList.toggle('cdn',cd>0)}}
  setInterval(upd,100);
 })();
+</script>
+<style>
+.bcdt{position:absolute;left:0;right:0;top:0;bottom:16px;display:flex;align-items:center;justify-content:center;font:bold 24px/1 sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 8px #000,0 0 2px #000;pointer-events:none;z-index:4}
+body.mob .bcdt{font-size:22px;bottom:12px}
+</style>
+<script>
+/* BIGCD: 큰 스킬 칸·특수마법 칸 남은 쿨타임 숫자 */
+(function(){function f(v){return v>0?(v>=1?Math.ceil(v):v.toFixed(1)):''}
+ function put(el,v){if(!el)return;var t=el.querySelector('.bcdt');if(!t){t=document.createElement('b');t.className='bcdt';el.appendChild(t)}var s=f(v);if(t.textContent!==s)t.textContent=s}
+ setInterval(function(){try{put(document.querySelector('#hL .sk.big'),P.cd[P.slot]||0)}catch(e){}try{put($('esl'),P.ecd||0)}catch(e){}},100)})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
