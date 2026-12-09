@@ -1145,7 +1145,6 @@ const mTn=(f,d,t,v)=>tn(f,d,t,v,{dest:AU.music,a:.25});
 function mScene(){if(P.zone=='town')return'town';return mon.some(m=>m.boss&&m.ag&&!m.dead)?'boss':'dun'}
 function mLoop(){try{if(AU.ctx&&AU.on&&AU.ctx.state=='running'){const sc=mScene();if(sc!=mSc){mSc=sc;mS=0}
  if(sc=='town'){townMus()}
- else if(window.FBGM&&FBGM.ok){}
  else if(sc=='dun'){const r=ROOT[P.map]||73.4;if(mS%16==0){mTn(r,8,'sine',.3);mTn(r*1.5,8,'triangle',.1);mTn(r*1.0595,8,'sine',.1)}if(mS%3==0&&Math.random()<.4)mTn(r*[2,2.38,3,3.56][RI(0,3)],.9,'triangle',.14);if(Math.random()<.12)tn(1500+Math.random()*1200,.18,'sine',.02,{dest:AU.music})}
  else{bossMus()}
  mS++}}catch(e){}
@@ -4364,27 +4363,6 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  function put(){var inv=$('inv');if(!inv||inv.classList.contains('hid'))return;var ft=inv.querySelector('.ft');if(!ft||ft.querySelector('.isb'))return;var b=document.createElement('button');b.className='isb';b.innerHTML='🧹 정리';b.title='등급 높은 순으로 정리 (소모품은 뒤로)';b.onclick=function(e){e.stopPropagation();invSortBtn()};ft.appendChild(b)}
  var _ri=renderInv;renderInv=function(){var r=_ri.apply(this,arguments);try{put()}catch(e){}return r};setInterval(put,500);
  var st=document.createElement('style');st.textContent='#inv .ft{display:flex;align-items:center;gap:8px}#inv .ft .isb{margin-left:auto;padding:5px 12px;background:#1c1510;border:1px solid #8a6a3a;border-radius:6px;color:#ffe2a0;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit}#inv .ft .isb:hover{background:#2a1f12;border-color:#e0b860}';document.head.appendChild(st);
-})();
-</script>
-<script>
-/* FBGM: 사냥터 배경음악 — throne_of_the_fallen을 3구간으로 나눠 반복 재생 (마을은 기존 생성형 음악 그대로) */
-(function(){
- var V='2',T={f1:{u:'bgm/f1.mp3',len:36,g:.75},f2:{u:'bgm/f2.mp3',len:48,g:.7},f3:{u:'bgm/f3.mp3',len:36,g:.72}};
- var F=window.FBGM={ok:false,cur:null,src:null,gain:null,buf:{},loading:{},mode:'wa',el:{},err:''};
- function url(k){return new URL(T[k].u+'?v='+V,document.baseURI).href}
- function load(k){if(F.buf[k]||F.loading[k]||!AU.ctx)return;F.loading[k]=1;fetch(url(k)).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){try{var pr=AU.ctx.decodeAudioData(ab,res,rej);if(pr&&pr.then)pr.then(res,rej)}catch(e){rej(e)}})}).then(function(b){F.buf[k]=b;F.ok=true}).catch(function(e){F.err=String(e&&e.message||e);F.fail=(F.fail||0)+1;F.loading[k]=F.fail>6?1:0;if(F.fail>=3&&F.mode=='wa'){F.mode='el';F.ok=true;console.warn('FBGM: WebAudio 실패 → audio 요소로 재생',F.err)}})}
- function want(){if(P.zone=='town'||P.dead)return null;if(typeof mon!='undefined'&&mon.some(function(m){return m.boss&&m.ag&&!m.dead}))return 'f2';return (P.map%2==0)?'f1':'f3'}
- function vol(k){return (AU.on?1:0)*(AU.mv==null?.5:AU.mv)*.55*T[k].g}
- /* audio 요소 대체 재생 */
- var fadeIv=null;
- function elStop(){for(var k in F.el){(function(a){var v0=a.volume,n=0;var iv=setInterval(function(){n++;a.volume=Math.max(0,v0*(1-n/12));if(n>=12){clearInterval(iv);a.pause()}},100)})(F.el[k])}F.el={};F.cur=null}
- function elPlay(k){elStop();var a=new Audio(url(k));a.loop=true;a.volume=0;F.el[k]=a;var p=a.play();if(p&&p.catch)p.catch(function(e){F.err='play '+e});var n=0;clearInterval(fadeIv);fadeIv=setInterval(function(){n++;a.volume=Math.min(1,vol(k)*n/15);if(n>=15)clearInterval(fadeIv)},100);F.cur=k}
- function stop(fade){if(F.mode=='el'){elStop();return}if(!F.src)return;var s=F.src,g=F.gain,t=AU.ctx.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+fade);s.stop(t+fade+.05)}catch(e){}F.src=null;F.gain=null;F.cur=null}
- function play(k){if(F.mode=='el'){elPlay(k);return}var b=F.buf[k];if(!b)return;stop(1.5);var c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,T[k].len);var t=c.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(T[k].g,t+1.5);s.connect(g);g.connect(AU.music);s.start(t+.02);F.src=s;F.gain=g;F.cur=k}
- setInterval(function(){if(!AU.ctx)return;if(AU.ctx.state=='suspended'){try{AU.ctx.resume()}catch(e){}}if(AU.ctx.state!='running')return;
-  if(F.mode=='wa')for(var k in T)load(k);
-  if(F.mode=='el'){for(var k2 in F.el)F.el[k2].volume=Math.min(1,vol(k2))}
-  if(!F.ok)return;var w=want();if(w===F.cur)return;if(!w){stop(1.2);return}if(F.mode=='el'||F.buf[w])play(w)},400);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
