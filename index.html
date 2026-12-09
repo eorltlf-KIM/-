@@ -4067,6 +4067,31 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
  var st=document.createElement('style');st.textContent='#tree .rk .rb{min-width:26px;font-weight:bold;letter-spacing:-1px}#tree .rk .rb:disabled{opacity:.3;cursor:default}#tree .rk .rbx.b2{color:#ffb0a0;border-color:#6a3a30}#tree .rk .rbx.b3{color:#ffe08a;border-color:#8a6a2a;background:#2a2010}'+
   '#tree .node.z0{border-color:#3a3530!important;background:#141210!important;box-shadow:none!important}#tree .node.z0 .ni{filter:grayscale(1) brightness(.6)}#tree .node.z0 .nt b{color:#8a8278!important}#tree .node.z0 .rk{color:#8a8278}#tree .node.z0 small{opacity:.6}';document.head.appendChild(st);
 })();
+</script>
+<style id="dragfx">
+@keyframes hkpulse{0%,100%{box-shadow:0 0 0 2px #ffd94a66,0 0 8px #ffb02a55;border-color:#c9a45a}50%{box-shadow:0 0 0 3px #ffd94acc,0 0 22px #ffcf4acc;border-color:#ffe08a}}
+body.hkdrag #hkb .hks,body.hkdrag #hL .sk.big,body.hkdrag #chips .chip{animation:hkpulse .7s ease-in-out infinite!important;border-color:#ffd94a!important;position:relative}
+body.hkdrag #hkb .hks::after,body.hkdrag #hL .sk.big::after,body.hkdrag #chips .chip::after{content:'';position:absolute;inset:0;background:rgba(255,217,74,.12);pointer-events:none;border-radius:inherit}
+body.hkdrag #hkb .hks.hkdrop,body.hkdrag #hL .sk.big.hkdrop,body.hkdrag #chips .chip.hkdrop{animation:none!important;transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 28px #ffe08a!important;border-color:#fff!important}
+body.hkdrag #hkb .hks.hkdrop::after,body.hkdrag #hL .sk.big.hkdrop::after,body.hkdrag #chips .chip.hkdrop::after{background:rgba(255,240,180,.3)}
+</style>
+<script>
+/* TMDD: 상단 메뉴 묶기 — [🎒 가방] [☰ 메뉴▾] , 메뉴 안에 소환·룬·내실·스킬 */
+(function(){
+ var tm=$('tm');if(!tm)return;
+ var inv=tm.querySelector('button[onclick="tog(\'inv\')"]');var items=[].slice.call(tm.querySelectorAll('button')).filter(function(b){return b!==inv});
+ if(inv){var lb=inv.querySelector('.lb');if(lb)lb.textContent='가방';inv.id='tmInv'}
+ var mb=document.createElement('button');mb.id='tmMenu';mb.innerHTML='<span class="ic">☰</span><span class="lb">메뉴</span><b id="tmmb"></b>';
+ var dd=document.createElement('div');dd.id='tmdd';items.forEach(function(b){dd.appendChild(b);b.addEventListener('click',function(){setTimeout(close,0)})});
+ tm.innerHTML='';if(inv)tm.appendChild(inv);tm.appendChild(mb);tm.appendChild(dd);
+ function close(){dd.classList.remove('on');mb.classList.remove('on');tm.style.zIndex=''}
+ mb.onclick=function(e){e.stopPropagation();dd.classList.toggle('on');mb.classList.toggle('on',dd.classList.contains('on'));tm.style.zIndex=dd.classList.contains('on')?'40':''};
+ document.addEventListener('pointerdown',function(e){if(!dd.classList.contains('on'))return;if(e.target.closest&&(e.target.closest('#tmdd')||e.target.closest('#tmMenu')))return;close()},true);
+ addEventListener('keydown',function(e){if(e.code=='Escape')close()});
+ window.tmClose=close;
+ setInterval(function(){var n=0,dot=0;dd.querySelectorAll('button').forEach(function(b){if(b.classList.contains('lk'))return;var x=b.querySelector('b');var v=x?parseInt(x.textContent,10):0;if(v>0&&getComputedStyle(x).display!='none')n+=v;if(b.classList.contains('nwu'))dot=1});
+  var t=$('tmmb'),s=n?String(n):(dot?'!':'');if(t.textContent!==s)t.textContent=s},500);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -4257,19 +4282,28 @@ var FB_DOMAIN='darkhunter.game';
 })();
 
 </script>
-<style id="dragfx">
-@keyframes hkpulse{0%,100%{box-shadow:0 0 0 2px #ffd94a66,0 0 8px #ffb02a55;border-color:#c9a45a}50%{box-shadow:0 0 0 3px #ffd94acc,0 0 22px #ffcf4acc;border-color:#ffe08a}}
-body.hkdrag #hkb .hks,body.hkdrag #hL .sk.big,body.hkdrag #chips .chip{animation:hkpulse .7s ease-in-out infinite!important;border-color:#ffd94a!important;position:relative}
-body.hkdrag #hkb .hks::after,body.hkdrag #hL .sk.big::after,body.hkdrag #chips .chip::after{content:'';position:absolute;inset:0;background:rgba(255,217,74,.12);pointer-events:none;border-radius:inherit}
-body.hkdrag #hkb .hks.hkdrop,body.hkdrag #hL .sk.big.hkdrop,body.hkdrag #chips .chip.hkdrop{animation:none!important;transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 28px #ffe08a!important;border-color:#fff!important}
-body.hkdrag #hkb .hks.hkdrop::after,body.hkdrag #hL .sk.big.hkdrop::after,body.hkdrag #chips .chip.hkdrop::after{background:rgba(255,240,180,.3)}
-</style>
-<style id="tmeq">
-@media (min-width:900px) and (max-width:1199px){body:not(.mob) #tm button{width:104px!important;height:42px;justify-content:center;padding:6px 6px;gap:6px;box-sizing:border-box}body:not(.mob) #tm kbd{display:none}}
-@media (min-width:1200px){
-body:not(.mob) #tm button{width:136px;height:42px;justify-content:center;padding:6px 8px;gap:7px;box-sizing:border-box}
-body:not(.mob) #tm .lb{min-width:0;white-space:nowrap}
-}
-body:not(.mob) #tm #nsb:not(:empty){position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d22;color:#fff;font:bold 12px/20px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #1a1410}
+<style id="tmddcss">
+#tm{gap:8px}
+#tm #tmInv,#tm #tmMenu{width:auto!important;height:40px;padding:6px 10px!important;gap:6px;justify-content:center;flex-direction:row}
+#tm #tmMenu .ic{font-size:18px;line-height:1;color:#e8d8b0}
+#tm #tmMenu.on{border-color:#e0b860;background:#2a1f12}
+#tm #tmmb:empty{display:none}
+#tm #tmmb{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d22;color:#fff;font:bold 12px/20px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #1a1410}
+#tmdd{display:none;position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;gap:3px;padding:6px;min-width:178px;background:#1a1410f5;border:2px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #000a;z-index:9}
+#tmdd.on{display:flex}
+#tm #tmdd button{width:100%!important;height:40px!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:6px 10px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;font-size:14px}
+#tm #tmdd button:hover{background:#2a1f12!important;border-color:#5a4a30!important}
+#tm #tmdd button .ic{font-size:19px!important;transform:none!important}
+#tm #tmdd button .lb{font-size:14px!important;margin:0!important}
+#tm #tmdd button kbd{display:inline-block!important;margin-left:auto}
+#tm #tmdd button b:not(:empty){position:static!important;order:2;margin-left:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#d22;color:#fff;font:bold 11px/18px Arial,sans-serif;text-align:center;box-shadow:none}
+#tm #tmdd button kbd{order:3}
+#tm #tmdd button.lk .lki{left:2px!important;top:2px!important}
+body.mob #tm #tmInv,body.mob #tm #tmMenu{width:auto!important;height:40px!important;padding:0 9px!important;flex-direction:row!important;gap:4px!important}
+body.mob #tm #tmInv .lb,body.mob #tm #tmMenu .lb{font-size:12px!important;margin:0!important}
+body.mob #tm #tmInv .ic{transform:scale(.85)}
+body.mob #tmdd{min-width:160px}
+body.mob #tm #tmdd button kbd{display:none!important}
+html body.mob #top{max-width:calc(100% - 190px)!important}
 </style>
 </body></html>
