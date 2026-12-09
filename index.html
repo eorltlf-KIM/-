@@ -3928,6 +3928,15 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
   else{p.style.removeProperty('top');p.style.removeProperty('right');p.style.setProperty('left',Math.max(6,Math.min(innerWidth-pw-6,r.left))+'px','important')}}
  b.addEventListener('click',function(){place()});setInterval(place,300);addEventListener('resize',place);
 })();
+</script>
+<style>#tip,#tip2{counter-reset:aopt}#tip .ta:not(.imp)>span:first-child::before,#tip2 .ta:not(.imp)>span:first-child::before{counter-increment:aopt;content:counter(aopt);display:inline-block;min-width:15px;height:15px;line-height:15px;margin-right:6px;border-radius:50%;background:#3a2c1a;border:1px solid #8a6a3a;color:#ffd94a;font-size:10px;font-weight:700;text-align:center;vertical-align:1px}</style>
+<script>
+/* NPCSYNC: 모바일 NPC 창 배치 클래스를 열자마자 바로 적용 (아래에 잠깐 떴다 올라가는 깜빡임 방지) */
+(function(){if(!IS_TOUCH)return;
+ function sync(){var n=$('npc');var on=!!(n&&!n.classList.contains('hid'));document.body.classList.toggle('npco',on);document.body.className=document.body.className.replace(/\bnpc-\w+/g,'').trim();if(on&&typeof curNpc!='undefined'&&curNpc)document.body.classList.add('npc-'+curNpc.id)}
+ ['openNpc','closeNpc','renderNpc'].forEach(function(f){var o=window[f];if(typeof o!='function')return;window[f]=function(){if(f=='openNpc')document.body.classList.add('npco');var r=o.apply(this,arguments);sync();return r}});
+ new MutationObserver(sync).observe($('npc'),{attributes:true,attributeFilter:['class']});
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -4118,5 +4127,4 @@ var FB_DOMAIN='darkhunter.game';
 })();
 
 </script>
-<style>#tip,#tip2{counter-reset:aopt}#tip .ta:not(.imp)>span:first-child::before,#tip2 .ta:not(.imp)>span:first-child::before{counter-increment:aopt;content:counter(aopt);display:inline-block;min-width:15px;height:15px;line-height:15px;margin-right:6px;border-radius:50%;background:#3a2c1a;border:1px solid #8a6a3a;color:#ffd94a;font-size:10px;font-weight:700;text-align:center;vertical-align:1px}</style>
 </body></html>
