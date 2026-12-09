@@ -1254,8 +1254,8 @@ function NS(){return P.job?5:3}
 function SN(i){return i==6?(TREE[S.wt].nodes[4]||TREE[S.wt].nodes[0]):i==5?(TREE[S.wt].nodes[3]||TREE[S.wt].nodes[0]):i<3?TREE[S.wt].nodes[i]:(TREE.j?TREE.j.nodes[i-3]:TREE[S.wt].nodes[0])}
 var JOBS={
  white:{n:'백마법사',c:'#ffe08a',e:'✨',desc:'성스러운 빛으로 적을 태우고 자신을 지키는 수호자. 생존력이 가장 뛰어납니다.',pas:'최대 생명력 +25% · 생명력 재생 +5/초',
-  nodes:[{id:'w1',n:'성스러운 빛',act:5,cd:2,mp:18,max:5,d:r=>{r=Math.max(r,1);return`주변(반경 ${170+15*(r-1)})의 적에게 기본공격의 ${Math.round((9+2.6*(r-1))*100)}% 피해 + 최대 생명력의 ${Math.round((5+1.5*r))}% 회복`}},
-         {id:'w2',n:'수호의 결계',act:6,cd:7.5,mp:25,max:5,d:r=>{r=Math.max(r,1);return`${(6+.8*r).toFixed(1)}초간 받는 피해 ${Math.round((.45+.05*r)*100)}% 감소 + 매초 최대 생명력의 3% 회복`}}]},
+  nodes:[{id:'w1',n:'성스러운 빛',act:5,cd:3,mp:18,max:5,d:r=>{r=Math.max(r,1);return`주변(반경 ${170+15*(r-1)})의 적에게 기본공격의 ${Math.round((4+(r-1))*100)}% 피해 + 최대 생명력의 ${+(4+.8*r).toFixed(1)}% 회복`}},
+         {id:'w2',n:'수호의 결계',act:6,cd:14,mp:25,max:5,d:r=>{r=Math.max(r,1);return`${(4+.5*r).toFixed(1)}초간 받는 피해 ${Math.round((.30+.05*r)*100)}% 감소 + 매초 최대 생명력의 2% 회복`}}]},
  black:{n:'흑마법사',c:'#c06aff',e:'🌑',desc:'금지된 암흑 마법으로 적을 저주하고 꿰뚫는 파괴자. 화력이 가장 강합니다.',pas:'공격력 +25%',
   nodes:[{id:'b1',n:'암흑 구체',act:5,cd:1.25,mp:14,max:5,d:r=>{r=Math.max(r,1);return`적을 관통하는 느린 암흑 구체 발사 (기본공격의 ${Math.round((5+1.4*(r-1))*100)}%), 끝에서 폭발해 같은 피해`}},
          {id:'b2',n:'저주의 역병',act:6,cd:4,mp:20,max:5,d:r=>{r=Math.max(r,1);return`커서 위치 반경 200의 적을 6초간 저주: 받는 피해 +${Math.round((.3+.06*r)*100)}%, 0.5초마다 기본공격의 ${Math.round((1+.35*(r-1))*100)}% 피해`}}]},
@@ -1269,12 +1269,12 @@ SKG.b1=`<circle cx="22" cy="26" r="11" fill="#2a0a3a" stroke="#c06aff" stroke-wi
 SKG.b2=`<path d="M24 9c-8 0-12 6-12 11 0 4 2 6 4 7v5h16v-5c2-1 4-3 4-7 0-5-4-11-12-11z" fill="#3a1a4a" stroke="#c06aff" stroke-width="2"/><circle cx="19" cy="21" r="3" fill="#e0b0ff"/><circle cx="29" cy="21" r="3" fill="#e0b0ff"/><path d="M20 32v4M24 32v4M28 32v4" stroke="#c06aff" stroke-width="2"/>`;
 SKG.s1=`<circle cx="24" cy="15" r="6" fill="#e8f0e0"/><circle cx="22" cy="14" r="1.5" fill="#2a2"/><circle cx="26" cy="14" r="1.5" fill="#2a2"/><path d="M24 21v13M18 25l12 0M18 29h12M20 34l-3 7M28 34l3 7" stroke="#e8f0e0" stroke-width="2.2" stroke-linecap="round"/>`;
 SKG.s2=`<circle cx="24" cy="24" r="8" fill="#6fdc9a55" stroke="#6fdc9a" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>{const a=i*1.047;return`<path d="M${24+Math.cos(a)*10} ${24+Math.sin(a)*10}q${Math.cos(a+.6)*6} ${Math.sin(a+.6)*6} ${Math.cos(a)*9} ${Math.sin(a)*9}" stroke="#b0ffcf" stroke-width="2" fill="none" stroke-linecap="round"/>`}).join('')}`;
-SK.w1=r=>{const R0=170+15*(r-1),m=9+2.6*(r-1),x=P.x,y=P.y;for(const e of mon)if(!e.dead&&hyp(e.x-x,e.y-y)<R0+e.r)dmg(e,m,40);const h=S.hp*(.05+.015*r);P.hp=Math.min(S.hp,P.hp+h);txt(P.x,P.y-40,'+'+Math.round(h),'#9f9');
+SK.w1=r=>{const R0=170+15*(r-1),m=4+(r-1),x=P.x,y=P.y;for(const e of mon)if(!e.dead&&hyp(e.x-x,e.y-y)<R0+e.r)dmg(e,m,40);const h=S.hp*(.04+.008*r);P.hp=Math.min(S.hp,P.hp+h);txt(P.x,P.y-40,'+'+Math.round(h),'#9f9');
  fx.push({x,y,life:.9,t:0,dr:k=>{const rr=R0*Math.min(1,k*2.2),al=1-k;ctx.globalAlpha=al;ctx.shadowColor='#ffd94a';ctx.shadowBlur=12;ctx.strokeStyle='#ffe08a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,rr,0,7);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,rr*.75,0,7);ctx.stroke();ctx.lineWidth=5;ctx.strokeStyle='rgba(255,246,200,.9)';ctx.beginPath();ctx.moveTo(-rr*.7,0);ctx.lineTo(rr*.7,0);ctx.moveTo(0,-rr*.7);ctx.lineTo(0,rr*.7);ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#ffe08a';for(let i=0;i<8;i++){const a=i*.785+k;ctx.beginPath();ctx.moveTo(Math.cos(a)*rr*.78,Math.sin(a)*rr*.78);ctx.lineTo(Math.cos(a)*rr*.95,Math.sin(a)*rr*.95);ctx.stroke()}const g=ctx.createRadialGradient(0,0,0,0,0,rr);g.addColorStop(0,'rgba(255,246,200,.45)');g.addColorStop(1,'rgba(255,224,138,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rr,0,7);ctx.fill();ctx.globalAlpha=1;ctx.shadowBlur=0}});
  for(let i=0;i<9;i++){const a=i/9*6.28+R(0,.5),d=R(.15,.85)*R0,bx=x+Math.cos(a)*d,by=y+Math.sin(a)*d,dl=i*.04;sfxs(bx,by,.7+dl,(k,X,Y)=>{const q=Math.max(0,(k*(.7+dl)-dl)/.7);if(q<=0)return;const w=(q<.2?q/.2:1-(q-.2)/.8)*9;ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,Y-260,0,Y);g.addColorStop(0,'rgba(255,240,180,0)');g.addColorStop(1,'rgba(255,240,180,.85)');ctx.fillStyle=g;ctx.fillRect(X-w,Y-260,w*2,260);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(X-w*.3,Y-260,w*.6,260)})}
  sfxs(x,y,.6,(k,X,Y)=>{ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,Y-320,0,Y);g.addColorStop(0,'rgba(255,240,180,0)');g.addColorStop(1,'rgba(255,240,180,'+(.7*(1-k))+')');ctx.fillStyle=g;ctx.fillRect(X-30,Y-320,60,320)});
  for(let i=0;i<14;i++)feather(x+R(-20,20),y+R(-10,10))};
-SK.w2=r=>{P.ward=6+.8*r;P.wardR=.45+.05*r;ring(P.x,P.y,90,'#ffe08a');ring(P.x,P.y,140,'#fff');for(let i=0;i<10;i++)feather(P.x+R(-30,30),P.y+R(-15,15));toast('✨ 수호의 결계','#ffe08a')};
+SK.w2=r=>{P.ward=4+.5*r;P.wardR=.30+.05*r;ring(P.x,P.y,90,'#ffe08a');ring(P.x,P.y,140,'#fff');for(let i=0;i<10;i++)feather(P.x+R(-30,30),P.y+R(-15,15));toast('✨ 수호의 결계','#ffe08a')};
 SK.b1=r=>{const a=curA();shoot(a,{k:'void',speed:380,mult:5+1.4*(r-1),pierce:true,aoe:110,life:1.2,col:'#b05aff',r:11})};
 SK.b2=r=>{const[x,y]=toward(500);for(const e of mon)if(!e.dead&&hyp(e.x-x,e.y-y)<200+e.r){e.cu=6;e.cuv=.3+.06*r;e.cud=1+.35*(r-1);e.cuT=tt}
  fx.push({x,y,life:1.6,t:0,dr:k=>{const al=k<.15?k/.15:1-(k-.15)/.85;ctx.globalAlpha=al*.8;for(let i=0;i<9;i++){const a=i*.698+k*1.2,d=60+((i*37)%70),g=ctx.createRadialGradient(Math.cos(a)*d,Math.sin(a)*d,0,Math.cos(a)*d,Math.sin(a)*d,80);g.addColorStop(0,'rgba(70,10,100,.55)');g.addColorStop(1,'rgba(30,0,50,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d,80,0,7);ctx.fill()}
@@ -1292,7 +1292,7 @@ function sfxs(x,y,life,fn){fx.push({x,y,life,t:0,dr:k=>{ctx.save();ctx.setTransf
 function feather(x,y){const vx=R(-40,40),vy=R(-90,-40),sw=R(0,6.28);sfxs(x,y,1.3,(k,X,Y)=>{const px=X+vx*k+Math.sin(k*8+sw)*10,py=Y-20+vy*k+k*k*30;ctx.globalAlpha=1-k;ctx.translate(px,py);ctx.rotate(Math.sin(k*6+sw)*.8);ctx.fillStyle='#fff8e0';ctx.beginPath();ctx.ellipse(0,0,2.4,6.5,0,0,7);ctx.fill();ctx.strokeStyle='#e8c870';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(0,7);ctx.stroke()})}
 function ghostFace(ctx2,x,y,s,a){ctx2.save();ctx2.translate(x,y);ctx2.scale(s,s);ctx2.globalAlpha*=a;const g=ctx2.createLinearGradient(0,-14,0,14);g.addColorStop(0,'rgba(220,255,235,.95)');g.addColorStop(1,'rgba(111,220,154,0)');ctx2.fillStyle=g;ctx2.beginPath();ctx2.moveTo(-8,0);ctx2.quadraticCurveTo(-9,-14,0,-14);ctx2.quadraticCurveTo(9,-14,8,0);ctx2.quadraticCurveTo(6,10,0,16);ctx2.quadraticCurveTo(-6,10,-8,0);ctx2.fill();ctx2.fillStyle='#0a1a12';ctx2.beginPath();ctx2.ellipse(-3,-6,1.8,2.6,0,0,7);ctx2.ellipse(3,-6,1.8,2.6,0,0,7);ctx2.ellipse(0,1,2,3.2,0,0,7);ctx2.fill();ctx2.restore()}
 
-function jobUpd(dt){if(!ALLY||!JOBS)return;if(P.ward>0){P.ward-=dt;P.hp=Math.min(S.hp,P.hp+S.hp*.03*dt)}
+function jobUpd(dt){if(!ALLY||!JOBS)return;if(P.ward>0){P.ward-=dt;P.hp=Math.min(S.hp,P.hp+S.hp*.02*dt)}
  for(const m of mon)if(m.cu>0&&!m.dead){m.cu-=dt;m.ct=(m.ct||0)-dt;if(m.ct<=0){m.ct=.5;dmg(m,m.cud,0,1)}}
  for(const a of ALLY){a.t-=dt;a.ac-=dt;let tg=null,bd=520;for(const e of mon){if(e.dead)continue;const d=hyp(e.x-a.x,e.y-a.y);if(d<bd){bd=d;tg=e}}
   let tx,ty;if(tg){tx=tg.x;ty=tg.y}else{tx=P.x+Math.cos(a.ph)*60;ty=P.y+Math.sin(a.ph)*40}const dx=tx-a.x,dy=ty-a.y,d=hyp(dx,dy)||1;a.d=dx>=0?1:-1;
@@ -1388,7 +1388,7 @@ function skCls(id){return id[0]=='m'?'staff':'j'}
   else if(gl)for(const m of nw)m.lava=1;LAVA.g=gl});
  w('w1',(o,r)=>{const x=P.x,y=P.y,R0=170+15*(r-1);o(r);const gj=rG('w1','judg'),gg=rG('w1','grace');
   if(gj)for(const e of mon)if(!e.dead&&hyp(e.x-x,e.y-y)<R0+e.r){e.jd=2;e.jdm=1.5*gj}
-  if(gg){const h=S.hp*(.05+.015*r)*.5*gg;P.hp=Math.min(S.hp,P.hp+h);P.rg=5;P.rgv=15*gg;for(let i=0;i<10;i++)sparks.push({x:P.x+R(-20,20),y:P.y+R(-10,10),vx:R(-10,10),vy:R(-40,-15),life:1.2,t:0,c:'#ffe8a0',r:2})}});
+  if(gg){const h=S.hp*(.04+.008*r)*.5*gg;P.hp=Math.min(S.hp,P.hp+h);P.rg=5;P.rgv=15*gg;for(let i=0;i<10;i++)sparks.push({x:P.x+R(-20,20),y:P.y+R(-10,10),vx:R(-10,10),vy:R(-40,-15),life:1.2,t:0,c:'#ffe8a0',r:2})}});
  w('w2',(o,r)=>{o(r);const ga=rG('w2','aegis');if(ga){P.ward*=1+.3*ga;P.aeg=ga}else P.aeg=0});
  w('b1',(o,r)=>{const n0=proj.length;o(r);const p=proj[proj.length-1];if(p&&proj.length>n0){const gg=rG('b1','grav');if(gg)p.grav=100+20*gg}});
  w('b2',(o,r)=>{o(r);const gw=rG('b2','wither');if(gw)for(const e of mon)if(e.cu>5.9){e.cud*=1+.4*gw;e.wth=1}});
