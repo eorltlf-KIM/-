@@ -3917,16 +3917,16 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
  setTimeout(add,600);setInterval(function(){var c=$('hidelow');if(!c)add();else if(c.checked!==!!hideLow)c.checked=!!hideLow},1000);
 })();
 </script>
-<style>#zmp .zx{margin-left:8px;border:0;background:none;color:#9a8a70;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}#zmp .zx:hover{color:#ffd94a}#zmp .t span{margin-left:auto}body.mob #zmp .ft>span{display:none}body.mob #zmp.on{bottom:auto!important}body.mob #zmp .ft{justify-content:flex-end}</style>
+<style>#zmp .zx{margin-left:8px;border:0;background:none;color:#9a8a70;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}#zmp .zx:hover{color:#ffd94a}#zmp .t span{margin-left:auto}body.mob #zmp .ft>span{display:none}#zmp.zt{bottom:auto!important}body.mob #zmp.on{bottom:auto!important}body.mob #zmp .ft{justify-content:flex-end}</style>
 <script>
 /* ZMPOS: 화면 배율 창을 돋보기 옆에 + 닫기 ✕ */
 (function(){var p=$('zmp'),b=$('zmb');if(!p||!b)return;
  var t=p.querySelector('.t');if(t&&!t.querySelector('.zx')){var x=document.createElement('button');x.className='zx';x.setAttribute('aria-label','닫기');x.textContent='✕';t.appendChild(x);x.addEventListener('click',function(e){e.stopPropagation();p.classList.remove('on');b.classList.remove('on')})}
  function place(){if(!p.classList.contains('on'))return;var r=b.getBoundingClientRect();if(!r.width)return;var pw=p.offsetWidth||230,ph=p.offsetHeight||120;
-  if(r.top<innerHeight/2){var top=Math.max(6,r.top);var left=r.left>innerWidth/2?r.left-pw-8:r.right+8;left=Math.max(6,Math.min(innerWidth-pw-6,left));
-   p.style.setProperty('top',top+'px','important');p.style.setProperty('left',left+'px','important');p.style.setProperty('bottom','auto','important');p.style.setProperty('right','auto','important')}
+  p.classList.toggle('zt',r.top<innerHeight/2);if(r.top<innerHeight/2){var top=Math.max(6,r.top);var left=r.left>innerWidth/2?r.left-pw-8:r.right+8;left=Math.max(6,Math.min(innerWidth-pw-6,left));
+   p.style.setProperty('top',top+'px','important');p.style.setProperty('left',left+'px','important');p.style.setProperty('right','auto','important')}
   else{p.style.removeProperty('top');p.style.removeProperty('right');p.style.setProperty('left',Math.max(6,Math.min(innerWidth-pw-6,r.left))+'px','important')}}
- b.addEventListener('click',function(){setTimeout(place,0)});setInterval(place,300);addEventListener('resize',place);
+ b.addEventListener('click',function(){place()});setInterval(place,300);addEventListener('resize',place);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
