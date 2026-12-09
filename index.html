@@ -3849,7 +3849,11 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
   function dot(x,y,r,col,ol){c.fillStyle=col;c.beginPath();c.arc(px(x,y),py(x,y),r,0,7);c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=1.2;c.stroke()}}
   function star(x,y,r,col){var X=px(x,y),Y=py(x,y);c.beginPath();for(var n=0;n<10;n++){var rr=n%2?r*.45:r,a=-Math.PI/2+n*Math.PI/5;c.lineTo(X+Math.cos(a)*rr,Y+Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#000';c.lineWidth=1;c.stroke()}
   var leg=[];
-  if(D){for(var t2 of D.ft){var i=t2[0],j=t2[1],x=i*TS,y=j*TS,fc='#4a3d66';try{fc=flCol(i,j,x,y)}catch(e){}quad(x-.3,y-.3,TS+.6,fc)}for(var dk of D.dr){var ij=dk.split(',').map(Number);quad(ij[0]*TS,ij[1]*TS,TS,'#d33')}
+  if(D){if(SM){var ck=P.map+'|'+D.ft.length+'|'+D.dr.size+'|'+k.toFixed(4)+'|'+dpr,FC=window.__pmFC;if(!FC||FC.key!==ck||FC.D!==D){var mg=4,cw2=(u1-u0)*k+mg*2,ch2=(v1-v0)*k+mg*2,oc=document.createElement('canvas');oc.width=Math.ceil(cw2*dpr);oc.height=Math.ceil(ch2*dpr);var oc2=oc.getContext('2d');oc2.setTransform(dpr,0,0,dpr,0,0);
+     var cpx=function(x,y){return mg+((x-y)*q-u0)*k},cpy=function(x,y){return mg+((x+y)*q-v0)*k},cq=function(x,y,w,col){oc2.fillStyle=col;oc2.beginPath();oc2.moveTo(cpx(x,y),cpy(x,y));oc2.lineTo(cpx(x+w,y),cpy(x+w,y));oc2.lineTo(cpx(x+w,y+w),cpy(x+w,y+w));oc2.lineTo(cpx(x,y+w),cpy(x,y+w));oc2.closePath();oc2.fill()};
+     for(var t3 of D.ft){var i3=t3[0],j3=t3[1],x3=i3*TS,y3=j3*TS,fc3='#4a3d66';try{fc3=flCol(i3,j3,x3,y3)}catch(e){}cq(x3-.3,y3-.3,TS+.6,fc3)}for(var dk3 of D.dr){var ij3=dk3.split(',').map(Number);cq(ij3[0]*TS,ij3[1]*TS,TS,'#d33')}
+     FC=window.__pmFC={key:ck,D:D,cv:oc,mg:mg,w:cw2,h:ch2}}c.drawImage(FC.cv,ox-FC.mg,oy-FC.mg,FC.w,FC.h)}
+   else{for(var t2 of D.ft){var i=t2[0],j=t2[1],x=i*TS,y=j*TS,fc='#4a3d66';try{fc=flCol(i,j,x,y)}catch(e){}quad(x-.3,y-.3,TS+.6,fc)}for(var dk of D.dr){var ij=dk.split(',').map(Number);quad(ij[0]*TS,ij[1]*TS,TS,'#d33')}}
    for(var l of loot)if(l.k=='i'&&l.it.rar>=3)star(l.x,l.y,SM?4:5,RAR[l.it.rar].c);
    for(var m of mon)if(!m.dead){if(m.boss)dot(m.x,m.y,7,'#e5f','#fff');else if(m.el)dot(m.x,m.y,4.5,'#fc3','#a00');else dot(m.x,m.y,SM?3:2.6,'#f44')}
    var bs=mon.find(function(m){return m.boss&&!m.dead});if(bs&&!SM){c.font='bold 12px sans-serif';c.textAlign='center';c.fillStyle='#f6c8ff';c.fillText('👑 '+bs.name,px(bs.x,bs.y),py(bs.x,bs.y)-12)}
@@ -4147,7 +4151,7 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
  $('pmx').onclick=function(e){e.stopPropagation();hid=!hid;apply()};
  $('pmc').onclick=function(e){e.stopPropagation();if(window.fmTog)fmTog()};w.querySelector('.h').onclick=function(e){if(e.target.id!='pmx'&&window.fmTog)fmTog()};
  apply();
- setInterval(function(){if(hid||!window.renderMap)return;var t=$('pmt');t.textContent=P.zone=='town'?'🏘️ 마을':'📍 '+MAPS[P.map].n;try{renderMap($('pmc'),200,160,true)}catch(e){}},120);
+ (function loop(){requestAnimationFrame(loop);if(hid||document.hidden||!window.renderMap)return;var t=$('pmt'),nm=P.zone=='town'?'🏘️ 마을':'📍 '+MAPS[P.map].n;if(t.textContent!==nm)t.textContent=nm;try{renderMap($('pmc'),200,160,true)}catch(e){}})();
  var st=document.createElement('style');st.textContent='body:not(.mob) #fmb{display:none!important}body:not(.mob) #mm{width:auto!important}#pmm{pointer-events:auto;width:204px;background:#120d0ae8;border:1.5px solid #8a6a3a;border-radius:9px;padding:4px;box-shadow:0 3px 10px #000b;text-align:left}'+
   '#pmm .h{display:flex;align-items:center;gap:6px;padding:0 2px 4px;cursor:pointer}#pmm .h span{flex:1;font-size:12px;color:#ffd98a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pmm #pmx{width:22px;height:20px;padding:0;border:1px solid #5a4a30;border-radius:5px;background:#1c1510;color:#d8c8a8;font-size:14px;line-height:16px;cursor:pointer}'+
   '#pmm canvas{display:block;position:static!important;width:200px;height:160px;border-radius:5px;cursor:zoom-in}#pmm .f{font-size:10.5px;color:#9a8a70;text-align:center;padding-top:3px}#pmm.min canvas,#pmm.min .f{display:none}#pmm.min{width:auto}#pmm.min .h{padding:0 2px}';document.head.appendChild(st);
