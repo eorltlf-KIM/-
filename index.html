@@ -3843,7 +3843,7 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
   var BG='#0a0706';try{BG=bgCol()}catch(e){}c.fillStyle=BG;c.fillRect(0,0,CW,CH);
   var u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;function acc(x,y){var u=(x-y)*q,v=(x+y)*q;if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v}
   if(D){for(var t of D.ft){acc(t[0]*TS,t[1]*TS);acc(t[0]*TS+TS,t[1]*TS+TS);acc(t[0]*TS+TS,t[1]*TS);acc(t[0]*TS,t[1]*TS+TS)}}else{acc(TC-480,TC-480);acc(TC+480,TC+480);acc(TC+480,TC-480);acc(TC-480,TC+480)}
-  var pad=SM?6:16,k=Math.min((CW-pad*2)/(u1-u0||1),(CH-pad*2)/(v1-v0||1)),ox=(CW-(u1-u0)*k)/2,oy=(CH-(v1-v0)*k)/2;
+  var pad=SM?6:16,k=Math.min((CW-pad*2)/(u1-u0||1),(CH-pad*2)/(v1-v0||1)),ox=(CW-(u1-u0)*k)/2,oy=(CH-(v1-v0)*k)/2;if(SM){k=CW/(window.PMVIEW||1300);var pu=(P.x-P.y)*q,pv=(P.x+P.y)*q;ox=CW/2-(pu-u0)*k;oy=CH/2-(pv-v0)*k}
   function px(x,y){return ox+((x-y)*q-u0)*k}function py(x,y){return oy+((x+y)*q-v0)*k}
   function quad(x,y,w,col){c.fillStyle=col;c.beginPath();c.moveTo(px(x,y),py(x,y));c.lineTo(px(x+w,y),py(x+w,y));c.lineTo(px(x+w,y+w),py(x+w,y+w));c.lineTo(px(x,y+w),py(x,y+w));c.closePath();c.fill()}
   function dot(x,y,r,col,ol){c.fillStyle=col;c.beginPath();c.arc(px(x,y),py(x,y),r,0,7);c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=1.2;c.stroke()}}
@@ -3851,7 +3851,7 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
   var leg=[];
   if(D){for(var t2 of D.ft){var i=t2[0],j=t2[1],x=i*TS,y=j*TS,fc='#4a3d66';try{fc=flCol(i,j,x,y)}catch(e){}quad(x-.3,y-.3,TS+.6,fc)}for(var dk of D.dr){var ij=dk.split(',').map(Number);quad(ij[0]*TS,ij[1]*TS,TS,'#d33')}
    for(var l of loot)if(l.k=='i'&&l.it.rar>=3)star(l.x,l.y,SM?4:5,RAR[l.it.rar].c);
-   for(var m of mon)if(!m.dead){if(m.boss)dot(m.x,m.y,SM?5:7,'#e5f','#fff');else if(m.el)dot(m.x,m.y,SM?3.2:4.5,'#fc3','#a00');else dot(m.x,m.y,SM?1.8:2.6,'#f44')}
+   for(var m of mon)if(!m.dead){if(m.boss)dot(m.x,m.y,7,'#e5f','#fff');else if(m.el)dot(m.x,m.y,4.5,'#fc3','#a00');else dot(m.x,m.y,SM?3:2.6,'#f44')}
    var bs=mon.find(function(m){return m.boss&&!m.dead});if(bs&&!SM){c.font='bold 12px sans-serif';c.textAlign='center';c.fillStyle='#f6c8ff';c.fillText('👑 '+bs.name,px(bs.x,bs.y),py(bs.x,bs.y)-12)}
    leg=['<span><i style="background:#f44"></i>몬스터</span>','<span><i style="background:#fc3"></i>정예</span>','<span><i style="background:#e5f"></i>보스</span>','<span><i style="background:#d33;border-radius:2px"></i>문</span>','<span style="color:#ff8a2a">★</span><span>전설·신화 드랍</span>']}
   else{c.strokeStyle='#8a6a3a';c.lineWidth=2;c.fillStyle='#2a2016';c.beginPath();c.arc(px(TC,TC),py(TC,TC),430*k,0,7);c.fill();c.stroke();dot(TC,TC,5,'#fa4');c.font='bold 12px sans-serif';c.textAlign='center';
@@ -4141,7 +4141,7 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 <script>
 /* PCMAP: PC는 화면 왼쪽 위에 지도가 항상 보임 (누르면 크게, M키 그대로) */
 (function(){if(IS_TOUCH)return;
- var mm=$('mm');var w=document.createElement('div');w.id='pmm';w.innerHTML='<div class="h"><span id="pmt"></span><button id="pmx" title="지도 접기/펴기">−</button></div><canvas id="pmc"></canvas><div class="f">누르면 크게 · M</div>';mm.insertBefore(w,mm.firstChild);
+ var mm=$('mm');var w=document.createElement('div');w.id='pmm';w.innerHTML='<div class="h"><span id="pmt"></span><button id="pmx" title="지도 접기/펴기">−</button></div><canvas id="pmc"></canvas><div class="f">내 주변 · 누르면 전체 지도 (M)</div>';mm.insertBefore(w,mm.firstChild);
  var hid=false;try{hid=localStorage.getItem('arpg_pmm')=='0'}catch(e){}
  function apply(){w.classList.toggle('min',hid);$('pmx').textContent=hid?'＋':'−';try{localStorage.setItem('arpg_pmm',hid?'0':'1')}catch(e){}}
  $('pmx').onclick=function(e){e.stopPropagation();hid=!hid;apply()};
