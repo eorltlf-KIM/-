@@ -3979,7 +3979,7 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
 /* NSL: 내실 창 — 패시브 24종 (강화서로 강화) */
 (function(){
  var f=function(v){return +(+v).toFixed(2)};
- function N(id,g,n,u,per,max,unit,pre){return{id:id,g:g,n:n,max:max,per:per,d:function(r){return u+' '+(pre||'+')+f(r*per)+unit+' (단계당 '+(pre||'+')+f(per)+unit+')'}}}
+ function N(id,g,n,u,per,max,unit,pre){return{id:id,g:g,n:n,u:u,unit:unit,max:max,per:per,d:function(r){return u+' '+(pre||'+')+f(r*per)+unit+' (단계당 '+(pre||'+')+f(per)+unit+')'}}}
  var L=[
   N('c2','공격','치명적 일격','치명타 확률',.5,50,'%'),
   N('p1','공격','치명 강타','치명타 피해',2,50,'%'),
@@ -4005,7 +4005,7 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
   N('p17','탐험','배움','경험치 획득',1,30,'%'),
   N('p18','탐험','자석','아이템 줍기 범위',3,20,'%'),
   N('p19','탐험','영석 감각','정예 영석조각 추가 확률',.3,25,'%p')];
- TREE.c.nodes=L;window.NSLG=['공격','마법','생존','탐험'];var tab='공격';
+ var IC={"c2": "🎯", "p1": "💥", "p2": "🌪️", "p5": "🗡️", "p3": "👑", "p4": "🪓", "m4": "🔄", "p6": "💧", "p7": "⏳", "p8": "🪶", "p9": "🔥", "p10": "🌀", "c1": "❤️", "p11": "💚", "p12": "🛡️", "p13": "🩸", "p14": "💨", "p15": "🧪", "c4": "👟", "c3": "🎁", "p16": "💰", "p17": "📖", "p18": "🧲", "p19": "💎"};L.forEach(function(q){q.ic=IC[q.id]});TREE.c.nodes=L;window.NSLG=['공격','마법','생존','탐험'];var tab='공격';
  window.nslApply=function(s){s.critd+=sk('p1')*.02;s.aspd+=sk('p2')*.5;s.dmgp+=sk('p5')*.5;s.mp*=1+sk('p6')*.01;s.cdr+=sk('p7')*.4;s.mpc+=sk('p8')*.5;
   s.hpr=(s.hpr||0)+sk('p11')*.2;s.dr+=sk('p12')*.3;s.ls+=sk('p13')*.1;s.gf+=sk('p16')*2;s.xp+=sk('p17');s.pk+=sk('p18')*3};
  var _dm=dmg;dmg=function(m,mult){if(m&&!m.dead){var k=1;if((m.el||m.boss)&&sk('p3'))k*=1+sk('p3')*.01;if(sk('p4')&&m.mh&&m.hp<m.mh*.3)k*=1+sk('p4')*.02;if(sk('p9')&&S&&P.mp>=S.mp*.8)k*=1+sk('p9')*.01;if(k!=1)arguments[1]=(mult||1)*k}return _dm.apply(this,arguments)};
@@ -4019,8 +4019,8 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
  window.nslTab=function(g){tab=g;renderNsl()};
  window.renderNsl=function(){var e=$('nsl');if(!e)return;var n=shN(),h='<h3>📘 내실<span class=npt>패시브 강화서 <b>'+n+'</b>권</span><span class=x onclick="tog(\'nsl\')">✕</span></h3><div class=ntab>';
   NSLG.forEach(function(g){var t=0;L.forEach(function(q){if(q.g==g)t+=sk(q.id)});h+='<button class="'+(g==tab?'on':'')+'" onclick="nslTab(\''+g+'\')">'+g+(t?' <i>'+t+'</i>':'')+'</button>'});
-  h+='</div><div class=ngrid>';L.forEach(function(q){if(q.g!=tab)return;var r=sk(q.id),mx=r>=q.max;
-   h+='<div class="nc'+(r?' on':'')+(mx?' mx':'')+'"><div class=nh><b>'+q.n+'</b><span>'+r+'/'+q.max+'</span></div><div class=nd>'+q.d(r)+'</div><div class=nb><i style="width:'+Math.round(r/q.max*100)+'%"></i></div><div class=nbt><button onclick="nslMinus(\''+q.id+'\')"'+(r?'':' disabled')+'>−</button><button class=pl onclick="nslPlus(\''+q.id+'\')"'+(mx||n<1?' disabled':'')+'>'+(mx?'최대':'+ 1')+'</button></div></div>'});
+  h+='</div><div class="ngrid g'+NSLG.indexOf(tab)+'">';L.forEach(function(q){if(q.g!=tab)return;var r=sk(q.id),mx=r>=q.max;
+   h+='<div class="nc'+(r?' on':'')+(mx?' mx':'')+'"><div class=nh><span class=nic>'+q.ic+'</span><div class=nnm><b>'+q.n+'</b><span class=nlv>'+r+' / '+q.max+'</span></div></div><div class=nd><em>'+q.u+'</em> <strong'+(r?'':' class=z')+'>+'+f(r*q.per)+q.unit+'</strong></div><div class=nx>'+(mx?'최대 단계':'다음 단계 <b>+'+f((r+1)*q.per)+q.unit+'</b>')+'</div><div class=nb><i style="width:'+Math.round(r/q.max*100)+'%"></i></div><div class=nbt><button onclick="nslMinus(\''+q.id+'\')"'+(r?'':' disabled')+'>−</button><button class=pl onclick="nslPlus(\''+q.id+'\')"'+(mx||n<1?' disabled':'')+'>'+(mx?'최대':'+ 1')+'</button></div></div>'});
   h+='</div><div class=nft>강화서 1권으로 1단계 · − 를 누르면 강화서를 돌려받아요<br>강화서 드랍: 일반 0.3% · 정예 3% · 보스 30%</div>';e.innerHTML=h};
  var _sp=skPlus;skPlus=function(c){var r=_sp.apply(this,arguments);if(c=='c'&&!$('nsl').classList.contains('hid'))renderNsl();return r};
  var _rt=renderTree;renderTree=function(){if(treeTab=='c')treeTab='staff';_rt.apply(this,arguments);var t=$('tree');if(!t)return;t.querySelectorAll('.tb').forEach(function(b){if((b.getAttribute('onclick')||'').indexOf("setTab('c')")>=0)b.remove()});
@@ -4032,7 +4032,7 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
   '#nsl .nh{display:flex;justify-content:space-between;align-items:baseline}#nsl .nh b{color:#eadcc0;font-size:13px}#nsl .nh span{font-size:11px;color:#9a8a70}#nsl .nc.mx .nh span{color:#ffd98a}#nsl .nd{font-size:11px;color:#a89878;line-height:1.35;min-height:30px}'+
   '#nsl .nb{height:3px;background:#2a2018;border-radius:2px;overflow:hidden}#nsl .nb i{display:block;height:100%;background:#6aa8ff}#nsl .nc.mx .nb i{background:#e0b860}'+
   '#nsl .nbt{display:flex;gap:5px}#nsl .nbt button{background:#1c1510;border:1px solid #4a3a26;color:#d8c8a8;border-radius:5px;padding:4px 0;font-size:12px;cursor:pointer;width:34px}#nsl .nbt button.pl{flex:1;color:#cfe4ff;border-color:#3a5a8a;background:#14202e}#nsl .nbt button:disabled{opacity:.35;cursor:default}'+
-  '#nsl .nft{margin-top:10px;font-size:11px;color:#8a7a60;line-height:1.5;text-align:center}#tm #nsb:empty{display:none}html body.mob #tm{gap:3px!important}html body.mob #tm button{width:38px!important;height:42px!important}html body.mob #tm .lb{font-size:8.5px!important}html body.mob #top{max-width:calc(100% - 218px)!important}';document.head.appendChild(st);
+  '#nsl .nft{margin-top:10px;font-size:11px;color:#8a7a60;line-height:1.5;text-align:center}#tm #nsb:empty{display:none}#nsl h3 .npt{font-size:14px!important;color:#d8c8a8!important}#nsl h3 .npt b{font-size:16px}#nsl .ntab button{font-size:15px!important;padding:8px 0!important;color:#d8c8a8!important}#nsl .ntab button.on{color:#ffe2a0!important}#nsl .ntab i{font-size:12px!important}#nsl .nc{padding:10px!important;gap:6px!important}#nsl .nh{display:flex!important;align-items:center!important;gap:9px;justify-content:flex-start!important}#nsl .nh .nic{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px!important;color:inherit!important;border-radius:8px;background:#1f1812;border:1px solid #4a3a26}#nsl .nnm{display:flex;flex-direction:column;line-height:1.2}#nsl .nnm b{font-size:15px!important;color:#fff3dc!important}#nsl .nh .nlv{font-size:12px!important;color:#b8a888!important}#nsl .nc.mx .nh .nlv{color:#ffd98a!important}#nsl .nd{font-size:13.5px!important;color:#e6d8bc!important;min-height:0!important;line-height:1.4!important}#nsl .nd em{font-style:normal;font-weight:bold;color:var(--kc)}#nsl .nd strong{color:#fff;font-size:15px}#nsl .nd strong.z{color:#9a8a70}#nsl .nx{font-size:11.5px;color:#a89878}#nsl .nx b{color:#bfe0a0}#nsl .nb{height:5px!important}#nsl .nb i{background:var(--kc)!important}#nsl .nbt button{font-size:14px!important;padding:5px 0!important}#nsl .nft{font-size:12px!important;color:#b0a080!important}#nsl .g0{--kc:#ff9a7a}#nsl .g1{--kc:#8fcbff}#nsl .g2{--kc:#86e08e}#nsl .g3{--kc:#ffd56a}#nsl .nc.on .nic{border-color:var(--kc)}html body.mob #tm{gap:3px!important}html body.mob #tm button{width:38px!important;height:42px!important}html body.mob #tm .lb{font-size:8.5px!important}html body.mob #top{max-width:calc(100% - 218px)!important}';document.head.appendChild(st);
  try{recalc()}catch(e){}
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
