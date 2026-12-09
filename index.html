@@ -3639,6 +3639,19 @@ document.addEventListener('touchstart',function(e){if(joy.id==null)return;var t=
 })();
 </script>
 <style id="mlaycss">
+body.mob.npco:not(.npc-smith) #inv .eq.doll{display:none!important}
+body.mob.npco #npc .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+body.mob.npco #npc .grid .cell{width:auto!important;height:auto!important;aspect-ratio:1/1;min-width:0!important}
+body.mob.npco #inv .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+body.mob.npco #inv .grid .cell{width:auto!important;height:auto!important;aspect-ratio:1/1;min-width:0!important}
+
+body.mob.npco #npc{left:6px!important;right:6px!important;top:6px!important;bottom:auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:calc(46vh - 10px)!important;max-height:none!important;transform:none!important;overflow-y:auto!important;box-sizing:border-box!important;border-radius:10px!important;border-width:1.5px!important;padding:10px!important;z-index:20!important}
+body.mob.npco #npc h3{writing-mode:horizontal-tb!important;font-size:16px!important}
+body.mob.npco #npc p{font-size:12px!important}
+body.mob.npco #inv:not(.hid){left:0!important;right:0!important;top:46vh!important;bottom:0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;overflow-y:auto!important;box-sizing:border-box!important;border-radius:12px 12px 0 0!important;padding:8px 10px!important}
+body.mob.npco #inv #chst{display:none!important}
+body.mob.npco #inv h3{font-size:15px!important;margin:0 0 4px!important}
+
 body.mob #tip,body.mob #tip2{font-size:11.5px!important;line-height:1.45!important;padding:7px 9px!important;min-width:0!important;max-width:min(280px,calc(100% - 12px))!important}
 body.mob #tip .tn,body.mob #tip2 .tn{font-size:13.5px!important}
 body.mob #tip .ts,body.mob #tip2 .ts{font-size:10.5px!important}
@@ -3699,6 +3712,8 @@ body.mob.land #mm{transform:scale(.48)!important}
  var bars=document.createElement('div');bars.id='mbars';bars.innerHTML='<div class="b hp"><i id="mhpf"></i><span id="mhpt"></span></div><div class="b mp"><i id="mmpf"></i><span id="mmpt"></span></div>';document.body.appendChild(bars);
  function place(){var land=innerWidth>innerHeight;document.body.classList.toggle('land',land);var t=$('top'),mm=$('mm'),hb=$('hb');var tb=t?t.getBoundingClientRect().bottom:50;var y=Math.max(tb,50)+6;if(mm)mm.style.setProperty('top',y+'px','important');var mh=mm?mm.getBoundingClientRect().height:90;if(hb)hb.style.setProperty('top',(y+mh+4)+'px','important')}
  function upd(){try{var h=Math.max(0,Math.min(1,P.hp/S.hp)),m=Math.max(0,Math.min(1,P.mp/S.mp));$('mhpf').style.width=(h*100)+'%';$('mmpf').style.width=(m*100)+'%';$('mhpt').textContent=Math.ceil(P.hp)+' / '+Math.round(S.hp);$('mmpt').textContent=Math.floor(P.mp)+' / '+Math.round(S.mp)}catch(e){}}
+ (function nc(){var n=$('npc');document.body.classList.toggle('npco',!!(n&&!n.classList.contains('hid')&&getComputedStyle(n).display!='none'));var cid=typeof curNpc!='undefined'&&curNpc?curNpc.id:'';document.body.className=document.body.className.replace(/\bnpc-\w+/g,'').trim();if(cid)document.body.classList.add('npc-'+cid);setTimeout(nc,150)})();
+ (function(){var lt=null,syn=0;document.addEventListener('click',function(e){if(!document.body.classList.contains('npco'))return;var c=e.target.closest&&e.target.closest('#inv .cell,#npc .cell');if(!c)return;var k=c.dataset.s+':'+c.dataset.i,now=performance.now();if(lt&&lt.k===k&&now-lt.t<450){lt=null;syn=now;e.stopImmediatePropagation();e.preventDefault();c.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}));try{tcKey=null;$('tip').style.display='none'}catch(_){}}else lt={k:k,t:now}},true);document.addEventListener('dblclick',function(e){if(e.isTrusted&&performance.now()-syn<700){e.stopImmediatePropagation();e.preventDefault()}},true)})();
  (function tc(){var t2=$('tip2'),t=$('tip');document.body.classList.toggle('tcmp',!!(t2&&t&&t2.style.display=='block'&&t.style.display!='none'));requestAnimationFrame(tc)})();
  setInterval(upd,100);setInterval(place,500);addEventListener('resize',place);setTimeout(place,50);upd();
 })();
