@@ -4744,6 +4744,31 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
   var after=b.nextElementSibling&&b.nextElementSibling.tagName=='DIV'&&/부족/.test(b.nextElementSibling.textContent)?b.nextElementSibling:b;after.insertAdjacentHTML('afterend',h);if(A){b.disabled=true;b.style.opacity=.5}}
  var st=document.createElement('style');st.textContent='.aebox{margin-top:10px;padding:10px 12px;border:1px solid #6a5232;border-radius:8px;background:#120d09;font-family:var(--uif)}.aer{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e8d8b8}.aes{display:flex;align-items:center;gap:8px}.aes b{font-size:18px;color:#ffcf6a;min-width:40px;text-align:center}.aeb{width:30px;height:28px;border:1px solid #8a6a3a;background:#2a1e12;color:#ffd94a;border-radius:6px;font-size:16px;cursor:pointer;font-family:inherit}.aeb:disabled{opacity:.4;cursor:default}.aep{font-size:12.5px;color:#cbbb98;margin:7px 0 8px;line-height:1.5}.aego{width:100%;font-size:15px!important;padding:9px!important;background:linear-gradient(#3a2a52,#241834)!important;border-color:#9a7acc!important;color:#ead8ff!important}.aego.on{background:linear-gradient(#5a2222,#3a1414)!important;border-color:#d66!important;color:#ffd8d8!important;animation:aepl 1.2s ease-in-out infinite}@keyframes aepl{50%{box-shadow:0 0 12px #f66a}}.aen{font-size:11.5px;color:#8a7a60;text-align:center;margin-top:5px}';document.head.appendChild(st);
 })();
+</script>
+<script>
+/* TCMP: 장비 설명창에 착용 장비 대비 ▲▼ 비교 */
+(function(){
+ var t=$('tip');if(!t)return;
+ function f1(x){return Math.round(x*10)/10}
+ function tag(d,u,inv){if(Math.abs(d)<.05)return '<em class="cmv eq">±0</em>';var up=inv?d<0:d>0;return '<em class="cmv '+(up?'up':'dn')+'">'+(d>0?'▲':'▼')+f1(Math.abs(d)).toLocaleString()+(u||'')+'</em>'}
+ function run(){var it=TI;if(t.style.display=='none'||!it||it.scr||!it.slot||!t.querySelector('.tn')||t.querySelector('.cmpok'))return;var eq0=P.eq[it.slot];if(!eq0||eq0===it||eq0.id===it.id)return;
+  var a=it.en?enView(it):it,b=eq0.en?enView(eq0):eq0;
+  t.querySelectorAll('.tb').forEach(function(r){if(r.querySelector('.cmv'))return;var d=null,u='';
+   if(it.slot=='weapon'&&a.dmg&&b.dmg){d=(a.dmg[0]+a.dmg[1])/2-(b.dmg[0]+b.dmg[1])/2;u=''}
+   else if(/방어/.test(r.textContent)&&a.def!=null){d=a.def-(b.def||0)}
+   else if(/치명타 피해/.test(r.textContent)&&a.critd!=null){d=a.critd-(b.critd||0);u='%'}
+   if(d!=null)r.insertAdjacentHTML('beforeend',' '+tag(d,u))});
+  var used={};
+  t.querySelectorAll('.ta').forEach(function(r){if(r.querySelector('.cmv'))return;var sp=r.querySelector('span'),bb=r.querySelector('b');if(!sp||!bb)return;var lb=sp.textContent,d=null,u='%',nw=false;
+   if(/\(기본\)/.test(lb)){if(/쿨타임/.test(lb)){d=(a.cdr||0)-(b.cdr||0)}else if(/이동 속도/.test(lb)){d=(a.ms||0)-(b.ms||0)}}
+   else{var k=null,bl=0;for(var q in a.st){var nm=AF[q]&&AF[q][0];if(nm&&lb.indexOf(nm)>=0&&nm.length>bl&&!used[q]){k=q;bl=nm.length}}if(!k)return;used[k]=1;u=AF[k][2]=='/초'?'':AF[k][2];
+    if(b.st&&b.st[k]!=null)d=a.st[k]-b.st[k];else nw=true}
+   if(nw)bb.insertAdjacentHTML('afterend','<em class="cmv nw">신규</em>');else if(d!=null)bb.insertAdjacentHTML('afterend',tag(d,u))});
+  var lost=[];for(var k in (b.st||{}))if(!(a.st&&a.st[k]!=null)){var ps=AF[k]&&AF[k][2]=='/초';lost.push('<div class="ta cml"><span>'+(AF[k]?AF[k][0]:k)+(ps?' (초당)':'')+'</span><b>−'+b.st[k]+(ps?'':AF[k]?AF[k][2]:'')+'</b><em class="cmv dn">▼</em></div>')}
+  var h='<div class="cmpok"></div>';if(lost.length)h='<div class="cmpok cmlh">▼ 바꾸면 사라지는 옵션</div>'+lost.join('');t.insertAdjacentHTML('beforeend',h)}
+ new MutationObserver(function(){try{run()}catch(e){}}).observe(t,{childList:true,attributes:true,attributeFilter:['style']});
+ var st=document.createElement('style');st.textContent='#tip .ta:has(.cmv){align-items:baseline}#tip .ta>b{margin-left:auto}#tip .cmv{font-style:normal;font-weight:800;font-size:12.5px;margin-left:7px;min-width:46px;text-align:right;white-space:nowrap;font-family:var(--uif)}#tip .ta .cmv{flex:none}#tip .cmv.up{color:#5cf07a}#tip .cmv.dn{color:#ff6a5a}#tip .cmv.eq{color:#9a8a70}#tip .cmv.nw{color:#ffd94a;font-size:11.5px}#tip .cmlh{margin-top:8px;padding-top:6px;border-top:1px dashed #6a3a32;color:#ff8a7a;font-size:12.5px;font-weight:700;font-family:var(--uif)}#tip .cml{opacity:.85}#tip .ta.cml>span:first-child::before{content:none!important}#tip .cmv{line-height:1.4}#tip .cml b{color:#ff8a7a!important}';document.head.appendChild(st);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
