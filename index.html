@@ -1242,7 +1242,7 @@ function saveGame(){if(noSave)return;try{const d={v:1,t:Date.now()};for(const k 
 function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}if(!d||d.v!==1)return false;
  for(const k of SKEYS)if(d[k]!==undefined)P[k]=d[k];if(P.lvl>MAXLV)P.lvl=MAXLV;if(P.map>=MAPS.length||P.lvl<MAPS[P.map].lv||MAPS[P.map].hide)P.map=0;P.inv=(P.inv||[]).filter(it=>it&&!(it.scr&&it.ty=='scr')).slice(0,24);P.sk=P.sk||{};P.eq=P.eq||{};for(const it of[...P.inv,...Object.values(P.eq)])if(it&&it.slot=='boots'&&it.ms!=null)it.ms=bootMs(it.il,it.rar);
  let mid=0;for(const it of[...P.inv,...Object.values(P.eq),...(Array.isArray(P.stash)?P.stash:[])])if(it&&it.id>mid)mid=it.id;if(typeof uid!=='undefined'&&uid<=mid)uid=mid+1;
- try{recalc();buildBar();renderInv();P.hp=S.hp;P.mp=S.mp}catch(e){}return true}
+ try{recalc()}catch(e){}try{P.hp=S.hp;P.mp=S.mp}catch(e){}try{buildBar();renderInv()}catch(e){}return true}
 
 if(loadGame())setTimeout(()=>toast('💾 저장된 캐릭터를 불러왔습니다 (Lv.'+P.lvl+')','#9f9'),900);
 setInterval(saveGame,5000);addEventListener('beforeunload',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
@@ -4006,7 +4006,7 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
   N('p18','탐험','자석','아이템 줍기 범위',3,20,'%'),
   N('p19','탐험','영석 감각','정예 영석조각 추가 확률',.3,25,'%p')];
  var IC={"c2": "🎯", "p1": "💥", "p2": "🌪️", "p5": "🗡️", "p3": "👑", "p4": "🪓", "m4": "🔄", "p6": "💧", "p7": "⏳", "p8": "🪶", "p9": "🔥", "p10": "🌀", "c1": "❤️", "p11": "💚", "p12": "🛡️", "p13": "🩸", "p14": "💨", "p15": "🧪", "c4": "👟", "c3": "🎁", "p16": "💰", "p17": "📖", "p18": "🧲", "p19": "💎"};L.forEach(function(q){q.ic=IC[q.id]});TREE.c.nodes=L;window.NSLG=['공격','마법','생존','탐험'];var tab='공격';
- window.nslApply=function(s){s.critd+=sk('p1')*.02;s.aspd+=sk('p2')*.5;s.dmgp+=sk('p5')*.5;s.mp*=1+sk('p6')*.01;s.cdr+=sk('p7')*.4;s.mpc+=sk('p8')*.5;
+ window.nslApply=function(s){s.critd+=sk('p1')*.02;s.aspd+=sk('p2')*.5;s.dmgp+=sk('p5')*.5;s.mp=Math.round(s.mp*(1+sk('p6')*.01));s.cdr+=sk('p7')*.4;s.mpc+=sk('p8')*.5;
   s.hpr=(s.hpr||0)+sk('p11')*.2;s.dr+=sk('p12')*.3;s.ls+=sk('p13')*.1;s.gf+=sk('p16')*2;s.xp+=sk('p17');s.pk+=sk('p18')*3};
  var _dm=dmg;dmg=function(m,mult){if(m&&!m.dead){var k=1;if((m.el||m.boss)&&sk('p3'))k*=1+sk('p3')*.01;if(sk('p4')&&m.mh&&m.hp<m.mh*.3)k*=1+sk('p4')*.02;if(sk('p9')&&S&&P.mp>=S.mp*.8)k*=1+sk('p9')*.01;if(k!=1)arguments[1]=(mult||1)*k}return _dm.apply(this,arguments)};
  var _k=kill;kill=function(m){var was=m&&m.dead,r=_k.apply(this,arguments);if(m&&!was&&m.dead&&P.zone!='town'){if(sk('p10')&&S)P.mp=Math.min(S.mp,P.mp+sk('p10')*.3);
@@ -4034,6 +4034,16 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
   '#nsl .nbt{display:flex;gap:5px}#nsl .nbt button{background:#1c1510;border:1px solid #4a3a26;color:#d8c8a8;border-radius:5px;padding:4px 0;font-size:12px;cursor:pointer;width:34px}#nsl .nbt button.pl{flex:1;color:#cfe4ff;border-color:#3a5a8a;background:#14202e}#nsl .nbt button:disabled{opacity:.35;cursor:default}'+
   '#nsl .nft{margin-top:10px;font-size:11px;color:#8a7a60;line-height:1.5;text-align:center}#tm #nsb:empty{display:none}#nsl h3 .npt{font-size:14px!important;color:#d8c8a8!important}#nsl h3 .npt b{font-size:16px}#nsl .ntab button{font-size:15px!important;padding:8px 0!important;color:#d8c8a8!important}#nsl .ntab button.on{color:#ffe2a0!important}#nsl .ntab i{font-size:12px!important}#nsl .nc{padding:10px!important;gap:6px!important}#nsl .nh{display:flex!important;align-items:center!important;gap:9px;justify-content:flex-start!important}#nsl .nh .nic{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px!important;color:inherit!important;border-radius:8px;background:#1f1812;border:1px solid #4a3a26}#nsl .nnm{display:flex;flex-direction:column;line-height:1.2}#nsl .nnm b{font-size:15px!important;color:#fff3dc!important}#nsl .nh .nlv{font-size:12px!important;color:#b8a888!important}#nsl .nc.mx .nh .nlv{color:#ffd98a!important}#nsl .nd{font-size:13.5px!important;color:#e6d8bc!important;min-height:0!important;line-height:1.4!important}#nsl .nd em{font-style:normal;font-weight:bold;color:var(--kc)}#nsl .nd strong{color:#fff;font-size:15px}#nsl .nd strong.z{color:#9a8a70}#nsl .nx{font-size:11.5px;color:#a89878}#nsl .nx b{color:#bfe0a0}#nsl .nb{height:5px!important}#nsl .nb i{background:var(--kc)!important}#nsl .nbt button{font-size:14px!important;padding:5px 0!important}#nsl .nft{font-size:12px!important;color:#b0a080!important}#nsl .g0{--kc:#ff9a7a}#nsl .g1{--kc:#8fcbff}#nsl .g2{--kc:#86e08e}#nsl .g3{--kc:#ffd56a}#nsl .nc.on .nic{border-color:var(--kc)}html body.mob #tm{gap:3px!important}html body.mob #tm button{width:38px!important;height:42px!important}html body.mob #tm .lb{font-size:8.5px!important}html body.mob #top{max-width:calc(100% - 218px)!important}';document.head.appendChild(st);
  try{recalc()}catch(e){}
+})();
+</script>
+<script>
+/* HPFIX: 접속 시 생명력·마나가 비어 있는 문제 방지 — 모든 모듈이 붙은 뒤 다시 계산해서 가득 채움, NaN 복구 */
+(function(){
+ function full(){try{recalc()}catch(e){}if(typeof S=='undefined'||!S||P.dead)return;if(isFinite(S.hp))P.hp=S.hp;if(isFinite(S.mp))P.mp=S.mp}
+ function guard(){if(typeof S=='undefined'||!S)return;if(!isFinite(S.hp)||!isFinite(S.mp)){try{recalc()}catch(e){}}if(!isFinite(P.hp)&&isFinite(S.hp))P.hp=P.dead?0:S.hp;if(!isFinite(P.mp)&&isFinite(S.mp))P.mp=S.mp}
+ if(P.zone=='town')full();
+ addEventListener('load',function(){setTimeout(function(){if(P.zone=='town')full()},60)});
+ setInterval(guard,500);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
