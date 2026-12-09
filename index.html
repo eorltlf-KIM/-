@@ -4167,25 +4167,26 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 <script>
 /* GMB: 도박상인 카인 — 골드 미니게임 3종 (상인 우위 4%) */
 (function(){
- var RTP=.96,T='card',BET=100;
+ var RTP=.96,T='card',MINB=1000,BET=1000,LB=0;
  var C={on:0,cur:0,hist:[],m:1,n:0,last:null},X={on:0,cur:[],op:[],n:0,dead:0,last:null},Dc={roll:0,a:1,b:1,pick:null,last:null};
- function mx(){return Math.max(100,P.lvl*1000)}
- function clampB(){BET=Math.max(100,Math.min(BET,mx()));}
+ function mx(){return Math.max(MINB,P.lvl*1000)}
+ function clampB(){BET=Math.max(MINB,Math.min(BET,mx()));}
+ function endG(){BET=MINB}
  function f(n){return Math.round(n).toLocaleString()}
  function busy(){return C.on||X.on||Dc.roll}
  function pay(w,msg){P.gold+=Math.round(w);try{sfx(w>=BET*5?'fbig':'fok')}catch(e){}if(w>=BET*5){toast('💰 대박! +'+f(w)+'G','#ffd94a')}try{saveGame()}catch(e){}}
- function take(){if(P.gold<BET){toast('골드가 부족해요 ('+f(BET)+'G 필요)','#f66');try{sfx('err')}catch(e){}return false}P.gold-=BET;try{sfx('coin')}catch(e){}return true}
+ function take(){if(P.gold<BET){toast('골드가 부족해요 ('+f(BET)+'G 필요)','#f66');try{sfx('err')}catch(e){}return false}P.gold-=BET;LB=BET;try{sfx('coin')}catch(e){}return true}
  function rr(){renderNpc()}
  window.gmTab=function(t){if(busy())return toast('진행 중인 게임을 먼저 끝내세요','#fc6');T=t;rr()};
- window.gmBet=function(k){if(busy())return;if(k=='max')BET=Math.min(mx(),Math.max(100,Math.floor(P.gold/100)*100));else if(k=='min')BET=100;else if(k=='x2')BET*=2;else if(k=='h')BET=Math.round(BET/2/100)*100;clampB();rr()};
+ window.gmBet=function(k){if(busy())return;if(k=='max')BET=Math.min(mx(),Math.max(MINB,Math.floor(P.gold/100)*100));else if(k=='min')BET=MINB;else if(k=='x2')BET*=2;else if(k=='h')BET=Math.round(BET/2/100)*100;clampB();rr()};
  /* 카드 */
  var RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SU=['♠','♥','♦','♣'];
  function card(){return{r:1+Math.floor(Math.random()*13),s:Math.floor(Math.random()*4)}}
  function pH(r){return (13-r)/13}function pL(r){return (r-1)/13}
  window.gmCardStart=function(){if(C.on||!take())return;C={on:1,cur:card(),hist:[],fair:1,n:0,last:null};rr()};
  window.gmCard=function(d){if(!C.on)return;var r=C.cur.r,p=d>0?pH(r):pL(r);if(p<=0)return;var nx=card();C.hist.push(C.cur);if(C.hist.length>4)C.hist.shift();C.cur=nx;
-  if((d>0&&nx.r>r)||(d<0&&nx.r<r)){C.fair/=p;C.n++;try{sfx('pick')}catch(e){}C.last='ok';if(C.n>=8||C.fair*RTP>=200){gmCardOut();return}}else{C.on=0;C.last='lose';C.lw=0;try{sfx('err')}catch(e){}}rr()};
- window.gmCardOut=function(){if(!C.on||!C.n)return;var w=BET*C.fair*RTP;C.on=0;C.last='win';C.lw=w;pay(w);rr()};
+  if((d>0&&nx.r>r)||(d<0&&nx.r<r)){C.fair/=p;C.n++;try{sfx('pick')}catch(e){}C.last='ok';if(C.n>=8||C.fair*RTP>=200){gmCardOut();return}}else{C.on=0;C.last='lose';C.lw=0;C.lb=LB;endG();try{sfx('err')}catch(e){}}rr()};
+ window.gmCardOut=function(){if(!C.on||!C.n)return;var w=BET*C.fair*RTP;C.on=0;C.last='win';C.lw=w;pay(w);endG();rr()};
  function cardHTML(c,big){var red=c.s==1||c.s==2;return '<div class="gcd'+(big?' big':'')+(red?' red':'')+'"><b>'+RK[c.r]+'</b><i>'+SU[c.s]+'</i></div>'}
  function cardUI(){var h='<div class="gdesc">다음 카드가 <b>높을지 낮을지</b> 맞히세요. 맞힐수록 배율이 오르고, 원할 때 <b>그만 받기</b>. 같은 숫자는 실패.</div><div class="gtable">';
   C.hist.forEach(function(c){h+=cardHTML(c,0)});h+=C.cur.r?cardHTML(C.cur,1):'<div class="gcd big back">?</div>';h+='</div>';
@@ -4196,8 +4197,8 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
  /* 상자 */
  window.gmBoxStart=function(){if(X.on||!take())return;var a=Math.floor(Math.random()*9),b;do{b=Math.floor(Math.random()*9)}while(b==a);X={on:1,cur:[a,b],op:[],fair:1,n:0,last:null};rr()};
  window.gmBox=function(i){if(!X.on||X.op.indexOf(i)>=0)return;var left=9-X.op.length,safe=left-2;X.op.push(i);
-  if(X.cur.indexOf(i)>=0){X.on=0;X.last='lose';X.bad=i;try{sfx('err')}catch(e){}}else{X.fair*=left/safe;X.n++;try{sfx('pick')}catch(e){}if(X.n>=7){gmBoxOut();return}}rr()};
- window.gmBoxOut=function(){if(!X.on||!X.n)return;var w=BET*X.fair*RTP;X.on=0;X.last='win';X.lw=w;pay(w);rr()};
+  if(X.cur.indexOf(i)>=0){X.on=0;X.last='lose';X.bad=i;X.lb=LB;endG();try{sfx('err')}catch(e){}}else{X.fair*=left/safe;X.n++;try{sfx('pick')}catch(e){}if(X.n>=7){gmBoxOut();return}}rr()};
+ window.gmBoxOut=function(){if(!X.on||!X.n)return;var w=BET*X.fair*RTP;X.on=0;X.last='win';X.lw=w;pay(w);endG();rr()};
  function boxUI(){var h='<div class="gdesc">상자 9개 중 <b>2개에 저주</b>가 숨어 있어요. 안전한 상자를 열수록 배율이 오르고, 저주를 열면 전부 잃어요.</div><div class="ggrid">';
   for(var i=0;i<9;i++){var o=X.op.indexOf(i)>=0,cur=X.cur.indexOf(i)>=0,show=o||(!X.on&&X.cur.length&&cur);var cls='gbx'+(show?(cur?' bad':' ok'):'')+(X.on&&!o?' can':'');h+='<div class="'+cls+'" onclick="gmBox('+i+')">'+(show?(cur?'💀':'💰'):'📦')+'</div>'}h+='</div>';
   if(X.on){var m=X.fair*RTP,left=9-X.op.length,nm=X.fair*left/(left-2)*RTP;h+='<div class="gmul">'+(X.n?'현재 <b>×'+m.toFixed(2)+'</b> · '+f(BET*m)+'G':'상자를 하나 여세요')+' <span class="gnx">다음 상자 ×'+nm.toFixed(2)+' · 안전 확률 '+Math.round((left-2)/left*100)+'%</span></div><div class="gact"><button class="gb out"'+(X.n?'':' disabled')+' onclick="gmBoxOut()">💰 그만 받기<small>'+(X.n?f(BET*m)+'G':'1개 이상 열어야')+'</small></button></div>'}
@@ -4206,12 +4207,12 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
  var DB={hi:{n:'높음',d:'합 8~12',p:15/36,ok:function(a,b){return a+b>=8}},lo:{n:'낮음',d:'합 2~6',p:15/36,ok:function(a,b){return a+b<=6}},sv:{n:'럭키 7',d:'합이 7',p:6/36,ok:function(a,b){return a+b==7}},db:{n:'같은 눈',d:'두 눈이 같음',p:6/36,ok:function(a,b){return a==b}}};
  function dm(k){return Math.floor(RTP/DB[k].p*100)/100}
  window.gmDice=function(k){if(Dc.roll||!take())return;Dc.roll=1;Dc.pick=k;Dc.last=null;var n=0,iv=setInterval(function(){Dc.a=1+Math.floor(Math.random()*6);Dc.b=1+Math.floor(Math.random()*6);n++;try{sfx('ui')}catch(e){}
-   if(n>=9){clearInterval(iv);Dc.roll=0;if(DB[k].ok(Dc.a,Dc.b)){var w=BET*dm(k);Dc.last='win';Dc.lw=w;pay(w)}else{Dc.last='lose';try{sfx('err')}catch(e){}}}if(curNpc&&curNpc.id=='gamble')rr()},70);rr()};
+   if(n>=9){clearInterval(iv);Dc.roll=0;if(DB[k].ok(Dc.a,Dc.b)){var w=BET*dm(k);Dc.last='win';Dc.lw=w;pay(w)}else{Dc.last='lose';Dc.lb=LB;try{sfx('err')}catch(e){}}endG();}if(curNpc&&curNpc.id=='gamble')rr()},70);rr()};
  var PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  function die(v){var h='<div class="gdie'+(Dc.roll?' rl':'')+'">';for(var i=0;i<9;i++)h+='<i'+(PIP[v].indexOf(i)>=0?' class="on"':'')+'></i>';return h+'</div>'}
  function diceUI(){var h='<div class="gdesc">주사위 2개를 굴리기 전에 결과를 고르세요. 고른 칸이 맞으면 배율만큼 받아요.</div><div class="gtable dice">'+die(Dc.a)+die(Dc.b)+'<span class="gsum">'+(Dc.roll?'…':'합 '+(Dc.a+Dc.b))+'</span></div>';
   h+=res(Dc)+'<div class="gact dice">';for(var k in DB)h+='<button class="gb'+(Dc.pick==k&&!Dc.roll&&Dc.last?(Dc.last=='win'?' won':' lost'):'')+'"'+(Dc.roll?' disabled':'')+' onclick="gmDice(\''+k+'\')">'+DB[k].n+' <b>×'+dm(k).toFixed(2)+'</b><small>'+DB[k].d+'</small></button>';return h+'</div>'}
- function res(g){if(g.last=='win')return '<div class="gmres win">🎉 '+f(g.lw)+'G를 받았어요!</div>';if(g.last=='lose')return '<div class="gmres lose">💀 '+f(BET)+'G를 잃었어요</div>';return '<div class="gmres"></div>'}
+ function res(g){if(g.last=='win')return '<div class="gmres win">🎉 '+f(g.lw)+'G를 받았어요!</div>';if(g.last=='lose')return '<div class="gmres lose">💀 '+f(g.lb||0)+'G를 잃었어요</div>';return '<div class="gmres"></div>'}
  window.gmHTML=function(){clampB();var h='<p class="gq">"운은 용기 있는 자의 편이지… 걸어 보겠나?"</p>';
   h+='<div class="gtabs">'+[['card','🃏 운명의 카드'],['box','📦 저주받은 상자'],['dice','🎲 해골 주사위']].map(function(t){return '<button class="'+(T==t[0]?'on':'')+'" onclick="gmTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   h+='<div class="gbet"><span>💰 <b>'+f(P.gold)+'</b>G</span><span class="gbv">걸 금액 <b>'+f(BET)+'G</b></span><button onclick="gmBet(\'min\')"'+(busy()?' disabled':'')+'>최소</button><button onclick="gmBet(\'h\')"'+(busy()?' disabled':'')+'>½</button><button onclick="gmBet(\'x2\')"'+(busy()?' disabled':'')+'>×2</button><button onclick="gmBet(\'max\')"'+(busy()?' disabled':'')+'>최대</button></div><div class="glim">최대 '+f(mx())+'G (레벨 × 1,000)</div>';
