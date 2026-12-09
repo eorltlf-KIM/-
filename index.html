@@ -3868,6 +3868,26 @@ body.mob .sk .bcdt{font-size:34px!important}
 (function(){function f(v){return v>0?(v>=1?Math.ceil(v):v.toFixed(1)):''}
  function put(el,v){if(!el)return;var t=el.querySelector('.bcdt');if(!t){t=document.createElement('span');t.className='bcdt';el.appendChild(t)}var s=f(v);if(t.textContent!==s)t.textContent=s}
  setInterval(function(){try{put(document.querySelector('#hL .sk.big'),P.cd[P.slot]||0)}catch(e){}try{put($('esl'),P.ecd||0)}catch(e){}},100)})();
+</script>
+<style>
+#ncards{position:fixed;right:10px;top:120px;z-index:31;display:flex;flex-direction:column;gap:6px;width:min(260px,62vw);pointer-events:none}
+.ncard{pointer-events:auto;position:relative;background:linear-gradient(#241a10f2,#140e08f2);border:1px solid #8a6a32;border-left:3px solid #ffd94a;border-radius:8px;padding:7px 28px 7px 10px;color:#f0e0b0;box-shadow:0 3px 12px #000a;cursor:pointer;animation:ncin .3s ease;font-family:'Pretendard','Noto Sans KR',sans-serif}
+.ncard b{display:block;font-size:13px;color:#ffd94a;line-height:1.3}.ncard span{display:block;font-size:11.5px;line-height:1.4;color:#d8c8a0;margin-top:2px}
+.ncard .nx{position:absolute;right:4px;top:3px;width:22px;height:22px;border:0;background:none;color:#9a8a70;font-size:15px;cursor:pointer;padding:0;line-height:22px}
+.ncard .nx:hover{color:#ffd94a}.ncard.out{opacity:0;transform:translateX(20px);transition:opacity .2s,transform .2s}
+@keyframes ncin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@media (pointer:fine){#ncards{top:110px}}
+body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5px 8px;border-radius:7px}body.mob .ncard b{font-size:11px}body.mob .ncard span{font-size:10px;line-height:1.35}body.mob .ncard .nx{width:20px;height:20px;font-size:13px;line-height:20px}
+</style>
+<script>
+/* NCARD: 기능 해금 알림을 화면 오른쪽 작은 카드로 — 누르거나 ✕로 닫기 */
+(function(){var box=document.createElement('div');box.id='ncards';document.body.appendChild(box);
+ window.ncard=function(title,desc){for(var e of box.children)if(e.querySelector('b')&&e.querySelector('b').textContent===title)return;var c=document.createElement('div');c.className='ncard';c.innerHTML='<button class="nx" aria-label="닫기">✕</button><b></b><span></span>';c.querySelector('b').textContent=title;c.querySelector('span').textContent=desc||'';
+  c.onclick=function(e){e.stopPropagation();c.classList.add('out');setTimeout(function(){c.remove()},200)};box.appendChild(c);while(box.children.length>4)box.firstChild.remove()};
+ ulBanner=function(k){var u=ULD[k];if(!u)return;ncard('🔓 새 기능 해금: '+u.e+' '+u.n,u.d);try{sfx('fok')}catch(e){}};
+ function place(){if(!document.body.classList.contains('mob'))return;var z=$('zmb');if(z){var r=z.getBoundingClientRect();box.style.top=(r.bottom+8)+'px'}var bb=$('bossbar');if(bb&&getComputedStyle(bb).display!='none'){var q=bb.getBoundingClientRect();if(q.height)box.style.top=(q.bottom+8)+'px'}}
+ setInterval(place,500);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
