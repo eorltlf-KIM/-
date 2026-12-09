@@ -3845,13 +3845,14 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
 })();
 </script>
 <style>
-.bcdt{position:absolute;left:0;right:0;top:0;bottom:16px;display:flex;align-items:center;justify-content:center;font:bold 24px/1 sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 8px #000,0 0 2px #000;pointer-events:none;z-index:4}
-body.mob .bcdt{font-size:22px;bottom:12px}
+.sk .bcdt{position:absolute!important;inset:0!important;left:0!important;top:0!important;display:flex!important;align-items:center;justify-content:center;font:900 36px/1 'Pretendard','Noto Sans KR',sans-serif!important;color:#fff!important;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 2px 6px #000,0 0 12px #000a;pointer-events:none;z-index:6;letter-spacing:-1px;margin:0!important;padding:0!important}
+body.mob .sk .bcdt{font-size:34px!important}
+#esl.sk .bcdt{font-size:30px!important}body.mob #esl.sk .bcdt{font-size:26px!important}
 </style>
 <script>
 /* BIGCD: 큰 스킬 칸·특수마법 칸 남은 쿨타임 숫자 */
 (function(){function f(v){return v>0?(v>=1?Math.ceil(v):v.toFixed(1)):''}
- function put(el,v){if(!el)return;var t=el.querySelector('.bcdt');if(!t){t=document.createElement('b');t.className='bcdt';el.appendChild(t)}var s=f(v);if(t.textContent!==s)t.textContent=s}
+ function put(el,v){if(!el)return;var t=el.querySelector('.bcdt');if(!t){t=document.createElement('span');t.className='bcdt';el.appendChild(t)}var s=f(v);if(t.textContent!==s)t.textContent=s}
  setInterval(function(){try{put(document.querySelector('#hL .sk.big'),P.cd[P.slot]||0)}catch(e){}try{put($('esl'),P.ecd||0)}catch(e){}},100)})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
