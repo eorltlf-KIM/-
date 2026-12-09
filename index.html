@@ -3827,6 +3827,22 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
   raf=requestAnimationFrame(draw)}
  addEventListener('keydown',function(e){if(on&&e.code=='Escape'){fmTog();e.stopImmediatePropagation()}},true);
 })();
+</script>
+<style>#pet h3 .x{margin-left:auto!important;order:99;border:none!important;background:none!important;padding:0!important;font-size:19px!important;line-height:normal!important;color:#9a8a70!important;border-radius:0!important;cursor:pointer}#pet h3 .x:hover{color:#ffd94a!important}@media (pointer:coarse){#pet h3 .x{font-size:26px!important;padding:0 8px!important}}</style>
+<style>
+#chips .chip{position:relative;overflow:hidden}
+#chips .chip .ccd{position:absolute;left:0;right:0;bottom:0;height:0;background:#000b;pointer-events:none;z-index:2}
+#chips .chip .cct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 15px/1 sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:3}
+#chips .chip.cdn{border-color:#5a4a30!important}
+</style>
+<script>
+/* CHIPCD: 모바일 단축 칩 1·2·3 쿨타임 표시 */
+(function(){
+ function upd(){var ch=document.querySelectorAll('#chips .chip');for(var k=0;k<ch.length&&k<3;k++){var el=ch[k],i=P.hk?P.hk[k]:null;var u=el.querySelector('.ccd'),t=el.querySelector('.cct');if(!u){u=document.createElement('i');u.className='ccd';el.appendChild(u);t=document.createElement('b');t.className='cct';el.appendChild(t)}
+  var cd=0,mx=1;if(i!=null){try{var n=SN(i);cd=P.cd[i]||0;mx=cdOf(n)||1}catch(e){}}
+  u.style.height=cd>0?Math.min(100,cd/mx*100)+'%':'0';t.textContent=cd>0?(cd>=1?Math.ceil(cd):cd.toFixed(1)):'';el.classList.toggle('cdn',cd>0)}}
+ setInterval(upd,100);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -4017,5 +4033,4 @@ var FB_DOMAIN='darkhunter.game';
 })();
 
 </script>
-<style>#pet h3 .x{margin-left:auto!important;order:99;border:none!important;background:none!important;padding:0!important;font-size:19px!important;line-height:normal!important;color:#9a8a70!important;border-radius:0!important;cursor:pointer}#pet h3 .x:hover{color:#ffd94a!important}@media (pointer:coarse){#pet h3 .x{font-size:26px!important;padding:0 8px!important}}</style>
 </body></html>
