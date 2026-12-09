@@ -1619,7 +1619,7 @@ function drawTomb(X,Y,hv,n){ctx.save();
 
 /* ===== 기능 해금 ===== */
 var ULD={
- pet:{n:'소환',e:'🐾',btn:'tmPet',why:'영석조각을 처음 얻으면 해금됩니다 (정예 몬스터 · 보스 처치 시 획득)',d:'영석조각 5개로 소환수를 불러낼 수 있습니다 (P)',ok:function(){return P.gems>0||P.pulls>0||P.petEq!=null||P.sumT>0}},
+ pet:{n:'소환',e:'🐾',btn:'tmPet',why:'영석조각을 처음 얻으면 해금됩니다 (정예 몬스터 · 보스 처치 시 획득)',d:'영석조각 5개로 소환수를 불러낼 수 있습니다 (P)',ok:function(){return true}},
  rune:{n:'룬',e:'💠',btn:'tmRune',why:'룬을 처음 획득하면 해금됩니다 (Lv.60 이상 몬스터가 드랍)',d:'전설·신화 장비에 룬을 꽂아 능력을 키울 수 있습니다 (R)',ok:function(){var a=P.runes||{};for(var k in a)if(a[k].some(function(v){return v>0}))return true;var b=P.rsl||{};for(var k2 in b)if(b[k2]&&b[k2].length)return true;return false}},
  forge:{n:'강화 · 재련',e:'⚒',why:'Lv.15에 해금됩니다',d:'대장장이 보른에게서 장비를 강화하고 옵션을 다시 벼릴 수 있습니다',ok:function(){return P.lvl>=15}},
  bt:{n:'신화 돌파',e:'✦',why:'신화 장비를 처음 획득하면 해금됩니다',d:'신화 장비를 재료로 각인을 새길 수 있습니다 (대장장이 보른)',ok:function(){return P.inv.concat(Object.values(P.eq||{})).some(function(it){return it&&!it.scr&&it.rar==4})}}
