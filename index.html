@@ -1260,7 +1260,7 @@ var JOBS={
   nodes:[{id:'b1',n:'암흑 구체',act:5,cd:1.25,mp:14,max:5,d:r=>{r=Math.max(r,1);return`적을 관통하는 느린 암흑 구체 발사 (기본공격의 ${Math.round((5+1.4*(r-1))*100)}%), 끝에서 폭발해 같은 피해`}},
          {id:'b2',n:'저주의 역병',act:6,cd:4,mp:20,max:5,d:r=>{r=Math.max(r,1);return`커서 위치 반경 200의 적을 6초간 저주: 받는 피해 +${Math.round((.3+.06*r)*100)}%, 0.5초마다 기본공격의 ${Math.round((1+.35*(r-1))*100)}% 피해`}}]},
  summon:{n:'소환술사',c:'#6fdc9a',e:'💀',desc:'망자와 영혼을 부리는 군단의 주인. 소환수가 훨씬 강해지고 해골 병사를 거느립니다.',pas:'소환수 능력치 +80% · 소환수 지속 +60초',
-  nodes:[{id:'s1',n:'해골 군단',act:5,cd:8,mp:30,max:5,d:r=>{r=Math.max(r,1);return`해골 전사 ${2+(r>=4?1:0)}기를 15초간 소환. 적을 쫓아가 1초마다 기본공격의 ${Math.round((1.6+.2*(r-1))*100)}% 피해`}},
+  nodes:[{id:'s1',n:'해골 군단',act:5,cd:8,mp:30,max:5,d:r=>{r=Math.max(r,1);return`해골 전사 ${2+(r>=4?1:0)}기를 15초간 소환. 적을 쫓아가 1초마다 기본공격의 ${Math.round((1.6+.2*(r-1))*100)}% 피해. 최대 6기까지 유지(넘치면 오래된 해골부터 사라짐)`}},
          {id:'s2',n:'영혼 폭발',act:6,cd:2,mp:18,max:5,d:r=>{r=Math.max(r,1);return`커서 위치에서 영혼을 터뜨려 반경 ${170+10*(r-1)}에 기본공격의 ${Math.round((10+2*(r-1))*100)}% 피해. 소환수 지속 +8초, 해골 병사 +3초`}}]}};
 function setJobTree(){if(P.job&&JOBS[P.job]){const J=JOBS[P.job];TREE.j={n:'⭐ '+J.n,c:J.c,nodes:J.nodes}}else delete TREE.j;if(!P.job&&P.slot>2&&P.slot<5)P.slot=0;while(P.cd.length<7)P.cd.push(0)}
 SKG.w1=`<circle cx="24" cy="24" r="7" fill="#fff6c8"/><g stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*.785;return`<line x1="${24+Math.cos(a)*11}" y1="${24+Math.sin(a)*11}" x2="${24+Math.cos(a)*18}" y2="${24+Math.sin(a)*18}"/>`}).join('')}</g>`;
@@ -1296,12 +1296,14 @@ function jobUpd(dt){if(!ALLY||!JOBS)return;if(P.ward>0){P.ward-=dt;P.hp=Math.min
  for(const m of mon)if(m.cu>0&&!m.dead){m.cu-=dt;m.ct=(m.ct||0)-dt;if(m.ct<=0){m.ct=.5;dmg(m,m.cud,0,1)}}
  for(const a of ALLY){a.t-=dt;a.ac-=dt;let tg=null,bd=520;for(const e of mon){if(e.dead)continue;const d=hyp(e.x-a.x,e.y-a.y);if(d<bd){bd=d;tg=e}}
   let tx,ty;if(tg){tx=tg.x;ty=tg.y}else{tx=P.x+Math.cos(a.ph)*60;ty=P.y+Math.sin(a.ph)*40}const dx=tx-a.x,dy=ty-a.y,d=hyp(dx,dy)||1;a.d=dx>=0?1:-1;
-  if(tg&&d<tg.r+22){if(a.ac<=0){a.ac=1;a.sw=.2;dmg(tg,a.m,6)}}else if(d>(tg?0:30)){const sp=160*dt,nx=a.x+dx/d*sp,ny=a.y+dy/d*sp;if(!D||walk(nx,ny,8)){a.x=nx;a.y=ny}else if(walk(nx,a.y,8))a.x=nx;else if(walk(a.x,ny,8))a.y=ny}
+  a.tr=!!(tg&&d<tg.r+30);if(tg&&d<tg.r+22){if(a.ac<=0){a.ac=1;a.sw=.2;dmg(tg,a.m,6)}}else if(d>(tg?0:30)){const sp=160*dt,nx=a.x+dx/d*sp,ny=a.y+dy/d*sp;if(!D||walk(nx,ny,8)){a.x=nx;a.y=ny}else if(walk(nx,a.y,8))a.x=nx;else if(walk(a.x,ny,8))a.y=ny}
   if(hyp(a.x-P.x,a.y-P.y)>700){a.x=P.x;a.y=P.y}a.sw=(a.sw||0)-dt}
+ if(ALLY.length>6){ALLY.sort((x,y)=>y.t-x.t);for(let i=6;i<ALLY.length;i++){ALLY[i].t=0;ALLY[i].bx=1}}
  ALLY=ALLY.filter(a=>{if(a.t<=0){for(let k=0;k<16;k++)sparks.push({x:a.x+R(-10,10),y:a.y+R(-5,5),vx:R(-50,50),vy:R(-50,10),life:.8,t:0,c:k%2?'#d8ecd8':'#9aa890',r:R(1.5,3)});ring(a.x,a.y,26,'#9aa890');return false}return true})}
+function allyAtk(a){var ac=a.ac,w=0,s=0;if(a.tr&&ac>0&&ac<.3)w=1-ac/.3;if(ac>.8&&ac<=1)s=(ac-.8)/.2;return -w*1.5+s*.9}
 function drawAlly(a){const rk=Math.min(1,(tt-(a.rs||0))/.7),X=sx(a.x,a.y),Y=sy(a.x,a.y);ctx.save();ctx.globalAlpha=Math.min(1,a.t*2);gp(a.x,a.y,()=>{ctx.strokeStyle='rgba(111,220,154,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,16,0,7);ctx.stroke()});
- if(rk<1){ctx.save();ctx.beginPath();ctx.rect(X-40,Y-90,80,92);ctx.clip();fig(X,Y+(1-rk)*55,.9,{k:'skel',d:a.d||1,col:'#2a4a3a',skin:'#d8ecd8',leg:'#1a2a20',eye:'#6f9'});ctx.restore();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(X,Y,0,X,Y,26);g.addColorStop(0,'rgba(140,255,180,'+(.6*(1-rk))+')');g.addColorStop(1,'rgba(111,220,154,0)');ctx.fillStyle=g;ctx.fillRect(X-30,Y-30,60,40)}
- else fig(X,Y,.9,{k:'skel',d:a.d||1,col:'#2a4a3a',skin:'#d8ecd8',leg:'#1a2a20',eye:'#6f9'});
+ if(rk<1){ctx.save();ctx.beginPath();ctx.rect(X-40,Y-90,80,92);ctx.clip();fig(X,Y+(1-rk)*55,.9,{k:'skel',d:a.d||1,col:'#2a4a3a',skin:'#d8ecd8',leg:'#1a2a20',eye:'#6f9',atk:allyAtk(a)});ctx.restore();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(X,Y,0,X,Y,26);g.addColorStop(0,'rgba(140,255,180,'+(.6*(1-rk))+')');g.addColorStop(1,'rgba(111,220,154,0)');ctx.fillStyle=g;ctx.fillRect(X-30,Y-30,60,40)}
+ else fig(X,Y,.9,{k:'skel',d:a.d||1,col:'#2a4a3a',skin:'#d8ecd8',leg:'#1a2a20',eye:'#6f9',atk:allyAtk(a)});
  if(a.t<1.2&&Math.random()<.3)sparks.push({x:a.x+R(-8,8),y:a.y,vx:R(-10,10),vy:R(-30,-5),life:.5,t:0,c:'#d8ecd8',r:1.5});ctx.restore()}
 function drawWard(){const X=sx(P.x,P.y),Y=sy(P.x,P.y),fa=Math.min(1,P.ward*2),hit=Math.max(0,1-(tt-(P.wardHit||-9))*3);ctx.save();
  ctx.translate(X,Y);ctx.save();ctx.scale(1,.5);ctx.globalAlpha=fa*.8;ctx.strokeStyle='#ffe08a';ctx.shadowColor='#ffd94a';ctx.shadowBlur=10;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,58,0,7);ctx.stroke();ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,48,0,7);ctx.stroke();ctx.rotate(tt*.8);ctx.beginPath();for(let i=0;i<=6;i++){const a=i*1.047;ctx.lineTo(Math.cos(a)*44,Math.sin(a)*44)}ctx.stroke();ctx.rotate(-tt*1.6);ctx.beginPath();for(let i=0;i<=6;i++){const a=i*1.047+.52;ctx.lineTo(Math.cos(a)*44,Math.sin(a)*44)}ctx.stroke();ctx.restore();
