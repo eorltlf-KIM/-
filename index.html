@@ -3649,7 +3649,7 @@ body.mob #esl>b,body.mob #potsl>b,body.mob #rcb .rck,body.mob #chips .chip span>
 body.mob .cell.msel{outline:3px solid #ffd94a!important;outline-offset:-3px;box-shadow:0 0 12px #ffd94aaa!important;position:relative}
 body.mob .cell.msel::after{content:attr(data-act);position:absolute;left:0;right:0;bottom:0;background:#ffd94a;color:#1a1004;font:bold 10.5px/15px sans-serif;text-align:center;z-index:3;pointer-events:none;white-space:nowrap}
 
-body.mob.npco:not(.npc-smith) #inv .eq.doll{display:none!important}
+
 body.mob.npco #npc .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
 body.mob.npco #npc .grid .cell{width:auto!important;height:auto!important;aspect-ratio:1/1;min-width:0!important}
 body.mob.npco #inv .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
@@ -3721,6 +3721,22 @@ body.mob #bossbar{left:50%!important;right:auto!important;width:min(180px,50vw)!
 body.mob #stbar{flex-direction:column!important;align-items:flex-start!important;width:34px!important}
 body.mob #hb{font-size:10px!important;padding:3px 7px!important;max-width:calc(100% - 140px);overflow:hidden;text-overflow:ellipsis}
 body.mob #ztl{top:175px!important}body.mob #ulb{top:330px!important;padding:10px 16px!important;max-width:78%!important}body.mob #ulb b{font-size:15px!important;display:block}body.mob #ulb span{font-size:12px!important}
+
+body.mob.npco #npc{height:auto!important;max-height:52vh!important;padding:8px 10px!important}
+body.mob.npco #npc h3{margin:0 0 4px!important;font-size:15px!important}
+body.mob.npco:not(.npc-stash) #npc>p:first-of-type{display:none!important}
+body.mob.npco #npc>p{margin:2px 0!important;font-size:11.5px!important}
+body.mob.npco #npc>b{font-size:12px!important;display:block;margin:2px 0!important}
+body.mob.npco #npc .smtab{margin:0 0 4px!important;gap:4px!important}body.mob.npco #npc .smtab button{height:32px!important;min-height:0!important;padding:0 4px!important;font-size:12.5px!important}
+body.mob.npco #npc .grid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:4px!important;margin:2px 0 4px!important}
+body.mob.npco.npc-stash #npc .grid{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+body.mob.npco #npc .slrow{padding:6px 8px!important;margin-top:4px!important;gap:6px!important}body.mob.npco #npc .slrow *{font-size:11px!important}
+body.mob.npco #inv:not(.hid){top:var(--npcb,46vh)!important;bottom:auto!important;max-height:calc(100vh - var(--npcb,46vh) - 4px)!important;padding:4px 8px 8px!important;border-radius:12px!important;border-width:1.5px!important}
+body.mob.npco #inv h3{font-size:0!important;height:0;margin:0!important;overflow:visible}body.mob.npco #inv h3 .x{font-size:24px!important;position:absolute;right:6px;top:2px;z-index:3}
+body.mob.npco #inv #ivtabs{display:none!important}
+body.mob.npco #inv .eq.doll{display:none!important}body.mob.npco.npcm-forge #npc{max-height:68vh!important}body.mob.npco.npcm-forge #npc .frow{transform-origin:top center}
+body.mob.npco #inv .grid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:4px!important;margin-top:24px!important}
+body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
 </style>
 <script>
 /* MLAY: 모바일 화면 배치 (조이스틱 + 오른손 버튼 묶음, 하단 HP/MP 바) */
@@ -3933,7 +3949,8 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
 <script>
 /* NPCSYNC: 모바일 NPC 창 배치 클래스를 열자마자 바로 적용 (아래에 잠깐 떴다 올라가는 깜빡임 방지) */
 (function(){if(!IS_TOUCH)return;
- function sync(){var n=$('npc');var on=!!(n&&!n.classList.contains('hid'));document.body.classList.toggle('npco',on);document.body.className=document.body.className.replace(/\bnpc-\w+/g,'').trim();if(on&&typeof curNpc!='undefined'&&curNpc)document.body.classList.add('npc-'+curNpc.id)}
+ function sync(){var n=$('npc');var on=!!(n&&!n.classList.contains('hid'));document.body.classList.toggle('npco',on);document.body.className=document.body.className.replace(/\bnpc-\w+/g,'').trim();if(on&&typeof curNpc!='undefined'&&curNpc)document.body.classList.add('npc-'+curNpc.id);var m=on&&window.npcInvMode?npcInvMode():null;['sell','forge','stash'].forEach(function(k){document.body.classList.toggle('npcm-'+k,m==k)});requestAnimationFrame(function(){if(!on)return;var r=n.getBoundingClientRect();document.body.style.setProperty('--npcb',Math.round(r.bottom+4)+'px')})}
+ setInterval(function(){if(document.body.classList.contains('npco'))sync()},300);
  ['openNpc','closeNpc','renderNpc'].forEach(function(f){var o=window[f];if(typeof o!='function')return;window[f]=function(){if(f=='openNpc')document.body.classList.add('npco');var r=o.apply(this,arguments);sync();return r}});
  new MutationObserver(sync).observe($('npc'),{attributes:true,attributeFilter:['class']});
 })();
