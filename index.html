@@ -4634,7 +4634,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
 })();
 </script>
 <script>
-/* TOWER: 마을의 거대한 탑 + 탑 안 경험치/드랍 −70% + 바깥 몬스터의 탑의 상자 드랍 */
+/* TOWER: 마을의 거대한 탑 + 탑 안 경험치/드랍 −70% + 탑 몬스터 상자 드랍(탑 안에서만) */
 (function(){
  function drawTower(X,Y,hv,n){var T=tt,H=560,bw=78,tw=30;ctx.save();
   /* 그림자 */
@@ -4669,13 +4669,12 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
  var _na=npcAt;npcAt=function(a,b){if(P.zone=='town'){var n=NPCS.find(function(q){return q.id=='rift'});if(n){var X=sx(n.x,n.y),Y=sy(n.x,n.y);if(Math.abs(a-X)<70&&b>Y-150&&b<Y+16)return n}}return _na.apply(this,arguments)};
  /* 탑 상자 드랍률(%) — 층이 높을수록 상승: 일반·정예·수호자 */
  window.tbR=function(f){f=Math.max(1,f||1);var r=function(v){return Math.round(v*100)/100};return [r(Math.min(3,.4*(1+.1*f))),r(Math.min(25,4*(1+.1*f))),r(Math.min(100,25+3*f))]};
- /* 탑 안 경험치·드랍 −70%, 바깥 몬스터는 낮은 확률로 탑의 상자 */
+ /* 탑 안 경험치·드랍 −70%, 탑의 상자는 탑 안에서만 */
  var _k=kill;kill=function(m){if(!m||m.dead)return _k.apply(this,arguments);var inT=P.map==12&&P.zone=='field',sv=null,n0=loot.length;
   if(inT&&typeof S!='undefined'&&S){sv=S.xp||0;S.xp=((1+sv/100)*.3-1)*100}
   var r;try{r=_k.apply(this,arguments)}finally{if(sv!==null)S.xp=sv}
   if(inT){for(var i=loot.length-1;i>=n0;i--){var l=loot[i];if(!l)continue;if((l.k=='i'&&!(l.it&&l.it.ty=='tbox'))||l.k=='r'){if(Math.random()<.7)loot.splice(i,1)}}
    if(m.rf||m.rfg){var f=(window.RIFT&&RIFT.f)||1,q=tbR(f),ch=(m.rfg?q[2]:m.el?q[1]:q[0])/100;if(Math.random()<ch&&STK.tbox){loot.push({k:'i',x:m.x+R(-20,20),y:m.y+R(-20,20),it:Object.assign({scr:1,ty:'tbox',n:1,slot:'scr'},STK.tbox),t:0});txt(m.x,m.y-56,'📦 탑의 상자!','#c9a0ff')}}}
-  else if(P.zone=='field'&&!m.gob&&!m.alt){var ch=m.boss?.15:m.el?.02:.002;if(Math.random()<ch&&STK.tbox){loot.push({k:'i',x:m.x+R(-20,20),y:m.y+R(-20,20),it:Object.assign({scr:1,ty:'tbox',n:1,slot:'scr'},STK.tbox),t:0});txt(m.x,m.y-56,'📦 탑의 상자!','#c9a0ff')}}
   return r};
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
