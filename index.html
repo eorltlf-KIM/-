@@ -756,7 +756,7 @@ function mini(){const bb=D&&mon.find(m=>m.boss&&!m.dead&&m.ag);$('bossbar').styl
  const a=P.face,dx=Math.cos(a)-Math.sin(a),dy=Math.cos(a)+Math.sin(a),l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
  c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1;c.beginPath();c.moveTo(h+ux*7,h+uy*7);c.lineTo(h-ux*4-uy*4.5,h-uy*4+ux*4.5);c.lineTo(h-ux*4+uy*4.5,h-uy*4-ux*4.5);c.closePath();c.fill();c.stroke()}
 function hud(){mini();{const n=Math.floor(P.gems/5),pb=$('ptb');if(pb._v!==n){pb._v=n;pb.textContent=n>99?'99+':n;pb.style.display=n?'flex':'none'}}const sb=$('spb');if(sb._v!==P.sp){sb._v=P.sp;sb.textContent=P.sp;sb.style.display=P.sp?'flex':'none'}$('hpf').style.height=Math.max(0,P.hp/S.hp*100)+'%';$('mpf').style.height=P.mp/S.mp*100+'%';$('hpt').textContent=Math.ceil(P.hp)+'/'+Math.ceil(S.hp);$('mpt').textContent=Math.floor(P.mp)+'/'+S.mp;
- if(P.lvl>=MAXLV)P.xp=0;$('xpf').style.width=(P.lvl>=MAXLV?100:P.xp/need()*100)+'%';$('top').innerHTML=`<b class=loc>${P.zone=='town'?'🏘️ 마을':'⚔️ '+MAPS[P.map].n}</b><span class=tlv><i class=sp></i>Lv.${P.lvl}${P.lvl>=MAXLV?' MAX':''}${P.job&&JOBS&&JOBS[P.job]?' <b style="color:'+JOBS[P.job].c+'">'+JOBS[P.job].n+'</b>':''}</span><i class=sp></i><span class=tgold>💰 <b>${(+P.gold).toLocaleString()}</b><small>G</small></span><i class=sp></i><span class=tgem>💎 <b>${P.gems}</b></span>${D&&P.zone=='field'&&D.lay&&D.lay.tomb&&typeof tombBar=='function'?tombBar():D&&P.zone=='field'?'<span class=tst>'+(D.rs?(D.done?'<i class=sp></i>✅ 보스 처치':'<i class=sp></i>👑 보스 생존'):D.done?'<i class=sp></i>✅ 클리어':D.open?'<i class=sp></i>👑 보스방 개방':'<i class=sp></i>남은 정예 '+mon.filter(m=>m.el&&!m.boss&&!m.dead).length)+'</span>':''}<i class=sp></i><span class=tkill>처치 ${(+P.kills).toLocaleString()}</span>${P.sp?`<span class=tsp>스킬포인트 <b>${P.sp}</b> <small>T</small></span>`:''}`;
+ if(P.lvl>=MAXLV)P.xp=0;$('xpf').style.width=(P.lvl>=MAXLV?100:P.xp/need()*100)+'%';$('top').innerHTML=`<b class=loc>${P.zone=='town'?'🏘️ 마을':'⚔️ '+MAPS[P.map].n}</b><span class=tlv><i class=sp></i>Lv.${P.lvl}${P.lvl>=MAXLV?' MAX':''}${P.job&&JOBS&&JOBS[P.job]?' <b style="color:'+JOBS[P.job].c+'">'+JOBS[P.job].n+'</b>':''}</span><i class=sp></i><span class=tgold>💰 <b>${(+P.gold).toLocaleString()}</b><small>G</small></span><i class=sp></i><span class=tgem>💎 <b>${P.gems}</b></span>${D&&P.zone=='field'&&D.lay&&D.lay.rift&&window.riftBar?riftBar():D&&P.zone=='field'&&D.lay&&D.lay.tomb&&typeof tombBar=='function'?tombBar():D&&P.zone=='field'?'<span class=tst>'+(D.rs?(D.done?'<i class=sp></i>✅ 보스 처치':'<i class=sp></i>👑 보스 생존'):D.done?'<i class=sp></i>✅ 클리어':D.open?'<i class=sp></i>👑 보스방 개방':'<i class=sp></i>남은 정예 '+mon.filter(m=>m.el&&!m.boss&&!m.dead).length)+'</span>':''}<i class=sp></i><span class=tkill>처치 ${(+P.kills).toLocaleString()}</span>${P.sp?`<span class=tsp>스킬포인트 <b>${P.sp}</b> <small>T</small></span>`:''}`;
  {const n=SN(P.slot);$('cd0').style.height=P.cd[P.slot]>0?P.cd[P.slot]/n.cd*100+'%':'0'}$('cdq').style.height=P.pcd>0?P.pcd/5*100+'%':'0';$('pq').textContent=P.pots}
 function buildBar(){const n=SN(P.slot),r=sk(n.id);$('bar').innerHTML=`<div class="sk big ${r?'':'lock'}" title="${n.n} · MP ${mpC(n)} · 쿨타임 ${+cdOf(n).toFixed(2)}초 · 왼클릭으로 사용" onclick="useSkill(P.slot)">${skIcon(n.id,P.slot>=3&&P.slot!=5&&P.slot!=6?'j':S.wt,44)}<div style="font-size:11px;line-height:1.2">${n.n}</div><small>${r?'MP '+mpC(n):'미습득'}</small><u id="cd0"></u></div><div class="sk" id="potsl" style="pointer-events:auto;cursor:pointer" onclick="potCfg(event)"><b style="position:absolute;left:4px;top:1px;font-size:12px">Q</b><svg viewBox="0 0 48 48" width="34" height="34" style="display:block;margin:-1px auto 0"><rect x="19" y="3" width="10" height="6" rx="1.5" fill="#a87a3a" stroke="#6a4a1a"/><rect x="21" y="9" width="6" height="9" fill="#2a1414" stroke="#caa" stroke-width="1.5"/><circle cx="24" cy="31" r="13" fill="#2a1010" stroke="#dcb" stroke-width="2"/><path d="M11.5 31a12.500 12.500 0 0 0 25 0z" fill="#e02525"/><path d="M12.500 28q11.500-5 23 0" fill="none" stroke="#ff7a7a" stroke-width="1.500" opacity=".7"/><ellipse cx="18.500" cy="27" rx="3" ry="5" fill="#fff" opacity=".35" transform="rotate(20 18.500 27)"/></svg><small style="margin-top:-1px">×<span id="pq"></span></small><u id="cdq"></u></div>`;document.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===P.slot))}
 let TI=null;function tipHTML(it){TI=it;const iz=(it&&it.ins&&typeof insTip=='function')?insTip(it):'';if(!it||it.scr||!it.en)return tipHTML0(it)+iz;return tipHTML0(enView(it))+iz+`<div style="color:#ffb84a;margin-top:4px">⚒ 강화 +${it.en} · ${it.slot=='weapon'?'무기 피해':it.slot=='armor'?'방어력':'옵션 수치'} +${it.en*(enBM(it)>1?2:1)}%</div>`}
@@ -900,7 +900,8 @@ function renderNpc(){const n=curNpc;if(!n)return;let h=`<h3>${n.icon} ${n.name}<
  else if(n.id=='gamble'){h+=gmHTML()}
  else if(n.id=='smith'){h+=`<div class=smtab>${[['shop','🛒 상점'],['enh','⚒ 강화'],['ref','🔮 재련'],['bt','✦ 돌파']].map(([k,t])=>smTab(k,t)).join('')}</div>`;
   if(SMT=='shop'){h+=`<p>"좋은 장비를 골라가게. 가방의 장비도 사 주지."</p><p>💰 ${P.gold} · 가방 ${P.inv.length}/24</p><b>판매 중 (${IS_TOUCH?'두 번 눌러 구매':'두 번 클릭해 구매'})</b><div class=grid style="margin:6px 0 10px">`;for(let i=0;i<8;i++)h+=cell(shop[i],'shop',i);h+='</div>'+sellHTML()}else if(SMT=='bt')h+=btHTML();else h+=forgeHTML()}
- else if(n.id=='tomb'&&typeof tombHTML=='function')h+=tombHTML();
+ else if(n.id=='tomb'&&typeof tombHTML=='function')h+=tombHTML()
+ else if(n.id=='rift'&&typeof riftHTML=='function')h+=riftHTML();
  else h+=`<p>"어둠이 깊어지고 있네. 준비가 됐다면 보내주지."</p><p>처치한 몬스터: ${P.kills} · 레벨 ${P.lvl}</p>${MAPS.map((m,i)=>m.hide?'':`<button class=nb onclick="goField(${i})" ${P.lvl<m.lv?'style="opacity:.5"':''}>🚪 ${m.n} ${P.lvl<m.lv?'(Lv.'+m.lv+' 필요)':i==P.map?'(현재)':''} <small style="opacity:.8">몬스터 Lv.${m.ml[0]}~${m.ml[1]}</small></button>`).join('')}`;
  $('npc').innerHTML=h}
 const SCR=[{n:'귀환서 ×1',cnt:1,p:60},{n:'귀환서 ×5',cnt:5,p:270}];
@@ -4130,7 +4131,7 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 (function(){
  window.TPORT=null;
  var _k=kill;kill=function(m){var was=m&&m.dead,mp=P.map,r=_k.apply(this,arguments);
-  if(m&&m.boss&&!was&&m.dead&&P.zone=='field'&&mp!==11&&!m.alt){var x=m.x,y=m.y;setTimeout(function(){if(P.zone!='field'||P.map!==mp||TPORT)return;var C=[[0,-230],[230,0],[-230,0],[0,230],[165,-165],[-165,165],[165,165],[-165,-165],[0,-150],[150,0],[-150,0],[0,150]];for(var ci=0;ci<C.length;ci++){var nx=m.x+C[ci][0],ny=m.y+C[ci][1];var ok=true;try{ok=!D||walk(nx,ny,20)}catch(e){}if(ok){x=nx;y=ny;break}}TPORT={x:x,y:y,t0:tt,mp:mp};try{sfx('portal')}catch(e){}toast('🌀 마을로 가는 포탈이 열렸습니다','#8cf')},1700)}return r};
+  if(m&&m.boss&&!was&&m.dead&&P.zone=='field'&&mp!==11&&mp!==12&&!m.alt){var x=m.x,y=m.y;setTimeout(function(){if(P.zone!='field'||P.map!==mp||TPORT)return;var C=[[0,-230],[230,0],[-230,0],[0,230],[165,-165],[-165,165],[165,165],[-165,-165],[0,-150],[150,0],[-150,0],[0,150]];for(var ci=0;ci<C.length;ci++){var nx=m.x+C[ci][0],ny=m.y+C[ci][1];var ok=true;try{ok=!D||walk(nx,ny,20)}catch(e){}if(ok){x=nx;y=ny;break}}TPORT={x:x,y:y,t0:tt,mp:mp};try{sfx('portal')}catch(e){}toast('🌀 마을로 가는 포탈이 열렸습니다','#8cf')},1700)}return r};
  var _gt=goTown;goTown=function(){TPORT=null;return _gt.apply(this,arguments)};
  var _gf=goField;goField=function(){TPORT=null;return _gf.apply(this,arguments)};
  function enter(){TPORT=null;P.goto=null;goTown();toast('🌀 포탈을 타고 마을로 돌아왔습니다','#8cf')}
@@ -4464,7 +4465,7 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  function mlv(){var r=MAPS[P.map].ml;return r[1]}
  function tpl(){var ts=MT.filter(function(t){return (t.mp||0)==P.map&&t.mp!=99&&!t.fan});return ts.length?ts:MT.filter(function(t){return (t.mp||0)==P.map})}
  /* 배치 */
- function roll(){F.sh=[];F.ch=[];F.gob=null;if(P.zone!='field'||!D||P.map==11)return;var used=[];
+ function roll(){F.sh=[];F.ch=[];F.gob=null;if(P.zone!='field'||!D||P.map==11||P.map==12)return;var used=[];
   if(Math.random()<.7){var p=pickPos(500,used);if(p){p.k=BK[Math.floor(Math.random()*BK.length)];F.sh.push(p);used.push(p)}}
   if(Math.random()<.25){var p2=pickPos(500,used);if(p2){p2.k=BK[Math.floor(Math.random()*BK.length)];F.sh.push(p2);used.push(p2)}}
   if(Math.random()<.4){var c=pickPos(600,used);if(c){c.st=0;c.w=0;c.ms=[];F.ch.push(c);used.push(c)}}
@@ -4548,6 +4549,64 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  var st=document.createElement('style');st.textContent='#bartip{position:fixed;display:none;z-index:60;width:290px;background:#120d0af5;border:1.5px solid #8a6a3a;border-radius:8px;padding:10px 12px;box-shadow:0 6px 18px #000c;pointer-events:none;color:#e8dcc0}'+
   '#bartip .btH{display:flex;gap:10px;align-items:center;margin-bottom:7px}#bartip .btI{width:36px;height:36px;flex:none}#bartip .btH b{display:block;font-size:15px;color:#ffd94a}#bartip .btH small{font-size:11.5px;color:#b8a888}'+
   '#bartip .btD{font-size:12.5px;line-height:1.55;color:#ddd0b0}#bartip .btN{margin-top:7px;padding-top:6px;border-top:1px solid #3a2a18;font-size:12px;line-height:1.5;color:#bfe0a0}#bartip .btN b{color:#9ef0a0;margin-right:3px}';document.head.appendChild(st);
+})();
+</script>
+<style id="uifont">
+:root{--uif:Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#bartip,#bartip *,#tip,#tip2,.panel,.panel button,.panel input,.panel select,#top,#toast,#tm,#tm button,#tmdd,#lvp,#stbar,#pmm,#ulb,.ncard,#msk,#fmap,#rpop,#cfm,#mbars,#chips,#hL .sk small,#zmp,#gdp,#guide{font-family:var(--uif)!important}
+#bartip .btD,#bartip .btN{letter-spacing:-.1px}
+</style>
+<script>
+/* RIFT: 끝없는 균열 — 생존형 무한 층 (균열 관리인, Lv.60) */
+(function(){
+ var MI=12;MAPS[MI]={n:'끝없는 균열',lv:60,ml:[60,60],hide:1,rift:1};
+ LAY[MI]={rooms:[[0,0,30,30]],cor:[],start:[15,15],arena:1,cap:1,rift:1,msg:'끝없는 균열',gen:function(add){var n=0;for(var k=0;k<40&&n<9;k++){var i=2+Math.floor(Math.random()*24),j=2+Math.floor(Math.random()*24);if(Math.abs(i-15)<4&&Math.abs(j-15)<4)continue;for(var a=0;a<2;a++)for(var b=0;b<2;b++)D.fl.delete((i+a)+','+(j+b));n++}D.ft=D.ft.filter(function(t){return D.fl.has(t[0]+','+t[1])})}};
+ NPCS.push({id:'rift',name:'균열 관리인',icon:'🌀',x:TC-330,y:TC-60,col:'#2a1a4a',skin:'#c9b0e0',helm:'#4a2a7a',can:'#3a1a6a'});
+ P.tomb=P.tomb||{best:0,time:0,runs:0};
+ var RN=window.RIFT={on:false,f:0,g:0,guard:null,np:null};
+ function best(){return (P.tomb&&P.tomb.rift)||0}
+ function mult(f){return Math.pow(1.06,f-1)}
+ function lvl(f){return Math.min(115,60+Math.floor(f*.7))}
+ window.riftBar=function(){return '<i class=sp></i><b style="color:#c9a0ff">🌀 균열 '+RN.f+'층</b>'};
+ window.riftHTML=function(){var b=best(),ok=P.lvl>=60,st=Math.max(1,b-5);
+  var h='<p class="rq">"균열 너머엔 끝이 없지… 얼마나 버틸 수 있겠나?"</p><div class="rbox"><div class="rr"><span>최고 기록</span><b>'+(b?b+'층':'없음')+'</b></div>'+
+   '<div class="rr2">층마다 몬스터 체력·공격 +6% · 시간 제한 없음 · 쓰러지면 도전 끝<br>균열 게이지를 채우면 <b>균열 수호자</b> 등장 → 처치하면 보상과 다음 층 포탈</div>'+
+   '<div class="rr2">보상: 매 층 골드 · 3층마다 숙련 강화석 · 5층마다 희귀 이상 장비 · 10층마다 전설 장비 + 영석조각 2<br>균열에서 쓰러져도 골드를 잃지 않아요 · 귀환(H)하면 그만두기</div></div>';
+  if(!ok)return h+'<div class="rlock">🔒 Lv.60부터 입장할 수 있어요</div>';
+  h+='<div class="rbtn"><button onclick="riftStart(1)">🌀 1층부터 시작</button>'+(b>5?'<button onclick="riftStart('+st+')">⏩ '+st+'층부터 시작<small>최고 기록 −5</small></button>':'')+'</div>';return h};
+ window.riftStart=function(f){if(P.lvl<60)return;closeNpc();RN.on=true;RN.f=f-1;P.tomb.runs=(P.tomb.runs||0)+1;next()};
+ function next(){RN.f++;RN.g=0;RN.guard=null;RN.np=null;P.map=MI;P.fieldPos=null;P.fieldLoot=null;LAY[MI].msg='끝없는 균열 '+RN.f+'층 — 몬스터를 처치해 균열 게이지를 채우면 수호자가 나타납니다';buildDungeon(MI);spawnFloor(RN.f);P.hp=Math.min(S.hp,P.hp+S.hp*.25);P.mp=Math.min(S.mp,P.mp+S.mp*.25)}
+ function pool(){var c=[1,2,3,4,5,6,7,8,9,10],mi=c[Math.floor(Math.random()*c.length)],ts=MT.filter(function(t){return (t.mp||0)==mi&&t.mp!=99});return ts.length?ts:MT.filter(function(t){return !t.mp})}
+ function spawnFloor(f){mon=[];var ts=pool(),n=Math.min(48,24+f),L=lvl(f),k=mult(f),W=30;for(var i=0;i<n;i++){var x,y,tries=0;do{x=(1.5+Math.random()*(W-3))*TS;y=(1.5+Math.random()*(W-3))*TS;tries++}while((Math.hypot(x-P.x,y-P.y)<520||!walk(x,y,16))&&tries<40);var n0=mon.length;mkMon(ts[Math.floor(Math.random()*ts.length)],L,i%7==0,x,y,false);var m=mon[n0];if(m){m.hp=m.mh=Math.round(m.mh*k);m.dm*=k;m.rf=1}}}
+ function spawnGuard(){var base=TB[Math.floor(Math.random()*Math.min(10,TB.length))],t=Object.assign({},base),f=RN.f,L=lvl(f),k=mult(f);if(f>=8)t.fan=1;if(f>=15)t.nova=1;
+  var x=P.x,y=P.y,a=Math.random()*6.28;for(var tr=0;tr<20;tr++){var xx=P.x+Math.cos(a)*320,yy=P.y+Math.sin(a)*320;if(walk(xx,yy,24)){x=xx;y=yy;break}a+=.6}
+  var n0=mon.length;mkMon(t,L,1,x,y,1);var m=mon[n0];if(!m)return;m.hp=m.mh=Math.round(m.mh*.9*k);m.dm*=k*.9;m.rg_=1;m.rfg=1;m.ag=1;m.name='[균열 수호자] '+base.n;RN.guard=m;ring(x,y,160,'#c06aff');for(var i=0;i<30;i++)sparks.push({x:x,y:y,vx:R(-160,160),vy:R(-160,160),life:.8,t:0,c:'#c9a0ff',r:R(2,3.5)});toast('🌀 균열 수호자가 나타났다!','#c9a0ff');try{sfx('boom')}catch(e){}}
+ /* 수호자 처치: 일반 보스 보상 대신 균열 보상 */
+ var _bk=bossKill;bossKill=function(m){if(m&&m.rfg){floorClear(m);return}return _bk.apply(this,arguments)};
+ function floorClear(m){var f=RN.f,L=lvl(f);if(f>best()){P.tomb.rift=f;toast('🏆 균열 신기록! '+f+'층','#ffd94a')}
+  for(var i=0;i<6;i++)loot.push({k:'g',x:m.x+R(-70,70),y:m.y+R(-50,50),v:Math.round(RI(4,8)*L*(1+f*.15)*(1+(S.gf||0)/100))});
+  if(f%3==0)loot.push({k:'h',x:m.x+R(-30,30),y:m.y+R(-30,30)});
+  if(f%5==0){var it=genItem(L+2,90);if(it.rar<2)it.rar=2;loot.push({k:'i',x:m.x+R(-40,40),y:m.y+R(-40,40),it:it,t:0})}
+  if(f%10==0){var lg=null;for(var j=0;j<200;j++){var g=genItem(L+4,90,null,null,false,[100,100,100]);if(g.rar>=3){lg=g;break}}if(lg)loot.push({k:'i',x:m.x,y:m.y+40,it:lg,t:0});P.gems+=2;txt(m.x,m.y-50,'💎+2','#6cf',1)}
+  P.xp+=Math.round(L*30*XPM);ring(m.x,m.y,200,'#ffd94a');toast('🌀 '+f+'층 돌파! 보상을 챙기고 포탈로 다음 층에 가세요','#ffd94a');try{sfx('fbig');saveGame()}catch(e){}
+  RN.np={x:m.x,y:m.y,t0:tt}}
+ /* 게이지 */
+ var _k=kill;kill=function(m){var was=m&&m.dead,r=_k.apply(this,arguments);if(RN.on&&m&&!was&&m.rf&&P.map==MI){RN.g=Math.min(100,RN.g+(m.el?9:2.8));if(RN.g>=100&&!RN.guard)spawnGuard()}return r};
+ /* 끝 */
+ var _gt=goTown;goTown=function(){if(RN.on){RN.on=false;var f=RN.f;setTimeout(function(){toast('🌀 균열 도전 종료 — '+f+'층 (최고 '+best()+'층)','#c9a0ff')},600);RN.np=null;RN.guard=null}return _gt.apply(this,arguments)};
+ var _rv=revive;revive=function(){if(RN.on||P.map==MI){var g=P.gold;var r=_rv.apply(this,arguments);P.gold=g;return r}return _rv.apply(this,arguments)};
+ var _up=update;update=function(dt){var r=_up.apply(this,arguments);if(RN.on&&P.zone=='field'&&P.map==MI&&!P.dead){var p=RN.np;if(p&&tt-p.t0>.8&&Math.hypot(P.x-p.x,P.y-p.y)<42){try{saveGame()}catch(e){}next()}
+   if(!RN.guard&&RN.g<100&&!mon.some(function(m){return !m.dead&&m.rf})){RN.g=100;spawnGuard()}}return r};
+ /* 포탈 그리기 */
+ var _ds=window.FEV&&FEV.drawList;if(window.FEV){FEV.drawList=function(L){_ds(L);var p=RN.np;if(RN.on&&p&&P.map==MI)L.push({d:p.x+p.y,f:function(){drawNP(p)}})}}
+ function drawNP(p){var X=sx(p.x,p.y),Y=sy(p.x,p.y),a=Math.min(1,(tt-p.t0)/.6),T=tt;ctx.save();ctx.globalAlpha=a;ctx.save();ctx.translate(X,Y);ctx.scale(1,.45);ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(0,0,0,0,0,62);g.addColorStop(0,'rgba(190,120,255,.6)');g.addColorStop(1,'rgba(120,60,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,62,0,7);ctx.fill();ctx.rotate(T*1.4);ctx.strokeStyle='rgba(220,180,255,.85)';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  ctx.save();ctx.translate(X,Y-38);ctx.globalCompositeOperation='lighter';var g2=ctx.createRadialGradient(0,0,3,0,0,34);g2.addColorStop(0,'rgba(250,235,255,.95)');g2.addColorStop(.5,'rgba(170,100,255,.7)');g2.addColorStop(1,'rgba(90,30,200,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.ellipse(0,0,24,Math.max(1,44*a),0,0,7);ctx.fill();ctx.lineWidth=2;for(var i=0;i<3;i++){ctx.strokeStyle='rgba(230,200,255,'+(.8-i*.2)+')';ctx.beginPath();ctx.ellipse(0,0,21-i*6,Math.max(1,40*a-i*10),0,-T*3+i*2,-T*3+i*2+4.2);ctx.stroke()}ctx.restore();
+  ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#000';var tx='🌀 '+(RN.f+1)+'층으로';ctx.strokeText(tx,X,Y-94);ctx.fillStyle='#e0c8ff';ctx.fillText(tx,X,Y-94);ctx.restore();if(Math.random()<.4)sparks.push({x:p.x+R(-16,16),y:p.y+R(-6,6),vx:R(-10,10),vy:R(-60,-25),life:.9,t:0,c:'#d8b8ff',r:R(1.2,2.4)})}
+ /* 균열 HUD (아래쪽) */
+ var hud=document.createElement('div');hud.id='riftHud';document.body.appendChild(hud);var last='';
+ setInterval(function(){var on=RN.on&&P.zone=='field'&&P.map==MI;hud.style.display=on?'block':'none';if(!on)return;var k=Math.round((mult(RN.f)-1)*100),txt2=RN.guard&&!RN.guard.dead?'균열 수호자를 처치하세요!':RN.np?'포탈로 다음 층으로':'균열 게이지';var h='<div class="rh1"><b>🌀 균열 '+RN.f+'층</b><span>몬스터 +'+k+'% · 최고 '+best()+'층</span></div><div class="rh2"><span>'+txt2+'</span><span>'+Math.round(RN.g)+'%</span></div><div class="rbar"><i style="width:'+RN.g+'%"></i></div>';if(h!==last){hud.innerHTML=h;last=h}},150);
+ var st=document.createElement('style');st.textContent='#riftHud{position:fixed;left:50%;bottom:122px;transform:translateX(-50%);width:300px;display:none;z-index:6;background:#140e1ae8;border:1.5px solid #7a4ab0;border-radius:10px;padding:7px 12px;box-shadow:0 4px 14px #000b;pointer-events:none;font-family:var(--uif)}#riftHud .rh1{display:flex;align-items:baseline;justify-content:space-between}#riftHud .rh1 b{font-size:16px;color:#e0c8ff}#riftHud .rh1 span{font-size:11.5px;color:#b8a0d8}#riftHud .rh2{display:flex;justify-content:space-between;font-size:12px;color:#d8c8f0;margin:4px 0 3px}#riftHud .rbar{height:8px;border-radius:4px;background:#2a1a3a;overflow:hidden}#riftHud .rbar i{display:block;height:100%;background:linear-gradient(90deg,#7a3aff,#d08aff);transition:width .3s}'+
+  'body.mob #riftHud{bottom:auto;top:96px;width:240px}#npc .rq{color:#c8b8e0;font-style:italic}#npc .rbox{background:#140e1a;border:1px solid #4a3a6a;border-radius:8px;padding:10px 12px;margin:6px 0 10px}#npc .rr{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#d8c8f0}#npc .rr b{font-size:20px;color:#ffd94a}#npc .rr2{font-size:12.5px;color:#d0c0e0;line-height:1.6;margin-top:8px}#npc .rr2 b{color:#e0b8ff}#npc .rbtn{display:flex;gap:8px}#npc .rbtn button{flex:1;padding:10px 0;border-radius:8px;border:1px solid #9a6ad0;background:#24133a;color:#f0e0ff;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}#npc .rbtn button small{font-size:11px;font-weight:normal;color:#c8b0e0}#npc .rbtn button:hover{filter:brightness(1.25)}#npc .rlock{text-align:center;color:#ff9a8a;font-size:14px;padding:10px}';document.head.appendChild(st);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
@@ -4739,9 +4798,4 @@ var FB_DOMAIN='darkhunter.game';
 })();
 
 </script>
-<style id="uifont">
-:root{--uif:Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-#bartip,#bartip *,#tip,#tip2,.panel,.panel button,.panel input,.panel select,#top,#toast,#tm,#tm button,#tmdd,#lvp,#stbar,#pmm,#ulb,.ncard,#msk,#fmap,#rpop,#cfm,#mbars,#chips,#hL .sk small,#zmp,#gdp,#guide{font-family:var(--uif)!important}
-#bartip .btD,#bartip .btN{letter-spacing:-.1px}
-</style>
 </body></html>
