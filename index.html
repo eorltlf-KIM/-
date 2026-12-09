@@ -4255,8 +4255,8 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 #rtab #rbag .rc.emp{border-color:#4a3e2e!important;background:#15100c!important}
 #rtab .rhint{font-size:13px!important;color:#e0d0b0!important;line-height:1.6!important;background:#1a130e;border:1px solid #3a2e20;border-radius:6px;padding:6px 8px!important;margin-top:8px}
 #rtab .rhint b{color:#ffe08a!important}
-#rtab>div:last-child{font-size:12.5px!important;color:#d0c0a0!important;line-height:1.55!important;margin-top:8px!important}
-#rtab>div:last-child b{color:#ffe08a}
+#rtab>div[style*='font-size:11px']{font-size:12.5px!important;color:#d0c0a0!important;line-height:1.55!important;margin-top:8px!important}
+#rtab>div[style*='font-size:11px'] b{color:#ffe08a}
 #rtab .rso[data-fs]{border-color:#7a6a4a!important}
 #rtab .rso[data-fs],#rtab .rso[style*='5a4a6a']{flex:none!important}
 body.mob #rtab #rbag .rc em{font-size:10.5px!important;letter-spacing:-.5px;white-space:nowrap}
@@ -4329,6 +4329,24 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
   var k=P.lvl+'|'+jn+'|'+pc.toFixed(1);if(k===last)return;last=k;
   e.innerHTML='<div class="ring" style="background:conic-gradient(#6ad0ff '+pc+'%,#2a2018 0)"><div class="in"><small>LV</small><b>'+P.lvl+'</b></div></div><div class="tx"><span class="jb" style="color:'+jc+'">'+jn+'</span><span class="xp">'+(mx?'<b>최고 레벨</b>':'경험치 <b>'+pc.toFixed(1)+'%</b>')+'</span></div>'}
  up();setInterval(up,250);
+})();
+</script>
+<script>
+/* RSUM: 룬 탭 아래 — 장착 중인 룬과 효과 한눈에 */
+(function(){
+ var SLN2={weapon:'무기',armor:'갑옷',amulet:'목걸이',ring:'반지',boots:'신발',cloak:'망토',helm:'투구',gloves:'장갑'};
+ function html(){var L=[];for(var sl in P.eq){var it=P.eq[sl];if(!it||!it.rn)continue;it.rn.forEach(function(q){if(q&&RBY[q.id])L.push({q:q,it:it,sl:sl})})}
+  var h='<div id="rsum"><h5>장착 중인 룬 효과 <small>'+L.length+'개</small></h5>';
+  if(!L.length)return h+'<div class="rsE">장착한 룬이 없어요. 소켓이 있는 전설·신화 장비에 룬을 꽂으면 여기에 효과가 모여 보여요.</div></div>';
+  L.sort(function(a,b){var ra=RBY[a.q.id],rb=RBY[b.q.id];return (ra.st?0:1)-(rb.st?0:1)||b.q.g-a.q.g});
+  L.forEach(function(o){var R=RBY[o.q.id],g=o.q.g,c=RGC[g];h+='<div class="rsR" style="border-left-color:'+c+'"><span class="rsI">'+runeSvg(o.q.id,g)+'</span><div class="rsT"><div class="rsN"><b style="color:'+c+'">'+R.n+'</b><i>'+RGN[g]+'</i><em>'+(SLN2[o.sl]||o.sl)+'</em></div><div class="rsD">'+R.d(GM[g])+'</div></div></div>'});
+  return h+'</div>'}
+ function put(){var t=$('rtab');if(!t)return;var o=$('rsum');var nh=html();if(o){if(o.__h!==nh){o.outerHTML=nh;$('rsum').__h=nh}}else{t.insertAdjacentHTML('beforeend',nh);$('rsum').__h=nh}}
+ var _ri=renderInv;renderInv=function(){var r=_ri.apply(this,arguments);try{put()}catch(e){}return r};
+ setInterval(function(){if($('rtab')&&!$('inv').classList.contains('hid'))try{put()}catch(e){}},600);
+ var st=document.createElement('style');st.textContent='#rsum{margin-top:12px;padding-top:4px;border-top:1px solid #3a2e20}#rsum .rsE{font-size:12.5px;color:#b8a888;line-height:1.5;padding:6px 2px}'+
+  '#rsum .rsR{display:flex;align-items:center;gap:9px;padding:6px 8px;margin:5px 0;background:#15100c;border:1px solid #3a2e20;border-left-width:3px;border-radius:6px}#rsum .rsI{width:30px;height:30px;flex:none;display:block}#rsum .rsI svg{width:30px;height:30px;display:block}'+
+  '#rsum .rsT{flex:1;min-width:0}#rsum .rsN{display:flex;align-items:baseline;gap:6px;font-size:13.5px}#rsum .rsN i{font-style:normal;font-size:11px;color:#b8a888}#rsum .rsN em{margin-left:auto;font-style:normal;font-size:11px;color:#9a8a70;border:1px solid #4a3a26;border-radius:4px;padding:0 5px}#rsum .rsD{font-size:13px;color:#f0e4c8;margin-top:1px}';document.head.appendChild(st);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
