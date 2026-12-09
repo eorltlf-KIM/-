@@ -3812,12 +3812,13 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
   function px(x,y){return ox+((x-y)*q-u0)*k}function py(x,y){return oy+((x+y)*q-v0)*k}
   function quad(x,y,w,col){c.fillStyle=col;c.beginPath();c.moveTo(px(x,y),py(x,y));c.lineTo(px(x+w,y),py(x+w,y));c.lineTo(px(x+w,y+w),py(x+w,y+w));c.lineTo(px(x,y+w),py(x,y+w));c.closePath();c.fill()}
   function dot(x,y,r,col,ol){c.fillStyle=col;c.beginPath();c.arc(px(x,y),py(x,y),r,0,7);c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=1.2;c.stroke()}}
+  function star(x,y,r,col){var X=px(x,y),Y=py(x,y);c.beginPath();for(var n=0;n<10;n++){var rr=n%2?r*.45:r,a=-Math.PI/2+n*Math.PI/5;c.lineTo(X+Math.cos(a)*rr,Y+Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#000';c.lineWidth=1;c.stroke()}
   var leg=[];
   if(D){for(var t2 of D.ft){var i=t2[0],j=t2[1],x=i*TS,y=j*TS,fc='#4a3d66';try{fc=flCol(i,j,x,y)}catch(e){}quad(x-.3,y-.3,TS+.6,fc)}for(var dk of D.dr){var ij=dk.split(',').map(Number);quad(ij[0]*TS,ij[1]*TS,TS,'#d33')}
-   for(var l of loot)if(l.k=='i'&&l.it.rar>=3)dot(l.x,l.y,3.5,RAR[l.it.rar].c,'#000');
+   for(var l of loot)if(l.k=='i'&&l.it.rar>=3)star(l.x,l.y,5,RAR[l.it.rar].c);
    for(var m of mon)if(!m.dead){if(m.boss)dot(m.x,m.y,7,'#e5f','#fff');else if(m.el)dot(m.x,m.y,4.5,'#fc3','#a00');else dot(m.x,m.y,2.6,'#f44')}
    var bs=mon.find(function(m){return m.boss&&!m.dead});if(bs){c.font='bold 12px sans-serif';c.textAlign='center';c.fillStyle='#f6c8ff';c.fillText('👑 '+bs.name,px(bs.x,bs.y),py(bs.x,bs.y)-12)}
-   leg=['<span><i style="background:#f44"></i>몬스터</span>','<span><i style="background:#fc3"></i>정예</span>','<span><i style="background:#e5f"></i>보스</span>','<span><i style="background:#d33;border-radius:2px"></i>문</span>']}
+   leg=['<span><i style="background:#f44"></i>몬스터</span>','<span><i style="background:#fc3"></i>정예</span>','<span><i style="background:#e5f"></i>보스</span>','<span><i style="background:#d33;border-radius:2px"></i>문</span>','<span style="color:#ff8a2a">★</span><span>전설·신화 드랍</span>']}
   else{c.strokeStyle='#8a6a3a';c.lineWidth=2;c.fillStyle='#2a2016';c.beginPath();c.arc(px(TC,TC),py(TC,TC),430*k,0,7);c.fill();c.stroke();dot(TC,TC,5,'#fa4');c.font='bold 12px sans-serif';c.textAlign='center';
    for(var n of NPCS){dot(n.x,n.y,5,'#6cf','#000');c.fillStyle='#e8dcc0';c.fillText(n.name||'',px(n.x,n.y),py(n.x,n.y)-9)}leg=['<span><i style="background:#6cf"></i>NPC</span>','<span><i style="background:#fa4"></i>모닥불</span>']}
   var X=px(P.x,P.y),Y=py(P.x,P.y),a=P.face,dx=Math.cos(a)-Math.sin(a),dy=Math.cos(a)+Math.sin(a),L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
