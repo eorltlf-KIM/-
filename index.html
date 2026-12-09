@@ -3814,7 +3814,7 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
   function dot(x,y,r,col,ol){c.fillStyle=col;c.beginPath();c.arc(px(x,y),py(x,y),r,0,7);c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=1.2;c.stroke()}}
   var leg=[];
   if(D){for(var t2 of D.ft){var i=t2[0],j=t2[1],x=i*TS,y=j*TS,fc='#4a3d66';try{fc=flCol(i,j,x,y)}catch(e){}quad(x-.3,y-.3,TS+.6,fc)}for(var dk of D.dr){var ij=dk.split(',').map(Number);quad(ij[0]*TS,ij[1]*TS,TS,'#d33')}
-   for(var l of loot)if(l.k=='i'&&l.it.rar>=2)dot(l.x,l.y,2.5,RAR[l.it.rar].c);
+   for(var l of loot)if(l.k=='i'&&l.it.rar>=3)dot(l.x,l.y,3.5,RAR[l.it.rar].c,'#000');
    for(var m of mon)if(!m.dead){if(m.boss)dot(m.x,m.y,7,'#e5f','#fff');else if(m.el)dot(m.x,m.y,4.5,'#fc3','#a00');else dot(m.x,m.y,2.6,'#f44')}
    var bs=mon.find(function(m){return m.boss&&!m.dead});if(bs){c.font='bold 12px sans-serif';c.textAlign='center';c.fillStyle='#f6c8ff';c.fillText('👑 '+bs.name,px(bs.x,bs.y),py(bs.x,bs.y)-12)}
    leg=['<span><i style="background:#f44"></i>몬스터</span>','<span><i style="background:#fc3"></i>정예</span>','<span><i style="background:#e5f"></i>보스</span>','<span><i style="background:#d33;border-radius:2px"></i>문</span>']}
