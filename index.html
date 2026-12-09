@@ -3717,7 +3717,7 @@ body.mob.land #chips{flex-direction:row!important;right:96px!important;bottom:15
 
 
 body.mob #top{max-width:calc(100% - 210px)!important;box-sizing:border-box!important;font-size:10px!important;line-height:1.35!important;padding:4px 7px!important}body.mob #top .sp{margin:0 3px!important}
-body.mob #bossbar{left:50%!important;right:auto!important;width:min(150px,44vw)!important;transform:translateX(-50%)!important;max-width:none!important}body.mob #bossbar .bbx{gap:4px!important;padding:2px 6px!important;border-width:1px!important;border-radius:5px!important}body.mob #bossbar .bbi{width:14px!important;height:14px!important}body.mob #bossbar .bbt{margin-bottom:2px!important;gap:4px!important}body.mob #bossbar #bossn{font-size:9.5px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body.mob #bossbar #bbl{font-size:9px!important;flex:none}body.mob #bossbar .bf{height:5px!important}body.mob #bossbar .bf:after{height:1px!important}
+body.mob #bossbar{left:50%!important;right:auto!important;width:min(180px,50vw)!important;transform:translateX(-50%)!important;max-width:none!important}body.mob #bossbar .bbx{gap:6px!important;padding:4px 8px!important;border-width:1px!important;border-radius:5px!important}body.mob #bossbar .bbi{width:18px!important;height:18px!important}body.mob #bossbar .bbt{margin-bottom:2px!important;gap:4px!important}body.mob #bossbar #bossn{font-size:11px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body.mob #bossbar #bbl{font-size:10px!important;flex:none}body.mob #bossbar .bf{height:7px!important}body.mob #bossbar .bf:after{height:1px!important}
 body.mob #stbar{flex-direction:column!important;align-items:flex-start!important;width:34px!important}
 body.mob #hb{font-size:10px!important;padding:3px 7px!important;max-width:calc(100% - 140px);overflow:hidden;text-overflow:ellipsis}
 body.mob #ztl{top:175px!important}body.mob #ulb{top:330px!important;padding:10px 16px!important;max-width:78%!important}body.mob #ulb b{font-size:15px!important;display:block}body.mob #ulb span{font-size:12px!important}
@@ -3726,7 +3726,7 @@ body.mob #ztl{top:175px!important}body.mob #ulb{top:330px!important;padding:10px
 /* MLAY: 모바일 화면 배치 (조이스틱 + 오른손 버튼 묶음, 하단 HP/MP 바) */
 (function(){if(!IS_TOUCH)return;document.body.classList.add('mob');
  var bars=document.createElement('div');bars.id='mbars';bars.innerHTML='<div class="b hp"><i id="mhpf"></i><span id="mhpt"></span></div><div class="b mp"><i id="mmpf"></i><span id="mmpt"></span></div>';document.body.appendChild(bars);
- function place(){var land=innerWidth>innerHeight;document.body.classList.toggle('land',land);var t=$('top'),mm=$('mm'),hb=$('hb');var tb=t?t.getBoundingClientRect().bottom:50;var y=Math.max(tb,50)+6;if(mm)mm.style.setProperty('top',y+'px','important');if(hb){hb.style.setProperty('top',(y+5)+'px','important');hb.style.setProperty('left','48px','important')}var bb=$('bossbar');if(bb)bb.style.setProperty('top',(y+42)+'px','important');var to=$('toast');if(to)to.style.setProperty('top',(y+104)+'px','important');return;if(mm)mm.style.setProperty('top',y+'px','important');var mh=mm?mm.getBoundingClientRect().height:90;if(hb)hb.style.setProperty('top',(y+mh+4)+'px','important')}
+ function place(){var land=innerWidth>innerHeight;document.body.classList.toggle('land',land);var t=$('top'),mm=$('mm'),hb=$('hb');var tb=t?t.getBoundingClientRect().bottom:50;var y=Math.max(tb,50)+6;if(mm)mm.style.setProperty('top',y+'px','important');if(hb){hb.style.setProperty('top',(y+5)+'px','important');hb.style.setProperty('left','48px','important')}var bb=$('bossbar');if(bb)bb.style.setProperty('top',(y+2)+'px','important');var to=$('toast');if(to)to.style.setProperty('top',(y+60)+'px','important');return;if(mm)mm.style.setProperty('top',y+'px','important');var mh=mm?mm.getBoundingClientRect().height:90;if(hb)hb.style.setProperty('top',(y+mh+4)+'px','important')}
  function upd(){try{var h=Math.max(0,Math.min(1,P.hp/S.hp)),m=Math.max(0,Math.min(1,P.mp/S.mp));$('mhpf').style.width=(h*100)+'%';$('mmpf').style.width=(m*100)+'%';$('mhpt').textContent=Math.ceil(P.hp)+' / '+Math.round(S.hp);$('mmpt').textContent=Math.floor(P.mp)+' / '+Math.round(S.mp)}catch(e){}}
  (function nc(){var n=$('npc');document.body.classList.toggle('npco',!!(n&&!n.classList.contains('hid')&&getComputedStyle(n).display!='none'));var cid=typeof curNpc!='undefined'&&curNpc?curNpc.id:'';document.body.className=document.body.className.replace(/\bnpc-\w+/g,'').trim();if(cid)document.body.classList.add('npc-'+cid);setTimeout(nc,150)})();
  (function tc(){var t2=$('tip2'),t=$('tip');document.body.classList.toggle('tcmp',!!(t2&&t&&t2.style.display=='block'&&t.style.display!='none'));requestAnimationFrame(tc)})();
@@ -3904,6 +3904,17 @@ body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5
  document.addEventListener('touchstart',start,{capture:true,passive:false});document.addEventListener('touchend',end,true);document.addEventListener('touchcancel',end,true);
  setInterval(function(){for(var k in H){var h=H[k];if(h)cast(h.i)}},50);
  var st=document.createElement('style');st.textContent='.sk.big.mhold,#chips .chip.mhold{filter:brightness(1.25);transform:scale(.95)}';document.head.appendChild(st);
+})();
+</script>
+<style>#hb{display:none!important}</style>
+<script>
+/* HIDELOW: 일반·매직 아이템 숨기기 → 환경설정 */
+(function(){try{if(localStorage.getItem('arpg_hidelow')=='1'&&!hideLow)toggleHide()}catch(e){}
+ function add(){var p=$('sndp');if(!p||$('hidelow'))return;var h=[].slice.call(p.querySelectorAll('h5')).find(function(e){return e.textContent.indexOf('게임')>=0});
+  var l=document.createElement('label');l.className='ck';l.innerHTML='<input type="checkbox" id="hidelow"> 일반·매직 아이템 숨기기';
+  if(h)h.after(l);else p.appendChild(l);
+  var c=l.querySelector('input');c.checked=!!hideLow;c.onchange=function(){if(c.checked!==!!hideLow)toggleHide();try{localStorage.setItem('arpg_hidelow',hideLow?'1':'0')}catch(e){}}}
+ setTimeout(add,600);setInterval(function(){var c=$('hidelow');if(!c)add();else if(c.checked!==!!hideLow)c.checked=!!hideLow},1000);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
