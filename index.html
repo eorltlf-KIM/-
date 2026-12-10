@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796914759";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796914965";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -1623,15 +1623,15 @@ function drawTomb(X,Y,hv,n){ctx.save();
 
 /* ===== 기능 해금 ===== */
 var ULD={
- pet:{n:'소환',e:'🐾',btn:'tmPet',why:'영석조각을 처음 얻으면 해금됩니다 (정예 몬스터 · 보스 처치 시 획득)',d:'영석조각 5개로 소환수를 불러낼 수 있습니다 (P)',ok:function(){return true}},
- rune:{n:'룬',e:'💠',btn:'tmRune',why:'룬을 처음 획득하면 해금됩니다 (Lv.60 이상 몬스터가 드랍)',d:'전설·신화 장비에 룬을 꽂아 능력을 키울 수 있습니다 (R)',ok:function(){var a=P.runes||{};for(var k in a)if(a[k].some(function(v){return v>0}))return true;var b=P.rsl||{};for(var k2 in b)if(b[k2]&&b[k2].length)return true;return false}},
- forge:{n:'강화 · 재련',e:'⚒',why:'Lv.15에 해금됩니다',d:'대장장이 보른에게서 장비를 강화하고 옵션을 다시 벼릴 수 있습니다',ok:function(){return P.lvl>=15}},
- bt:{n:'신화 돌파',e:'✦',why:'신화 장비를 처음 획득하면 해금됩니다',d:'신화 장비를 재료로 각인을 새길 수 있습니다 (대장장이 보른)',ok:function(){return P.inv.concat(Object.values(P.eq||{})).some(function(it){return it&&!it.scr&&it.rar==4})}}
+ pet:{n:'소환',e:'🐾',btn:'tmPet',why:'영석조각을 처음 얻으면 해금됩니다 (정예 몬스터 · 보스 처치 시 획득)',d:'**영석조각 5개**로 **소환수**를 불러낼 수 있습니다 (**P** 키)',ok:function(){return true}},
+ rune:{n:'룬',e:'💠',btn:'tmRune',why:'룬을 처음 획득하면 해금됩니다 (Lv.60 이상 몬스터가 드랍)',d:'**전설·신화 장비**에 **룬**을 꽂아 능력을 키울 수 있습니다 (**R** 키)',ok:function(){var a=P.runes||{};for(var k in a)if(a[k].some(function(v){return v>0}))return true;var b=P.rsl||{};for(var k2 in b)if(b[k2]&&b[k2].length)return true;return false}},
+ forge:{n:'강화 · 재련',e:'⚒',why:'Lv.15에 해금됩니다',d:'**대장장이 보른**에게서 장비를 **강화**하고 옵션을 다시 벼리는 **재련**을 할 수 있습니다',ok:function(){return P.lvl>=15}},
+ bt:{n:'신화 돌파',e:'✦',why:'신화 장비를 처음 획득하면 해금됩니다',d:'**신화 장비**를 재료로 **각인**을 새길 수 있습니다 (**대장장이 보른**)',ok:function(){return P.inv.concat(Object.values(P.eq||{})).some(function(it){return it&&!it.scr&&it.rar==4})}}
 };
 if(SKEYS.indexOf('ul')<0)SKEYS.push('ul');
 function ulOn(k){return !!(P.ul&&P.ul[k])}
 function ulMsg(k){var u=ULD[k];toast('🔒 '+u.n+' — '+u.why,'#cdb98a');sfx('err')}
-function ulBanner(k){var u=ULD[k],e=$('ulb');if(!e){e=document.createElement('div');e.id='ulb';document.body.appendChild(e)}e.innerHTML='<b>🔓 새 기능 해금: '+u.e+' '+u.n+'</b><span>'+u.d+'</span>';e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600);sfx('fok')}
+function ulBanner(k){var u=ULD[k],e=$('ulb');if(!e){e=document.createElement('div');e.id='ulb';document.body.appendChild(e)}e.innerHTML='<b>🔓 새 기능 해금: '+u.e+' '+u.n+'</b><span>'+String(u.d).replace(/\*\*/g,'')+'</span>';e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600);sfx('fok')}
 function ulDraw(){for(var k in ULD){var u=ULD[k];if(!u.btn)continue;var b=$(u.btn);if(!b)continue;if(!b.querySelector('.lki')){var i=document.createElement('i');i.className='lki';i.textContent='🔒';b.appendChild(i)}var on=ulOn(k);b.classList.toggle('lk',!on);b.title=on?'':'🔒 '+u.why}}
 function ulChk(silent){P.ul=P.ul||{};var nw=[];for(var k in ULD)if(!P.ul[k]&&ULD[k].ok()){P.ul[k]=1;nw.push(k)}
  if(nw.length){ulDraw();if(!silent){nw.forEach(function(k,i){setTimeout(function(){ulBanner(k)},i*2900);var b=ULD[k].btn&&$(ULD[k].btn);if(b){b.classList.add('nwu','glw');setTimeout(function(){b.classList.remove('glw')},1700)}});try{if(curNpc)renderNpc()}catch(e){}}}}
@@ -4102,19 +4102,19 @@ body.mob .sk .bcdt{font-size:34px!important}
  setInterval(function(){try{put(document.querySelector('#hL .sk.big'),P.cd[P.slot]||0)}catch(e){}try{put($('esl'),P.ecd||0)}catch(e){}},100)})();
 </script>
 <style>
-#ncards{position:fixed;right:10px;top:120px;z-index:7;display:flex;flex-direction:column;gap:6px;width:min(260px,62vw);pointer-events:none}
+#ncards{position:fixed;right:12px;top:120px;z-index:7;display:flex;flex-direction:column;gap:8px;width:min(360px,70vw);pointer-events:none}
 .ncard{pointer-events:auto;position:relative;background:linear-gradient(#241a10f2,#140e08f2);border:1px solid #8a6a32;border-left:3px solid #ffd94a;border-radius:8px;padding:7px 28px 7px 10px;color:#f0e0b0;box-shadow:0 3px 12px #000a;cursor:pointer;animation:ncin .3s ease;font-family:'Pretendard','Noto Sans KR',sans-serif}
-.ncard b{display:block;font-size:13px;color:#ffd94a;line-height:1.3}.ncard span{display:block;font-size:11.5px;line-height:1.4;color:#d8c8a0;margin-top:2px}
-.ncard .nx{position:absolute;right:4px;top:3px;width:22px;height:22px;border:0;background:none;color:#9a8a70;font-size:15px;cursor:pointer;padding:0;line-height:22px}
+.ncard{padding:12px 34px 13px 15px!important;border-left-width:4px!important;border-radius:10px!important}.ncard .nk{display:block;font-size:12px;font-weight:bold;color:#c9a96a;letter-spacing:.3px;margin-bottom:2px}.ncard b{display:block;font-size:17px;color:#ffd94a;line-height:1.3}.ncard.hd b{font-size:20px}.ncard span{display:block;font-size:14px;line-height:1.55;color:#e0d2b0;margin-top:5px}.ncard em{font-style:normal;font-weight:bold;color:#ffe9a8;background:rgba(255,200,80,.14);padding:0 2px;border-radius:3px}
+.ncard .nx{position:absolute;right:6px;top:6px;width:26px;height:26px;border:0;background:none;color:#9a8a70;font-size:17px;cursor:pointer;padding:0;line-height:26px}
 .ncard .nx:hover{color:#ffd94a}.ncard.out{opacity:0;transform:translateX(20px);transition:opacity .2s,transform .2s}
 @keyframes ncin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
 @media (pointer:fine){#ncards{top:110px}}
-body.mob #ncards{width:54vw;right:6px;gap:4px}body.mob .ncard{padding:5px 22px 5px 8px;border-radius:7px}body.mob .ncard b{font-size:11px}body.mob .ncard span{font-size:10px;line-height:1.35}body.mob .ncard .nx{width:20px;height:20px;font-size:13px;line-height:20px}
+body.mob #ncards{width:66vw;right:6px;gap:5px}body.mob .ncard{padding:8px 26px 9px 10px!important;border-radius:8px!important}body.mob .ncard .nk{font-size:10.5px}body.mob .ncard b,body.mob .ncard.hd b{font-size:14px}body.mob .ncard span{font-size:12px;line-height:1.45;margin-top:3px}body.mob .ncard .nx{width:22px;height:22px;font-size:14px;line-height:22px;top:4px;right:4px}
 </style>
 <script>
 /* NCARD: 기능 해금 알림을 화면 오른쪽 작은 카드로 — 누르거나 ✕로 닫기 */
 (function(){var box=document.createElement('div');box.id='ncards';document.body.appendChild(box);
- window.ncard=function(title,desc){for(var e of box.children)if(e.querySelector('b')&&e.querySelector('b').textContent===title)return;var c=document.createElement('div');c.className='ncard';c.innerHTML='<button class="nx" aria-label="닫기">✕</button><b></b><span></span>';c.querySelector('b').textContent=title;c.querySelector('span').textContent=desc||'';
+ window.ncard=function(title,desc){for(var e of box.children)if(e.dataset.t===title)return;var c=document.createElement('div');c.className='ncard';c.innerHTML='<button class="nx" aria-label="닫기">✕</button><small class="nk"></small><b></b><span></span>';var mt=/^(\S+)\s+(.+?):\s*(.+)$/.exec(title);if(mt){c.querySelector('.nk').textContent=mt[1]+' '+mt[2];c.querySelector('b').textContent=mt[3];c.classList.add('hd')}else c.querySelector('b').textContent=title;c.dataset.t=title;var esc=function(t){return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};c.querySelector('span').innerHTML=esc(desc||'').replace(/\*\*(.+?)\*\*/g,'<em>$1</em>');
   c.onclick=function(e){e.stopPropagation();c.classList.add('out');setTimeout(function(){c.remove()},200)};box.appendChild(c);while(box.children.length>4)box.firstChild.remove()};
  ulBanner=function(k){var u=ULD[k];if(!u)return;ncard('🔓 새 기능 해금: '+u.e+' '+u.n,u.d);try{sfx('fok')}catch(e){}};
  function place(){if(!document.body.classList.contains('mob'))return;var z=$('zmb');if(z){var r=z.getBoundingClientRect();box.style.top=(r.bottom+8)+'px'}var bb=$('bossbar');if(bb&&getComputedStyle(bb).display!='none'){var q=bb.getBoundingClientRect();if(q.height)box.style.top=(q.bottom+8)+'px'}}
@@ -5282,7 +5282,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   useStk(it.ty);P.sk[id]=n.max||5;if(!P.esk||!sk(P.esk))P.esk=id;
   try{recalc();buildBar();renderInv();if(!$('tree').classList.contains('hid'))renderTree();eHud(1)}catch(e){}
   $('tip').style.display='none';ring(P.x,P.y,90,'#c8f');ring(P.x,P.y,140,'#fff');try{sfx('level')}catch(e){}
-  try{if(window.ncard)ncard('📕 특수마법 습득: '+n.n,'Space 키(모바일: 특수마법 버튼)로 사용해요');}catch(e){}
+  try{if(window.ncard)ncard('📕 특수마법 습득: '+n.n,'**Space 키**(모바일: **특수마법 버튼**)로 사용해요');}catch(e){}
   toast('📕 특수마법 「'+n.n+'」을(를) 배웠다! — Space로 사용','#e0b0ff');try{saveGame()}catch(e){}};
  /* 툴팁 */
  var _t0=tipHTML0;tipHTML0=function(it){if(it&&it.scr&&/^eb_/.test(it.ty)){var id=it.ty.slice(3),n=node(id);if(!n)return _t0(it);var got=sk(id);
@@ -5377,7 +5377,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
     :'<b>🔒 탑 꼭대기</b><span>마을의 등불 6개를 모두 밝히면 길이 열린다 ('+k+'/6)</span>';$('npc').appendChild(d)}}catch(e){}return r};
  /* 6번째 등불 → 빛줄기 연출 */
  var BEAM=0;var _ll=window.lampLight;if(_ll)window.lampLight=function(){var k0=lit();var r=_ll.apply(this,arguments);try{if(k0<6&&lit()>=6){BEAM=tt+4.5;
-   setTimeout(function(){try{sfx('fbig')}catch(e){}toast('🌄 여섯 등불의 빛이 탑 꼭대기로 모인다… 탑으로 가는 길이 열렸다!','#ffe27a');try{if(window.ncard)ncard('☀️ 탑 꼭대기 개방','태양을 가리는 탑을 눌러 「꼭대기로 오르기」 — 일식의 군주가 기다립니다')}catch(e){}},1800)}}catch(e){}return r};
+   setTimeout(function(){try{sfx('fbig')}catch(e){}toast('🌄 여섯 등불의 빛이 탑 꼭대기로 모인다… 탑으로 가는 길이 열렸다!','#ffe27a');try{if(window.ncard)ncard('☀️ 탑 꼭대기 개방','**태양을 가리는 탑**을 눌러 **「꼭대기로 오르기」** — **일식의 군주**가 기다립니다')}catch(e){}},1800)}}catch(e){}return r};
  /* ── 전투 상태 ── */
  var F={ph:1,shT:0,shard:3,msgT:0};
  var lt0=performance.now();
