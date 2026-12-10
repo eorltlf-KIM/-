@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796909382";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796909796";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
 <style>
 :root{color-scheme:dark;--bg:#0d0a08;--pn:#1a1410ee;--bd:#7a5a32;--tx:#e8dcc4;--mut:#9a8a70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Batang','Nanum Myeongjo',serif;overflow:hidden;user-select:none}
@@ -5423,7 +5423,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
    if(wv[2]=='f')p=[P2(wv[0]-11,y1,z0),P2(wv[0]+11,y1,z0),P2(wv[0]+11,y1,z1),P2(wv[0]-11,y1,z1)];else p=[P2(x1,wv[1]+11,z0),P2(x1,wv[1]-11,z0),P2(x1,wv[1]-11,z1),P2(x1,wv[1]+11,z1)];
    poly(p,on?'rgba(255,'+Math.round(170*fl)+',70,'+(.9*fl)+')':'#07050a','#2a1a10');if(on){var sh=Math.sin(tt*.45+o.k*1.9+wv[3]*2.3);if(sh>.55){var u=(sh-.55)/.45,mx=p[0][0]+(p[1][0]-p[0][0])*(.15+.7*((tt*.12+o.k*.37)%1)),my=(p[0][1]+p[1][1])/2;ctx.save();ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(var q=1;q<4;q++)ctx.lineTo(p[q][0],p[q][1]);ctx.closePath();ctx.clip();ctx.fillStyle='rgba(30,14,8,'+(.75*u)+')';ctx.beginPath();ctx.arc(mx,my-11,4,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(mx,my-1,6,8,0,0,7);ctx.fill();ctx.restore()}}
    var cx=(p[0][0]+p[2][0])/2,cy=(p[0][1]+p[2][1])/2;ctx.strokeStyle='#2a1a10';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,p[0][1]-2);ctx.lineTo(cx,p[2][1]+2);ctx.stroke();
-   if(on){ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(cx,cy,2,cx,cy,34);g.addColorStop(0,'rgba(255,170,80,.35)');g.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,34,0,7);ctx.fill();ctx.restore();try{LTS.push([cx,cy,110,'#ffae5a'])}catch(e){}}});
+   if(on){ctx.save();ctx.globalCompositeOperation='lighter';var fl2=.85+.15*Math.sin(tt*6+o.k*2+wv[3]);var gp2=wv[2]=='f'?[P2(wv[0]-12,y1),P2(wv[0]+12,y1),P2(wv[0]+30,y1+70),P2(wv[0]-30,y1+70)]:[P2(x1,wv[1]+12),P2(x1,wv[1]-12),P2(x1+70,wv[1]-30),P2(x1+70,wv[1]+30)];var lgg=ctx.createLinearGradient(gp2[0][0],gp2[0][1],(gp2[2][0]+gp2[3][0])/2,(gp2[2][1]+gp2[3][1])/2);lgg.addColorStop(0,'rgba(255,160,70,'+(.4*fl2)+')');lgg.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=lgg;ctx.beginPath();ctx.moveTo(gp2[0][0],gp2[0][1]);for(var q2=1;q2<4;q2++)ctx.lineTo(gp2[q2][0],gp2[q2][1]);ctx.closePath();ctx.fill();var g=ctx.createRadialGradient(cx,cy,2,cx,cy,34);g.addColorStop(0,'rgba(255,170,80,.35)');g.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,34,0,7);ctx.fill();ctx.restore();try{LTS.push([cx,cy,110,'#ffae5a'])}catch(e){}}});
   if(o.ru){/* 폐가: 들쭉날쭉한 벽 윗선 + 쓰러진 서까래 */
    ctx.fillStyle='#070505';var j=[du];for(var q=1;q<6;q++){j.push(P2(x0+o.w*q/6,y1,H0-((o.k*13+q*29)%22)))}j.push(cu);for(var q=1;q<5;q++)j.push(P2(x1,y1-o.d*q/5,H0-((o.k*7+q*31)%24)));j.push(bu);j.push(P2(x1,y1,H0+40));ctx.beginPath();ctx.moveTo(j[0][0],j[0][1]);for(var q=1;q<j.length-1;q++)ctx.lineTo(j[q][0],j[q][1]);ctx.lineTo(bu[0],bu[1]-60);ctx.lineTo(du[0],du[1]-60);ctx.closePath();ctx.globalCompositeOperation='destination-out';ctx.fill();ctx.globalCompositeOperation='source-over';
    ctx.strokeStyle='#2e2016';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(du[0]+10,du[1]-4);ctx.lineTo(rl[0]+40,rl[1]+16);ctx.stroke();ctx.beginPath();ctx.moveTo(cu[0]-6,cu[1]);ctx.lineTo(cu[0]-40,cu[1]-26);ctx.stroke()}
@@ -5651,7 +5651,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   try{fx[n.id]&&fx[n.id](n,X,Y,T,sd)}catch(e){}return r};
  function glow(X,Y,r,c,a){ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(X,Y,1,X,Y,r);g.addColorStop(0,c.replace('A',a));g.addColorStop(1,c.replace('A',0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill();ctx.restore()}
  var fx={
-  smith:function(n,X,Y,T){var ph=(T*.62)%1;if(ph<.05&&!FX.smith.hit){FX.smith.hit=1;for(var i=0;i<12;i++)sparks.push({x:n.x+R(8,26),y:n.y+R(-8,8),vx:R(-120,120),vy:R(-180,-40),life:.5,t:0,c:i%2?'#ffd27a':'#ff8a3a',r:R(1,2)});try{if(hyp(P.x-n.x,P.y-n.y)<380)sfx('clang')}catch(e){}}if(ph>.1)FX.smith.hit=0;
+  smith:function(n,X,Y,T){var ph=(T*.62)%1;if(ph<.05&&!FX.smith.hit){FX.smith.hit=1;for(var i=0;i<12;i++)sparks.push({x:n.x+R(8,26),y:n.y+R(-8,8),vx:R(-120,120),vy:R(-180,-40),life:.5,t:0,c:i%2?'#ffd27a':'#ff8a3a',r:R(1,2)});try{if(hyp(P.x-n.x,P.y-n.y)<520)sfx('clang')}catch(e){}}if(ph>.1)FX.smith.hit=0;
    if(ph<.12)glow(X+18,Y-26,46,'rgba(255,170,80,A)',.5*(1-ph/.12))},
   gamble:function(n,X,Y,T){for(var i=0;i<3;i++){var k=(T*.5+i/3)%1,cx=X-18+i*18,cy=Y-48-k*26;ctx.save();ctx.globalAlpha=Math.sin(k*Math.PI)*.9;ctx.fillStyle='#ffd94a';ctx.beginPath();ctx.ellipse(cx,cy,3.2*Math.abs(Math.cos(T*5+i)),3.2,0,0,7);ctx.fill();ctx.restore()}},
   guide:function(n,X,Y,T){glow(X-30,Y-70,44,'rgba(255,120,60,A)',.18+.06*Math.sin(T*7))},
@@ -5750,6 +5750,31 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   /* 부제 */
   if(subs.length){c.font='italic '+(10.5*z)+'px Georgia,serif';var sy0=y+16*z;subs.forEach(function(q,i){var t=q.t.replace(/—/g,'').trim();c.lineWidth=2.6;c.strokeStyle='rgba(10,6,4,.85)';c.strokeText(t,X,sy0+i*13*z);c.fillStyle=typeof q.col=='string'?q.col:'#c8b898';c.globalAlpha=.9;c.fillText(t,X,sy0+i*13*z);c.globalAlpha=1})}
   c.restore()}
+})();
+</script><script>
+/* AMB: 마을 소리 — 모닥불 타닥, 바람, 까마귀·부엉이(밤), 사람들 웅성(등불 수만큼), 해 뜬 뒤 새소리, 대장간 망치 거리 반영 */
+(function(){
+ function ok(){return P.zone=='town'&&!document.hidden&&typeof AU!='undefined'&&AU.ctx&&AU.on}
+ function prox(x,y,r){return Math.max(0,1-hyp(P.x-x,P.y-y)/r)}
+ function lit(){return window.SUNUP?7:(window.LAMPN||0)}
+ var T={wind:5,crow:9,owl:18,mur:3,bird:4};
+ setInterval(function(){if(!ok())return;var dt=.1,sun=!!window.SUNUP;
+  /* 모닥불 타닥 */
+  var pf=prox(TC,TC,650);if(pf>0&&Math.random()<.55){try{ns(.03+Math.random()*.05,.022*pf*(.5+Math.random()),{f0:1800+Math.random()*2500,f1:4000+Math.random()*3000,ft:'bandpass',q:2})}catch(e){}}
+  if(pf>0&&Math.random()<.04){try{ns(.25,.012*pf,{f0:300,f1:180,ft:'lowpass'})}catch(e){}}
+  /* 바람 */
+  T.wind-=dt;if(T.wind<=0){T.wind=7+Math.random()*9;try{ns(2.6,sun?.012:.022,{f0:280,f1:700+Math.random()*500,ft:'bandpass',q:.7})}catch(e){}}
+  if(!sun){
+   /* 까마귀 */
+   T.crow-=dt;if(T.crow<=0){T.crow=14+Math.random()*18;try{var f=640+Math.random()*120;tn(f,.16,'sawtooth',.012,{to:f*.78});tn(f*.95,.18,'sawtooth',.011,{at:.26,to:f*.72});ns(.15,.008,{f0:1200,f1:900,ft:'bandpass',q:3})}catch(e){}}
+   /* 부엉이 */
+   T.owl-=dt;if(T.owl<=0){T.owl=26+Math.random()*20;try{tn(410,.28,'sine',.02,{to:380});tn(395,.5,'sine',.018,{at:.42,to:350})}catch(e){}}}
+  else{/* 새소리 */T.bird-=dt;if(T.bird<=0){T.bird=2+Math.random()*4;try{var b=2600+Math.random()*900;for(var i=0;i<2+Math.floor(Math.random()*3);i++)tn(b+Math.random()*300,.07,'sine',.012,{at:i*.11,to:b*1.25})}catch(e){}}}
+  /* 사람들 웅성 — 등불 수만큼 늘어남 */
+  var L=lit();if(L>0){T.mur-=dt;if(T.mur<=0){T.mur=(sun?1.2:4.5-L*.45)+Math.random()*2;var v=(sun?.010:.005+L*.0008)*Math.max(.35,prox(TC,TC,900));try{var n=3+Math.floor(Math.random()*4),base=150+Math.random()*90;for(var i=0;i<n;i++){var f2=base*(1+(Math.random()-.5)*.25);tn(f2,.09+Math.random()*.08,'triangle',v,{at:i*.13,to:f2*(.9+Math.random()*.2)})}}catch(e){}}}
+ },100);
+ /* 대장간 망치 소리: 거리 따라 크기 (가까울수록 크게) */
+ if(window.SFXD){var _cl=SFXD.clang;SFXD.clang=function(){try{var n=NPCS.find(function(q){return q.id=='smith'}),k=n?prox(n.x,n.y,520):1;if(k<=0)return;tn(1800,.18,'square',.025*k);tn(2700,.22,'sine',.03*k,{at:.01});ns(.08,.04*k,{f0:4000,f1:2000,ft:'highpass'})}catch(e){}}}
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
