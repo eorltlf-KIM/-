@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796915667";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796916180";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -264,12 +264,14 @@ function genItem(il,bonus,fs,fwt,myth,tbl){let r=Math.random()*100-bonus*.2,rar=
  else if(slot=='boots'){it.def=Math.round((1+il*.9)*RAR[rar].m);it.ms=bootMs(il,rar);base=pick(['가죽 장화','사슬 장화','질풍의 신발','바람걸음 부츠'])}
  else if(slot=='cloak'){it.cdr=Math.max(1,Math.round((3+il*.08)*RAR[rar].m));it.ms=Math.max(1,Math.round((1+il*.035)*RAR[rar].m));base=pick(['여행자의 망토','그림자 망토','비전 망토','별빛 망토'])}
  else if(slot=='ring'){it.critd=Math.max(1,Math.round((5+il*.2)*RAR[rar].m));base=pick(['구리 반지','은 반지','루비 반지','흑요석 반지'])}
- else base=pick(['구리 목걸이','은 목걸이','금 목걸이']);
+ else{base=pick(['구리 목걸이','은 목걸이','금 목걸이']);it.mpr=amMpr(il,rar)}
  it.name=(rar?pick(p)+' ':'')+base;let n=RAR[rar].a;if(slot=='amulet'||slot=='ring')n=Math.max(n,1);if(slot=='ring')n=Math.min(n,5);if(slot=='cloak')n=Math.min(n,5);
  const ks=(slot=='cloak'?CK.slice():slot=='ring'?RK.slice():Object.keys(AF).filter(k=>k!='cdr'&&!RK.includes(k)&&!CK.includes(k))).filter(k=>slot=='cloak'||!(slot=='boots'&&k=='ms')&&(slot=='armor'?!['dmgp','crit','aspd'].includes(k):!['hpr','mpr'].includes(k))).sort(()=>Math.random()-.5).slice(0,n);
  for(const k of ks)it.st[k]=(slot=='ring'||slot=='cloak')?ringV(k,il,rar):Math.max(1,Math.round(AF[k][1]*(AF[k][2]=='%'?Math.min(1+il*.03,4):1+il*.12)*R(.7,1.3)*(rar==4?1.9:rar==3?1.4:1)*(rar>=2&&slot!='cloak'?.5:1)*(slot=='cloak'&&k=='ms'?.5:1)));return it}
+function amMpr(il,rar){return Math.max(.5,Math.round((.8+(il||1)*.035)*RAR[rar||0].m*10)/10)}
+function amFix(it){if(it&&it.slot=='amulet'&&!it.scr&&it.mpr==null)it.mpr=amMpr(it.il,it.rar);return it}
 function recalc(){const s={cdr:0,dmgp:0,crit:5,aspd:0,hp:95+P.lvl*12,mp:44+P.lvl*4,def:0,ls:0,ms:0,hpr:0,xp:0,gf:0,mf:0,mpc:0,pk:0,dr:0,rdr:0,lowdr:0,hspd:0,ecd:0,shb:0,potcd:0,thorn:0,wmin:2,wmax:4,wt:'staff',critd:1.5,mpr:3};
- for(const k in P.eq){const it=P.eq[k];if(!it)continue;const bm=enBM(it),om=enOM(it);for(const a in it.st)s[a]+=Math.round(it.st[a]*om*10)/10;if(it.def)s.def+=Math.round(it.def*bm*om);if(it.ms)s.ms+=Math.round(it.ms*om*10)/10;if(it.cdr)s.cdr+=Math.round(it.cdr*om*10)/10;if(it.slot=='ring'&&it.critd)s.critd+=Math.round(it.critd*om)/100;if(it.slot=='weapon'){s.wmin=Math.round(it.dmg[0]*bm);s.wmax=Math.round(it.dmg[1]*bm);s.wt=it.wt}}
+ for(const k in P.eq){const it=P.eq[k];if(!it)continue;const bm=enBM(it),om=enOM(it);for(const a in it.st)s[a]+=Math.round(it.st[a]*om*10)/10;if(it.def)s.def+=Math.round(it.def*bm*om);if(it.ms)s.ms+=Math.round(it.ms*om*10)/10;if(it.cdr)s.cdr+=Math.round(it.cdr*om*10)/10;if(it.slot=='amulet'){amFix(it);if(it.mpr)s.mpr+=Math.round(it.mpr*om*10)/10}if(it.slot=='ring'&&it.critd)s.critd+=Math.round(it.critd*om)/100;if(it.slot=='weapon'){s.wmin=Math.round(it.dmg[0]*bm);s.wmax=Math.round(it.dmg[1]*bm);s.wt=it.wt}}
  s.hp*=1+sk('c1')*.005;s.crit+=sk('c2')*.5;s.ms+=sk('c4')*.5;
  s.mpr+=sk('m4')*.15;if(window.nslApply)nslApply(s);
  if(P.job=='white'){s.hp*=1.25;s.hpr=(s.hpr||0)+5}else if(P.job=='black')s.dmgp+=25;
@@ -772,10 +774,10 @@ function tipHTML0(it){if(it.scr&&it.ty=='sheet')return `<div class=tn style="col
 if(it.scr)return `<div class=tn>${it.name||'소모품'}</div><div class=ts>소모품 · 중첩 ${it.n}/20</div>`;const r=RAR[it.rar],tp=it.slot=='weapon'?WT[it.wt].n:it.slot=='armor'?'방어구':it.slot=='boots'?'신발':it.slot=='cloak'?'망토':it.slot=='ring'?'반지':'목걸이';let h=`<div class=tn style="color:${r.c}">${it.name}</div><div class=ts>${r.n} ${tp} · 아이템 레벨 ${it.il}</div><hr class=tl>`;
  if(it.slot=='weapon'){const a=(it.dmg[0]+it.dmg[1])/2;h+=`<div class=tb>${it.dmg[0]}-${it.dmg[1]} 피해 <small>(초당 ${(a*WT[it.wt].spd*(1+(it.st.aspd||0)/100)*(1+(it.st.dmgp||0)/100)).toFixed(1)})</small></div>`}
  if(it.slot=='armor')h+=`<div class=tb>방어 ${it.def}</div>`;
- if(it.slot=='cloak')h+=`<div class="ta imp"><span>쿨타임 감소 <small style="color:#9fd">(기본)</small></span><b>+${it.cdr}%</b></div><div class="ta imp"><span>이동 속도 <small style="color:#9fd">(기본)</small></span><b>+${it.ms}%</b></div>`;
+ if(it.slot=='cloak')h+=`<div class="tb tb2"><div class=tbr data-k=cdr>쿨타임 감소 +${it.cdr}%</div><div class=tbr data-k=ms>이동 속도 +${it.ms}%</div></div>`;  if(it.slot=='amulet'){amFix(it);h+=`<div class="tb tb2"><div class=tbr data-k=mpr>마나 회복 +${it.mpr}/초</div></div>`}
  if(it.slot=='ring')h+=`<div class=tb>치명타 피해 +${it.critd}%</div>`;
  if(it.slot=='boots')h+=`<div class=tb>방어 ${it.def}</div><div class="ta imp"><span>이동 속도 <small style="color:#9fd">(기본)</small></span><b>+${it.ms}%</b></div>`;
- const ks=afOrd(it);if(ks.length&&(it.slot!='amulet'))h+=`<hr class=tl>`;
+ const ks=afOrd(it);if(ks.length)h+=`<hr class=tl>`;
  for(const k of ks){const ps=AF[k][2]=='/초';h+=`<div class=ta><span>${AF[k][0]}${ps?' (초당)':''}</span><b>+${it.st[k]}${ps?'':AF[k][2]}</b></div>`}return h}
 const AO={weapon:['dmgp','crit','aspd','ls','mp','hp','def','ms'],armor:['hp','def','mp','hpr','mpr','ls','ms'],amulet:['dmgp','crit','aspd','ls','hp','mp','def','ms'],boots:['hp','def','mp','dmgp','crit','aspd','ls','ms'],cloak:['dr','rdr','lowdr','hspd','ecd','shb','potcd','thorn'],ring:['xp','gf','mf','mpc','pk']};
 const afOrd=it=>{const o=AO[it.slot]||Object.keys(AF);return Object.keys(it.st).sort((a,b)=>o.indexOf(a)-o.indexOf(b))};
@@ -1473,7 +1475,7 @@ function drawEclSky(){const k=(D&&D.ecA)||0,cx=W*.8,cy=H*.2,r=30;ctx.save();
 var ENR=[100,100,100,90,80,70,60,50,40,35,30,25,20,15,10];
 function enBM(it){return it&&(it.slot=='weapon'||it.slot=='armor')?1+(it.en||0)*.02:1}
 function enOM(it){return it&&(it.slot=='amulet'||it.slot=='ring'||it.slot=='boots'||it.slot=='cloak')?1+(it.en||0)*.01:1}
-function enView(it){const v=Object.assign({},it),bm=enBM(it),om=enOM(it),r1=x=>Math.round(x*om*10)/10;v.name='+'+it.en+' '+it.name;if(it.dmg)v.dmg=it.dmg.map(x=>Math.round(x*bm));if(it.def)v.def=Math.round(it.def*bm*om);if(it.ms)v.ms=r1(it.ms);if(it.cdr)v.cdr=r1(it.cdr);v.st={};for(const k in it.st)v.st[k]=r1(it.st[k]);return v}
+function enView(it){const v=Object.assign({},it),bm=enBM(it),om=enOM(it),r1=x=>Math.round(x*om*10)/10;v.name='+'+it.en+' '+it.name;if(it.dmg)v.dmg=it.dmg.map(x=>Math.round(x*bm));if(it.def)v.def=Math.round(it.def*bm*om);if(it.ms)v.ms=r1(it.ms);if(it.cdr)v.cdr=r1(it.cdr);if(it.slot=='amulet'){amFix(it);if(it.mpr)v.mpr=r1(it.mpr)}v.st={};for(const k in it.st)v.st[k]=r1(it.st[k]);return v}
 function enCost(it){return Math.round(Math.max(1,it.il)*20*Math.pow(1.45,it.en||0))}
 function rfCost(it){return Math.round(Math.max(1,it.il)*[40,60,90,120,180][it.rar]*Math.pow(1.5,it.rf||0))}
 function smItem(){return SMSEL.s=='fq'?P.eq[SMSEL.k]:SMSEL.s=='fb'?P.inv[+SMSEL.k]:null}
@@ -4952,13 +4954,15 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
 </script>
 <script>
 /* TCMP: 장비 설명창에 착용 장비 대비 ▲▼ 비교 */
+ (function(){var st=document.createElement('style');st.textContent='#tip .tb2{display:flex;flex-direction:column;gap:2px}#tip .tb2 .tbr{white-space:nowrap}';document.head.appendChild(st)})();
 (function(){
  var t=$('tip');if(!t)return;
  function f1(x){return Math.round(x*10)/10}
  function tag(d,u,inv){if(Math.abs(d)<.05)return '<em class="cmv eq">±0</em>';var up=inv?d<0:d>0;return '<em class="cmv '+(up?'up':'dn')+'">'+(d>0?'▲':'▼')+f1(Math.abs(d)).toLocaleString()+(u||'')+'</em>'}
  function run(){var it=TI;if(t.style.display=='none'||!it||it.scr||!it.slot||!t.querySelector('.tn')||t.querySelector('.cmpok'))return;var eq0=P.eq[it.slot];if(!eq0||eq0===it||eq0.id===it.id)return;
   var a=it.en?enView(it):it,b=eq0.en?enView(eq0):eq0;
-  t.querySelectorAll('.tb').forEach(function(r){if(r.querySelector('.cmv'))return;var d=null,u='';
+  t.querySelectorAll('.tb .tbr').forEach(function(r){if(r.querySelector('.cmv'))return;var k=r.dataset.k,d=(a[k]||0)-(b[k]||0);r.insertAdjacentHTML('beforeend',' '+tag(d,k=='mpr'?'/초':'%'))});
+  t.querySelectorAll('.tb').forEach(function(r){if(r.querySelector('.cmv')||r.querySelector('.tbr'))return;var d=null,u='';
    if(it.slot=='weapon'&&a.dmg&&b.dmg){d=(a.dmg[0]+a.dmg[1])/2-(b.dmg[0]+b.dmg[1])/2;u=''}
    else if(/방어/.test(r.textContent)&&a.def!=null){d=a.def-(b.def||0)}
    else if(/치명타 피해/.test(r.textContent)&&a.critd!=null){d=a.critd-(b.critd||0);u='%'}
