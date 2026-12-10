@@ -985,7 +985,7 @@ gh.style.left=e.clientX+'px';gh.style.top=e.clientY+'px';inv.querySelectorAll('.
 addEventListener('pointerup',e=>{if(!dg||e.pointerId!==dg.pid)return;const d=dg;dg=null;if(!d.on)return;swallow=true;setTimeout(()=>swallow=false,0);if(gh){gh.remove();gh=null}inv.querySelectorAll('.dro').forEach(x=>x.classList.remove('dro'));
  const c=cl(e.clientX,e.clientY);const it=P.inv[d.i];if(!it)return;
  if(c&&c.classList.contains('trash')){P.inv.splice(d.i,1);renderInv();toast((it.scr?it.name+' ×'+it.n:it.name)+' 삭제',it.scr?(it.ty=='sheet'?'#ff8a2a':'#8cf'):RAR[it.rar].c);return}
- if(!c){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('#inv,#npc,.panel,#tm'))return;if(it.scr)return toast(it.name+'은(는) 바닥에 버릴 수 없습니다','#fc6');P.inv.splice(d.i,1);const a=Math.random()*6.28;loot.push({k:'i',x:P.x+Math.cos(a)*34,y:P.y+Math.sin(a)*34,it,t:0});renderInv();toast(it.name+' 버림',RAR[it.rar].c);return}
+ if(!c){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('#inv,#npc,.panel,#tm'))return;if(it.scr&&!(window.NOSELL&&NOSELL[it.ty]))return toast(it.name+'은(는) 바닥에 버릴 수 없습니다','#fc6');P.inv.splice(d.i,1);const a=Math.random()*6.28;loot.push({k:'i',x:P.x+Math.cos(a)*34,y:P.y+Math.sin(a)*34,it,t:0,dropT:tt});renderInv();toast((it.scr?it.name+' ×'+it.n:it.name)+' 버림',it.scr?'#fc6':RAR[it.rar].c);return}
  if(c.dataset.s=='eq'){if(it.slot==c.dataset.i&&!it.scr){const old=P.eq[it.slot];P.eq[it.slot]=it;if(old)P.inv[d.i]=old;else P.inv.splice(d.i,1);recalc();buildBar();renderInv();toast(it.name+' 장착',RAR[it.rar].c)}else toast('이 칸에 장착할 수 없습니다','#fc6');return}
  if(c.dataset.s!='inv')return;let j=+c.dataset.i;if(j===d.i)return;const o=P.inv[j];
  if(o&&it.scr&&o.scr&&o.ty==it.ty){const t=Math.min(20-o.n,it.n);o.n+=t;it.n-=t;if(it.n<=0)P.inv.splice(d.i,1)}
@@ -3841,7 +3841,7 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
  function act(c){var s=c.dataset.s,m=window.npcInvMode?npcInvMode():null,it=item(c);
   if(c.closest('#npc')){return s=='shop'||s=='gb'?'구매':s=='st'?'가방으로':s=='bb'?'되사기':'선택'}
   if(m=='stash')return s=='inv'?'창고에 넣기':'해제';
-  if(m=='sell')return s=='inv'?'판매':'해제';
+  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox)$/.test(it.ty)?'판매 불가':'판매'):'해제';
   if(m=='forge')return '선택';
   if(s=='eq')return '해제';
   if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':'사용';
@@ -4338,7 +4338,7 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  function act(c){var s=c.dataset.s,m=window.npcInvMode?npcInvMode():null,it=item(c);
   if(c.closest('#npc')){return s=='shop'||s=='gb'||s=='pot'||s=='scr'?'구매':s=='st'?'가방으로':s=='bb'?'되사기':'선택'}
   if(m=='stash')return s=='inv'?'창고에 넣기':'해제';
-  if(m=='sell')return s=='inv'?'판매':'해제';
+  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox)$/.test(it.ty)?'판매 불가':'판매'):'해제';
   if(m=='forge')return '선택';
   if(s=='eq')return '해제';
   if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':'사용';
@@ -4819,6 +4819,14 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
 /* MOBLIGHT: 모바일은 조명 효과 끔(시야 확보), PC만 설정에서 켜고 끄기 */
 (function(){function f(){if(document.body.classList.contains('mob')||(typeof IS_TOUCH!='undefined'&&IS_TOUCH)){GFX=false;var c=$('gfx');if(c)c.checked=false}}f();setInterval(f,1000);
  var st=document.createElement('style');st.textContent='body.mob label.ck:has(#gfx){display:none!important}';document.head.appendChild(st)})();
+</script>
+<script>
+/* NOSELL: 숙련 강화석·상자 등 중요 재화는 판매 불가 (바닥에 버리기만) */
+(function(){var NS={sheet:'숙련 강화석',mbox:'신화 장비 상자',tbox:'탑의 상자'};window.NOSELL=NS;
+ var _si=sellInv;sellInv=function(i){var it=P.inv[i];if(it&&it.scr&&NS[it.ty]){$('tip').style.display='none';return toast('🚫 '+NS[it.ty]+'은(는) 판매할 수 없어요 — 버리려면 바닥에 끌어다 놓으세요','#fc6')}return _si(i)};
+ var _pk=pickup;pickup=function(l){if(l&&l.k=='i'&&l.it&&l.it.scr&&NS[l.it.ty]&&l.it.n>0){var n=l.it.n,got=addStk(l.it.ty,n);if(!got){toast('가방이 가득 찼습니다','#f66');return}if(got<n){l.it.n=n-got}else loot.splice(loot.indexOf(l),1);toast(NS[l.it.ty]+' ×'+got+' 획득','#fc6');try{renderInv()}catch(e){}return}return _pk.apply(this,arguments)};
+ var _t0=tipHTML0;tipHTML0=function(it){var h=_t0(it);if(it&&it.scr&&it.ty=='sheet'&&h.indexOf('판매 불가')<0)h+='<div style="color:#f8a08a;font-size:12.5px;margin-top:6px">🚫 판매 불가 · 버리려면 바닥에 끌어다 놓기</div>';return h};
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
