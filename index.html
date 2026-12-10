@@ -854,7 +854,7 @@ function renderInv(){let h=`<h3>장비 / 가방<span class=x onclick="tog('inv')
  h+=`</div><div class=ft>💰 ${P.gold}</div>`;$('inv').innerHTML=h}
 let treeTab='staff';function setTab(k){treeTab=k;renderTree()}
 function openSheetTab(){$('inv').classList.add('hid');if($('nsl').classList.contains('hid'))tog('nsl');else renderNsl()}
-function renderTree(){let h=`<h3>스킬 트리<span class=pts>포인트: ${P.sp} · ✦ 숙련 강화석 ${shN()}</span><button class=rst onclick="resetSkills()">스킬 초기화 (200G)</button><span class=x onclick="tog('tree')">✕</span></h3><div class=tabs>${Object.keys(TREE).sort((a,b)=>(b=='staff')-(a=='staff')).map(k=>`<button class="tb ${k==treeTab?'on':''}" onclick="setTab('${k}')">${TREE[k].n}</button>`).join('')}</div><div class=cols>`;
+function renderTree(){let h=`<h3>스킬 트리<span class=pts>포인트: ${P.sp} · ✦ 숙련 강화석 ${shN()}</span><button class=rst onclick="resetSkills()">스킬 초기화 (200G)</button><span class=x onclick="tog('tree')">✕</span></h3><div class=tabs>${Object.keys(TREE).sort((a,b)=>(b=='staff')-(a=='staff')).map(k=>`<button class="tb ${k==treeTab?'on':''}" onclick="setTab('${k}')">${TREE[k].n}</button>`).join('')}</div>${treeTab=='staff'?'<div class="frnote"><b>🔓 레벨 제한 없음</b><span>모든 마나운용 마법은 1레벨부터 순서 상관없이 배울 수 있어요</span></div>':''}<div class=cols>`;
  for(const c in TREE){const T=TREE[c];h+=`<div class="col ${c==treeTab?'act':''}"><h4 style="color:${T.c}">${T.n}</h4>`;
   T.nodes.forEach((n,i)=>{const r=sk(n.id),lv=lvReq(c,i),msg=lv>P.lvl?'필요 레벨 '+lv:(c!='c'&&c!='sp'&&c!='staff'&&i>0&&!sk(T.nodes[i-1].id)?'이전 스킬 필요':(r<n.max?(c=='c'?'다음 단계 필요: ✦ 숙련 강화석 1개':'다음 단계 필요 포인트: '+(r+1)+'P'):'최대 단계'));
    h+=`<div class="node ${r?'on':''} ${can(c,i)?'can':''}" data-c="${c}" data-i="${i}"><div class=ni>${skIcon(n.id,c,40)}</div><div class=nt><b>${n.n}</b><i class=rk><button class=rb onclick="skMinus('${n.id}')">−</button>${r}/${n.max}<button class=rb onclick="skPlus('${c}',${i})">+</button></i><small>${n.act?`${n.act=='E'?'[특수마법 · Space] 마나 소모 없음':'[액티브 · 끌어서 장착] MP '+mpC(n)} · 쿨 ${+cdOf(n).toFixed(2)}s${n.cdf?' (5단계 '+n.cdf(5)+'s)':''}`:'[패시브]'}</small><p>${n.d(Math.max(r,1))}</p><em>${msg}</em></div></div>`});h+='</div>'}
@@ -5226,7 +5226,7 @@ var FB_DOMAIN='darkhunter.game';
   b.onclick=function(){if(mode=='guest'){sessionStorage.removeItem('dh_mode');location.reload();return}try{saveGame()}catch(e){}push(1);setTimeout(function(){(auth?auth.signOut():Promise.resolve()).then(function(){sessionStorage.removeItem('dh_uid');localStorage.removeItem(SAVEK);location.reload()})},600)};document.body.appendChild(b)}
 })();
 
-</script><style id="mwin">
+</script><style id="frnote">#tree .frnote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 10px;padding:8px 12px;border:1px solid #3f8a5a;border-radius:8px;background:linear-gradient(90deg,#14301f,#10201a);font:13px/1.45 var(--uif);color:#cfe8d6}#tree .frnote b{color:#7dffa8;font-size:14.5px;font-weight:800;white-space:nowrap}#tree .frnote span{color:#e4f4e8}body.mob #tree .frnote{font-size:12.5px;padding:7px 10px}body.mob #tree .frnote b{font-size:14px}</style><style id="mwin">
 /* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
 @media (max-width:640px) and (min-height:481px){
 html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
