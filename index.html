@@ -5142,7 +5142,13 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  /* 스킬 포인트 보정: 반복 반환 버그로 불어난 포인트를 (레벨로 얻은 포인트 − 쓴 포인트)까지 낮춤 (늘리지는 않음) */
  function fixSp(){try{var spent=0,spIds={};nodes().forEach(function(n){spIds[n.id]=1});var cids={};(TREE.c&&TREE.c.nodes||[]).forEach(function(n){cids[n.id]=1});
    for(var k in P.sk){if(spIds[k]||cids[k])continue;var v=P.sk[k]||0;spent+=v*(v+1)/2}
-   var exp=(P.lvl||1)-spent;/* 레벨업마다 1P + 시작 스킬 1단계(무료) */if(P.sp>exp&&exp>=0){P.sp=exp;try{renderTree()}catch(e){}}}catch(e){}}
+   var exp=(P.lvl||1)-spent;/* 레벨업마다 1P + 시작 스킬 1단계(무료) */
+   if(exp<0){/* 불어난 포인트로 이미 찍은 경우: 마나운용·전직 스킬을 처음 상태로 되돌리고 정상 포인트 지급 */
+    for(var k in P.sk){if(!spIds[k]&&!cids[k])delete P.sk[k]}P.sk.m2=1;P.sp=Math.max(0,(P.lvl||1)-1);
+    try{recalc();buildBar();renderTree();if(typeof eHud=='function')eHud(1);saveGame()}catch(e){}
+    try{toast('⚠ 스킬 포인트 오류를 바로잡았어요 — 마나운용 스킬을 초기화하고 정상 포인트 '+P.sp+'P를 드렸어요. 스킬 창(T)에서 다시 찍어주세요','#ffd94a')}catch(e){}
+    try{if(window.ncard)ncard('⚠ 스킬 포인트 보정','버그로 불어난 포인트를 바로잡으며 마나운용 스킬을 초기화했어요. 정상 포인트 '+P.sp+'P로 다시 찍어주세요')}catch(e){}}
+   else if(P.sp>exp){P.sp=exp;try{renderTree();saveGame()}catch(e){}}}catch(e){}}
  function tick(){mig();fixSp()}
  setTimeout(tick,1500);setInterval(tick,2000);
  /* 드랍 */
