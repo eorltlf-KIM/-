@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796917764";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796938538";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -5472,7 +5472,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  /* 캐릭터 창 칭호 */
  var st=document.createElement('style');st.textContent=
   '#npc .fsum{margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid #c9a44a;background:linear-gradient(135deg,#2a1e08,#1a1206);display:flex;flex-direction:column;gap:6px;font:13px/1.5 var(--uif);color:#e8d8b0}#npc .fsum b{color:#ffe08a;font-size:15px}#npc .fsum em{font-style:normal;color:#ffb060;font-weight:700}#npc .fsum button{align-self:flex-start;padding:8px 16px;border-radius:6px;border:1px solid #ffd94a;background:#4a3410;color:#ffe9a8;font:700 14px var(--uif);cursor:pointer}#npc .fsum.lk{border-color:#4a3e2e;background:#15100c;color:#a89878}#npc .fsum.lk b{color:#c8b898}'+
-  '#fend{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;animation:fendBg 6s ease forwards}@keyframes fendBg{0%{background:#000}60%{background:#2a1a10}100%{background:#5a3a1a}}'+
+  '#fend .ftx p{text-shadow:0 1px 3px rgba(40,20,0,.9),0 0 14px rgba(60,30,0,.7)}'+'#fend{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;animation:fendBg 6s ease forwards}@keyframes fendBg{0%{background:#000}60%{background:#2a1a10}100%{background:#5a3a1a}}'+
   '#fend .fsky{position:absolute;inset:0;background:linear-gradient(#ffcf7a00,#ffb05a00);animation:fsky 6s ease forwards}@keyframes fsky{0%{opacity:0}100%{opacity:1;background:linear-gradient(#ffd98a,#ff9a4a 55%,#3a2410)}}'+
   '#fend .fsun{position:absolute;left:50%;top:22%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#050308;box-shadow:0 0 40px 10px #ffb05a88;animation:fsun 6s ease forwards}@keyframes fsun{0%{background:#050308}45%{background:#050308;box-shadow:0 0 60px 20px #ffd98a}70%{background:#fff6d0;box-shadow:0 0 140px 60px #fff0b0}100%{background:#fffbe8;box-shadow:0 0 200px 90px #ffe9a8;transform:translateY(-20px)}}'+
   '#fend .ftx{position:relative;z-index:2;text-align:center;font:16px/1.7 var(--uif);color:#fff;text-shadow:0 2px 6px #000;padding:20px;max-width:520px;margin-top:120px}#fend p{opacity:0;margin:8px 0}#fend .l1{animation:fin 1.2s ease .4s forwards}#fend .l2{animation:fin 1.2s ease 2.2s forwards}#fend .l3{animation:fin 1.4s ease 3.8s forwards;font-size:18px;font-weight:700;color:#fff6d0}@keyframes fin{to{opacity:1}}'+
@@ -6010,6 +6010,23 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
  var st=document.createElement('style');st.textContent='#tree .sksort{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}#tree .sksort .sl{font-size:12.5px;color:#a8946c;margin-right:2px}'+
   '#tree .ssb{font:bold 12.5px var(--uif,sans-serif);padding:5px 11px;border-radius:7px;border:1px solid #4a3a26;background:#1a130d;color:#cdbf9f;cursor:pointer}#tree .ssb:hover{border-color:#8a6a3a;color:#ffe2a0}#tree .ssb.on{background:#3a2a12;border-color:#c9a13a;color:#ffd94a}#tree .ssb em{font-style:normal;font-size:11px;margin-left:5px;color:#ffe9b0}'+
   '#tree .nt .skst i.d{background:#2e1212;color:#ff9a8a;border:1px solid #7a3030}body.mob #tree .sksort{gap:4px;flex-wrap:nowrap}body.mob #tree .sksort .sl{display:none}body.mob #tree .ssb{padding:6px 7px;font-size:12px;white-space:nowrap}body.mob #tree .ssb em{margin-left:3px}';document.head.appendChild(st);
+})();
+</script><script>
+/* FTEST: 테스트 — 최종 보스 바로 도전 (저장 안 됨, 마을로 돌아오면 원래 상태로 새로고침). 출시 전 제거 */
+(function(){
+ window.FTEST=0;
+ window.ftestGo=function(){if(P.zone!='town')return toast('마을에서 시작할 수 있어요','#fc6');
+  try{noSave=true}catch(e){}window.FTEST=1;P.tomb=P.tomb||{};P.tomb.lamp=6;P.tomb.sun=0;window.SUNUP=false;
+  var q=document.getElementById('sndp');if(q)q.classList.remove('on');
+  toast('🧪 테스트 도전 — 진행 상황은 저장되지 않아요. 마을로 돌아오면 원래 상태로 돌아가요','#9fd');
+  if(P.lvl<60){P.lvl=60;try{recalc()}catch(e){}P.hp=S.hp;P.mp=S.mp}
+  setTimeout(function(){try{finalGo()}catch(e){}},300)};
+ function back(){if(!window.FTEST)return;window.FTEST=0;toast('🧪 테스트 끝 — 원래 상태로 돌아갑니다','#9fd');setTimeout(function(){location.reload()},900)}
+ var _gt=goTown;goTown=function(){var r=_gt.apply(this,arguments);try{if(window.FTEST)back()}catch(e){}return r};
+ function add(){var p=document.getElementById('sndp'),c=document.getElementById('chrst');if(!p||!c||document.getElementById('ftestb'))return;
+  var b=document.createElement('button');b.id='ftestb';b.className='cfb';b.textContent='☀️ 최종 보스 바로 도전 (저장 안 됨)';b.style.cssText='margin-top:6px;border-color:#8a6a2a;color:#ffe08a';
+  b.onclick=ftestGo;c.insertAdjacentElement('afterend',b)}
+ add();setInterval(add,1500);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
