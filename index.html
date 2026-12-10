@@ -4958,7 +4958,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  window.LAMPN=lit();setInterval(function(){window.LAMPN=lit()},500);
  LM.forEach(function(l,i){var a=ANG[i]*Math.PI/180;NPCS.push({id:'lamp'+i,name:'빛의 등불',icon:'🕯️',x:TC+Math.cos(a)*R0,y:TC+Math.sin(a)*R0,col:'#222',skin:'#ccc',helm:'#333',can:'#333',lamp:i})});
  /* 보너스 */
- var _rc=recalc;recalc=function(){var r=_rc.apply(this,arguments);try{for(var i=0;i<lit();i++)LM[i].f(S);P.hp=Math.min(P.hp,S.hp);P.mp=Math.min(P.mp,S.mp)}catch(e){}return r};try{recalc()}catch(e){}
+ var _rc=recalc;recalc=function(){var h0=P.hp,m0=P.mp;var r=_rc.apply(this,arguments);try{for(var i=0;i<lit();i++)LM[i].f(S);if(isFinite(h0))P.hp=Math.min(Math.max(P.hp,h0),S.hp);if(isFinite(m0))P.mp=Math.min(Math.max(P.mp,m0),S.mp)}catch(e){}return r};try{recalc()}catch(e){}
  /* 빛의 조각 드랍 */
  function gain(n,m){for(var q=0;q<n;q++)loot.push({k:'lt',x:m.x+R(-18,18),y:m.y+R(-12,12)});txt(m.x,m.y-62,'✦ 빛의 조각!','#ffe27a');var x=m.x,y=m.y;for(var i=0;i<10;i++)sparks.push({x:x,y:y-20,vx:R(-60,60),vy:R(-120,-30),life:.8,t:0,c:i%2?'#fff6c0':'#ffd94a',r:R(1.5,3)})}
  var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&P.zone=='field'){var lm=1+(m.l||1)/60,ch=(m.boss||m.rfg)?Math.min(.3,.075*lm):m.gob?.2:m.el?.0075*lm:.0005*lm;if(Math.random()<ch)gain(1,m)}}catch(e){}return r};
