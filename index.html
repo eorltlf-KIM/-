@@ -5018,6 +5018,25 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
    if(c)c.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))};
   var h=d.querySelector('.d');if(h&&h.nextSibling)h.parentNode.insertBefore(b,h.nextSibling);else d.appendChild(b)}).observe(document.body,{childList:true});
 })();
+</script><script>
+/* CHRESET: 환경설정 → 캐릭터 초기화 (테스트용, 두 번 눌러 확인) */
+(function(){
+ try{if(sessionStorage.getItem('arpg_rst')){sessionStorage.removeItem('arpg_rst');setTimeout(function(){try{saveGame()}catch(e){}try{window.__cloudPush&&__cloudPush()}catch(e){}try{toast('🔄 캐릭터를 초기화했어요','#ffd94a')}catch(e){}},2500)}}catch(e){}
+ function add(){var p=$('sndp');if(!p||$('chrst'))return;
+  var h=document.createElement('h5');h.style.marginTop='12px';h.textContent='🧪 테스트';
+  var b=document.createElement('button');b.id='chrst';b.className='cfb';b.textContent='🔄 캐릭터 초기화';b.style.cssText='border-color:#7a2a2a;color:#ff9a8a';
+  var armed=0,t=null;
+  b.onclick=function(){
+   if(!armed){armed=1;b.textContent='⚠ 정말 초기화할까요? 한 번 더 누르세요';b.style.background='#4a1414';b.style.color='#fff';clearTimeout(t);t=setTimeout(function(){armed=0;b.textContent='🔄 캐릭터 초기화';b.style.background='';b.style.color='#ff9a8a'},3500);try{sfx('err')}catch(e){}return}
+   clearTimeout(t);b.disabled=true;b.textContent='초기화 중…';
+   try{noSave=true}catch(e){}
+   try{localStorage.removeItem(SAVEK)}catch(e){}
+   try{sessionStorage.setItem('arpg_rst','1')}catch(e){}
+   setTimeout(function(){location.reload()},150)};
+  var n=document.createElement('div');n.style.cssText='font-size:11px;color:#a08a70;margin:3px 2px 0;line-height:1.4';n.textContent='레벨·장비·골드·스킬 등 캐릭터 정보가 모두 지워지고 1레벨로 다시 시작해요 (설정은 유지)';
+  p.appendChild(h);p.appendChild(b);p.appendChild(n)}
+ add();setInterval(add,1500);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -5132,7 +5151,7 @@ var FB_DOMAIN='darkhunter.game';
  function localSave(){try{return localStorage.getItem(SAVEK)}catch(e){return null}}
  function push(force){if(!uid||!db)return;var d=localSave();if(!d)return;var now=Date.now();if(!force&&now-lastPush<15000){clearTimeout(pushT);pushT=setTimeout(function(){push(1)},15000-(now-lastPush));return}lastPush=now;
   ref(uid).set({data:d,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),lv:(typeof P!='undefined'&&P.lvl)||1}).catch(function(e){try{toast('☁ 서버 저장 실패 — 잠시 후 다시 시도합니다','#f88')}catch(_){}})}
- function hook(){var _sg=saveGame;saveGame=function(){var r=_sg.apply(this,arguments);if(!noSave)push(0);return r};
+ function hook(){window.__cloudPush=function(){push(1)};var _sg=saveGame;saveGame=function(){var r=_sg.apply(this,arguments);if(!noSave)push(0);return r};
   window.addEventListener('beforeunload',function(){push(1)});document.addEventListener('visibilitychange',function(){if(document.hidden)push(1)});
   var _gt=goTown;goTown=function(){var r=_gt.apply(this,arguments);setTimeout(function(){try{saveGame()}catch(e){}push(1)},300);return r}}
  function enter(user,fresh){uid=user.uid;
