@@ -5294,7 +5294,11 @@ var FB_DOMAIN='darkhunter.game';
   b.onclick=function(){if(mode=='guest'){sessionStorage.removeItem('dh_mode');location.reload();return}try{saveGame()}catch(e){}push(1);setTimeout(function(){(auth?auth.signOut():Promise.resolve()).then(function(){sessionStorage.removeItem('dh_uid');localStorage.removeItem(SAVEK);location.reload()})},600)};document.body.appendChild(b)}
 })();
 
-</script><style id="mwin">
+</script><style id="cfgfit">/* CFGFIT: 환경설정 창이 화면보다 길면 안에서 스크롤, 제목줄(✕)은 위에 고정 */
+#sndp{max-height:calc(100vh - 66px - 10px)!important;max-height:calc(100dvh - 66px - 10px - env(safe-area-inset-top))!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#sndp .cfh{position:sticky;top:-10px;z-index:3;background:#140e0a;margin:-10px -14px 8px!important;padding:10px 14px 7px!important}
+#sndp #cfx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:32px;margin:-6px -8px -6px 0;font-size:20px;cursor:pointer;color:#cbb994}
+</style><style id="mwin">
 /* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
 @media (max-width:640px) and (min-height:481px){
 html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
