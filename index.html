@@ -5111,7 +5111,8 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
 </script><script>
 /* SPBOOK: 특수마법 = 마법책 드랍으로 배움 (한 번 배우면 끝, 최대 단계로 습득) — 정예·보스만 아주 낮은 확률 */
 (function(){
- var CH_EL=.0015,CH_BOSS=.015;
+ /* 몬스터 레벨별 확률 (정예 / 보스는 ×10): ~14 0.05% · ~44 0.1% · ~64 0.15% · ~84 0.2% · 85+ 0.25% */
+ function ebCh(m){var l=m.l||1,e=l<15?.0005:l<45?.001:l<65?.0015:l<85?.002:.0025;return (m.boss||m.rfg)?e*10:e}window.ebCh=ebCh;
  function nodes(){return (TREE.sp&&TREE.sp.nodes)||[]}
  function isSp(id){return nodes().some(function(n){return n.id==id})}
  function node(id){return nodes().find(function(n){return n.id==id})}
@@ -5153,7 +5154,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  setTimeout(tick,1500);setInterval(tick,2000);
  /* 드랍 */
  function want(){return nodes().filter(function(n){var ty='eb_'+n.id;return !sk(n.id)&&!stkN(ty)&&!loot.some(function(l){return l.k=='i'&&l.it&&l.it.ty==ty})})}
- var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&!m.gob&&(m.el||m.boss||m.rfg)&&P.zone=='field'&&Math.random()<((m.boss||m.rfg)?CH_BOSS:CH_EL)){var w=want();if(w.length){var n=pick(w),ty='eb_'+n.id;
+ var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&!m.gob&&(m.el||m.boss||m.rfg)&&P.zone=='field'&&Math.random()<ebCh(m)){var w=want();if(w.length){var n=pick(w),ty='eb_'+n.id;
    loot.push({k:'i',x:m.x+R(-20,20),y:m.y+R(-20,20),it:Object.assign({scr:1,ty:ty,n:1,slot:'scr'},STK[ty]),t:0});txt(m.x,m.y-70,'📕 특수마법 책!','#e0b0ff');ring(m.x,m.y,80,'#c8f');ring(m.x,m.y,150,'#e0b0ff');try{sfx('ebDrop')}catch(e){}toast('📕 특수마법 책이 떨어졌다! — '+n.n,'#e0b0ff');try{window.ebFx&&ebFx()}catch(e){}}}}catch(e){}return r};
  /* 스킬 창 특수마법 탭 표시 */
  var _rt=renderTree;renderTree=function(){var r=_rt.apply(this,arguments);try{var t=$('tree');if(treeTab=='sp'){var cols=t.querySelector('.cols');if(cols&&!t.querySelector('.spnote')){var d=document.createElement('div');d.className='frnote spnote';d.innerHTML='<b>📕 마법책으로 습득</b><span>특수마법은 <em>정예·보스</em>가 아주 드물게 떨어뜨리는 마법책을 읽으면 배워요. 한 번 배우면 끝 — 스킬 포인트가 필요 없고 처음부터 최대 위력이에요.</span>';cols.parentNode.insertBefore(d,cols)}}
