@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796908457";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796908843";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
 <style>
 :root{color-scheme:dark;--bg:#0d0a08;--pn:#1a1410ee;--bd:#7a5a32;--tx:#e8dcc4;--mut:#9a8a70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Batang','Nanum Myeongjo',serif;overflow:hidden;user-select:none}
@@ -3161,21 +3161,28 @@ function arriveFx(){var hit=0,L=1.15;window.__hidePl=1;setTimeout(function(){win
    c.strokeStyle='rgba(120,90,200,.7)';c.lineWidth=.5;for(var i=0;i<3;i++){c.beginPath();c.moveTo(-4.6,-2+i*2);c.lineTo(-1.2,-2+i*2);c.moveTo(1.2,-2+i*2);c.lineTo(4.6,-2+i*2);c.stroke()}c.restore();
   c.restore()};
  /* 마을 사람들 (생존자·경비병·주민) — 같은 사실풍 */
- R.survivor=function(X,Y,d,s,o){var c=ctx,t=tt,br=Math.sin(t*1.6+(o.seed||0))*.5;c.save();c.translate(X,Y);shadow(c,22);c.scale(d*s,s);
-  /* 깔고 앉은 통나무/짐 */
-  c.fillStyle=hg(c,-14,14,'#4a3424','#3a2818','#1a1008');c.beginPath();c.ellipse(-2,-3,14,4.5,0,0,7);c.fill();c.fillStyle='#6a4a30';c.beginPath();c.ellipse(11,-3,3,4.2,0,0,7);c.fill();
-  /* 다리(무릎 세움) */
-  c.fillStyle=hg(c,0,16,'#3a3028','#2a2018','#14100c');c.beginPath();c.moveTo(-2,-8);c.quadraticCurveTo(10,-18,14,-12);c.lineTo(16,-1);c.lineTo(11,0);c.lineTo(9,-9);c.quadraticCurveTo(4,-6,-2,-4);c.fill();c.fillStyle='#14100c';c.fillRect(11,-2,7,2.6);
-  /* 담요 덮은 몸 */
-  c.fillStyle=hg(c,-16,14,o.col||'#4a3a2c',o.col2||'#2e2418','#120c08');c.beginPath();c.moveTo(-15,-4);c.quadraticCurveTo(-17,-24,-8,-35+br);c.quadraticCurveTo(0,-40+br,7,-34+br);c.quadraticCurveTo(13,-24,12,-8);c.quadraticCurveTo(0,-2,-15,-4);c.fill();
-  c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=.9;c.beginPath();c.moveTo(-10,-10);c.quadraticCurveTo(-4,-20,-6,-30);c.moveTo(-2,-8);c.quadraticCurveTo(3,-18,1,-28);c.stroke();
-  c.strokeStyle='rgba(200,160,110,.35)';c.lineWidth=1.2;c.beginPath();c.moveTo(-14,-6);c.quadraticCurveTo(-1,-1,12,-8);c.stroke();
-  /* 모닥불 쪽 손 */
-  c.fillStyle=hg(c,6,16,'#d8a878','#a87a54','#6a4a30');c.beginPath();c.ellipse(15,-17,3.2,2.4,.3,0,7);c.fill();c.beginPath();c.ellipse(13,-14,3,2.2,.2,0,7);c.fill();
-  /* 두건 속 얼굴 (불빛 받음) */
-  c.fillStyle=o.col2||'#2e2418';c.beginPath();c.moveTo(-8,-32+br);c.quadraticCurveTo(-10,-50+br,1,-52+br);c.quadraticCurveTo(10,-50+br,9,-34+br);c.closePath();c.fill();
-  face(c,3,-40+br,5.2,o.skin||'#c9a07a','#5a3a24');c.fillStyle='rgba(255,170,90,.28)';c.beginPath();c.ellipse(5.5,-40+br,3,4.2,0,0,7);c.fill();
-  c.fillStyle='#0e0a08';c.fillRect(4.6,-41.4+br,1.6,1);c.fillStyle=o.col2||'#2e2418';c.beginPath();c.moveTo(-7,-34+br);c.quadraticCurveTo(-6,-48+br,1,-49+br);c.quadraticCurveTo(-3,-44+br,-2,-34+br);c.fill();
+ R.survivor=function(X,Y,d,s,o){var c=ctx,t=tt,sd=o.seed||0,br=Math.sin(t*1.1+sd)*.45,nod=Math.max(0,Math.sin(t*.35+sd*2)-.85)*6;c.save();c.translate(X,Y);shadow(c,18);c.scale(d*s,s);
+  var C1=o.col||'#4a3a2c',C2=o.col2||'#2a2016',SK=o.skin||'#c9a07a';
+  /* 바닥에 깐 낡은 천 */
+  c.fillStyle='rgba(60,46,32,.75)';c.beginPath();c.ellipse(-1,-.5,15,4,0,0,7);c.fill();c.strokeStyle='rgba(20,14,8,.5)';c.lineWidth=.7;c.beginPath();c.moveTo(-12,1);c.lineTo(-9,-2);c.moveTo(9,1);c.lineTo(12,-1.5);c.stroke();
+  /* 뒤쪽 다리(무릎 세움) */
+  c.fillStyle=hg(c,0,12,'#2e261e','#221a14','#120e0a');c.beginPath();c.moveTo(-3,-4);c.lineTo(5,-13);c.lineTo(8.5,-12);c.lineTo(10,-2);c.lineTo(7,-1.5);c.lineTo(6,-9);c.lineTo(0,-2);c.closePath();c.fill();
+  /* 굽은 등 + 담요 */
+  c.fillStyle=hg(c,-13,9,C1,C2,'#0e0a06');c.beginPath();c.moveTo(-11,-1);c.quadraticCurveTo(-14,-12,-9,-20+br);c.quadraticCurveTo(-4,-26+br,3,-24+br);c.quadraticCurveTo(8,-20+br,7,-14);c.quadraticCurveTo(4,-6,2,-1);c.closePath();c.fill();
+  c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=.8;c.beginPath();c.moveTo(-9,-3);c.quadraticCurveTo(-10,-12,-6,-19+br);c.moveTo(-4,-2);c.quadraticCurveTo(-5,-11,-1,-18+br);c.stroke();
+  c.strokeStyle='rgba(190,150,100,.28)';c.lineWidth=1;c.beginPath();c.moveTo(-10.5,-2);c.quadraticCurveTo(-4,0,2,-1.5);c.stroke();
+  /* 앞쪽 다리 */
+  c.fillStyle=hg(c,0,13,'#3a3026','#2a2018','#140e0a');c.beginPath();c.moveTo(-1,-3);c.lineTo(6,-11.5);c.lineTo(9.5,-10.5);c.lineTo(12,-1.5);c.lineTo(8.6,-.8);c.lineTo(7,-7.5);c.lineTo(2,-1);c.closePath();c.fill();c.fillStyle='#120c08';c.beginPath();c.ellipse(11,-1,3.2,1.6,0,0,7);c.fill();
+  /* 무릎 위에 걸친 팔과 늘어진 손 */
+  c.fillStyle=hg(c,-2,10,C1,C2,'#0e0a06');c.beginPath();c.moveTo(1,-19+br);c.quadraticCurveTo(6,-16,9,-12.5);c.lineTo(10,-10);c.quadraticCurveTo(5,-12,0,-15+br);c.closePath();c.fill();
+  c.fillStyle=SK;c.beginPath();c.ellipse(11,-9,1.8,2.4,.4,0,7);c.fill();c.fillStyle='rgba(255,150,70,.35)';c.beginPath();c.ellipse(11.4,-9,1.1,1.8,.4,0,7);c.fill();
+  /* 푹 숙인 두건 머리 */
+  var hx=3.5,hy=-24+br+nod*.4;c.fillStyle=C2;c.beginPath();c.ellipse(hx,hy,5.6,5,.5,0,7);c.fill();
+  c.fillStyle=hg(c,hx,hx+6,'#0a0705','#1a120c','#2a1c12');c.beginPath();c.ellipse(hx+2.6,hy+2.6,2.8,3,.6,0,7);c.fill();
+  c.fillStyle=SK;c.beginPath();c.ellipse(hx+4.2,hy+3.6,1.4,1.6,.4,0,7);c.fill();c.fillStyle='rgba(255,140,60,.45)';c.beginPath();c.ellipse(hx+4.6,hy+3.8,.9,1.2,.4,0,7);c.fill();
+  c.strokeStyle='rgba(200,150,100,.25)';c.lineWidth=.8;c.beginPath();c.arc(hx,hy,5.2,-1.6,.3);c.stroke();
+  /* 불빛 받는 앞면 */
+  c.save();c.globalCompositeOperation='lighter';var g=c.createRadialGradient(12,-10,1,12,-10,16);g.addColorStop(0,'rgba(255,140,60,.16)');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.beginPath();c.arc(12,-10,16,0,7);c.fill();c.restore();
   c.restore()};
  R.watch=function(X,Y,d,s,o){var c=ctx,t=tt,ph=o.ph||0,mv=o.mv?1:0,sw=Math.sin(ph)*mv,bob=Math.abs(Math.cos(ph))*mv*1.2;c.save();c.translate(X,Y);shadow(c,18);c.scale(d*s,s);c.translate(0,-bob);
   /* 망토(뒤) */
@@ -5477,7 +5484,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  function lit(){return window.SUNUP?7:(window.LAMPN||0)}
  function P2(x,y,z){return [sx(x,y),sy(x,y)-(z||0)]}
  /* ── 사람 그리기 (발끝 X,Y) ── */
- function person(X,Y,o){if(window.NPCR&&NPCR.folk){var sc=(o.s||1)*1.3,dd=o.d||1;if(o.sit)NPCR.survivor(X,Y,dd,sc,o);else if(o.helm)NPCR.watch(X,Y,dd,sc,o);else NPCR.folk(X,Y,dd,sc,o);if(o.item=='lantern'){try{LTS.push([X+18*dd,Y-22,150,'#ffb060'])}catch(e){}}return}var s=(o.s||1)*1.22,d=o.d||1,ph=o.ph||0,mv=o.mv?1:0,c=ctx;c.save();c.translate(X,Y);c.scale(s*d,s);
+ function person(X,Y,o){if(window.NPCR&&NPCR.folk){var sc=(o.s||1)*1.3,dd=o.d||1;if(o.sit)NPCR.survivor(X,Y,dd,(o.s||1)*1.25,o);else if(o.helm)NPCR.watch(X,Y,dd,sc,o);else NPCR.folk(X,Y,dd,sc,o);if(o.item=='lantern'){try{LTS.push([X+18*dd,Y-22,150,'#ffb060'])}catch(e){}}return}var s=(o.s||1)*1.22,d=o.d||1,ph=o.ph||0,mv=o.mv?1:0,c=ctx;c.save();c.translate(X,Y);c.scale(s*d,s);
   c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(0,1,o.sit?17:12,5,0,0,7);c.fill();
   var sw=Math.sin(ph)*mv,br=Math.sin(tt*2+(o.seed||0))*.6;
   if(o.sit){/* 웅크려 앉은 모습: 담요 덩어리 */
@@ -5509,10 +5516,10 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   if(o.item=='lantern'){try{LTS.push([X+11*(o.s||1)*(o.d||1),Y-(o.s||1)*15,150,'#ffb060'])}catch(e){}}}
  /* ── 등장인물 ── */
  var PPL=[
-  {id:'s1',need:0,x:TC-62,y:TC+100,sit:1,col:'#4a3a2c',col2:'#2a1e14',skin:'#c9a07a',d:1,talk:['불씨가 꺼지면… 끝이야.','손이 얼어붙는 것 같아…','오늘 밤도 무사히 넘겨야 할 텐데.']},
-  {id:'s2',need:0,x:TC-108,y:TC-30,sit:1,col:'#3a3442',col2:'#1c1824',skin:'#b89070',d:-1,talk:['저 탑만 없었어도…','바깥에서 또 울음소리가 들렸어.','사냥꾼 양반, 조심해요.']},
+  {id:'s1',need:0,x:TC-62,y:TC+100,sit:1,col:'#4a3a2c',col2:'#2a1e14',skin:'#c9a07a',d:1,talk:['불씨가 사라지기 전에…','조금만… 조금만 더 버티면 돼.','따뜻하다… 아직은.','이 불이 꺼지면… 우리도 끝이야.']},
+  {id:'s2',need:0,x:TC-108,y:TC-30,sit:1,col:'#3a3442',col2:'#1c1824',skin:'#b89070',d:1,talk:['눈을 감으면… 어둠이 속삭여.','오늘 밤도… 살아남았군.','사냥꾼 양반… 불씨를 지켜 줘.','해가 뜨던 날을… 기억하나?']},
   {id:'g1',need:0,tab:'#3a2a4a',patrol:{r:470,sp:.09,a:0},col:'#3a3a44',col2:'#1c1c22',skin:'#c4987a',helm:'#5a5a66',item:'lantern',belt:'#6a4a24',talk:['경계를 늦추지 마라.','성벽 밖으로 나가지 마시오.','등불이 하나라도 켜져 있으면 버틸 수 있소.'],sunTalk:['하하, 이젠 순찰도 할 만하군!']},
-  {id:'s3',need:1,x:TC+40,y:TC-112,sit:1,col:'#5a4430',col2:'#2a1e12',skin:'#d0a880',d:-1,talk:['등불이 켜지니 한결 낫군.','따뜻해…','빛이 돌아오고 있어.']},
+  {id:'s3',need:1,x:TC+40,y:TC-112,sit:1,col:'#5a4430',col2:'#2a1e12',skin:'#d0a880',d:-1,talk:['등불이 하나 켜졌어… 아직 희망은 있어.','불씨가… 조금 커진 것 같아.','빛이 돌아오고 있어…']},
   {id:'w1',need:2,dress:1,apron:1,long:1,scarf:'#6a3a2a',path:[[TC-700,TC-40],[TC-540,TC+105],[TC-700,TC-40]],sp:28,col:'#5a3a3a',col2:'#2a1818',skin:'#d8b090',hair:'#3a2418',item:'bucket',talk:['물이라도 길어 와야지.','우물이 얼지 않아 다행이야.']},
   {id:'c1',need:3,child:1,circ:{r:205,sp:.55},col:'#6a5030',col2:'#3a2a18',skin:'#e0b890',hair:'#5a3a1a',s:.72,talk:['히히, 잡아 봐요!','등불 예쁘다!']},
   {id:'v1',need:4,apron:1,x:TC+505,y:TC-95,col:'#4a3a24',col2:'#2a2014',skin:'#c8a07a',hair:'#2a2a2a',item:'basket',d:-1,talk:['말린 고기 있어요~','빛의 조각이요? 그건 못 팔지.']},
@@ -5540,7 +5547,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  var NPCT={smith:['칼날이 무뎌졌군… 맡겨 보겠나?','불꽃이 살아 있는 한 망치는 멈추지 않지.'],gamble:['한 판 어때? 운은 대담한 자의 편이지.','후후, 오늘 운이 좋아 보이는데?'],guide:['사냥터로 갈 텐가?','오늘은 어디로 가 보겠나?'],stash:[],tomb:['…왕들이 잠든 문이 너를 부른다.'],arch:['마력의 흐름이 바뀌고 있다…']};
  function pickBubble(){var c=[];var sun=!!window.SUNUP;PPL.forEach(function(p){if(!active(p))return;var L=sun&&p.sunTalk?p.sunTalk:p.talk;if(L&&L.length)c.push({w:p,L:L})});NPCS.forEach(function(n){var L=NPCT[n.id];if(L&&L.length)c.push({w:n,L:L})});
   c=c.filter(function(q){var X=sx(q.w.x,q.w.y),Y=sy(q.w.x,q.w.y);return X>40&&X<W-40&&Y>60&&Y<H-40&&hyp(q.w.x-P.x,q.w.y-P.y)<700});if(!c.length)return;var q=c[Math.floor(Math.random()*c.length)];BUB={who:q.w,m:q.L[Math.floor(Math.random()*q.L.length)],t:3.2}}
- function drawBub(){if(BUB.t<=0||!BUB.who)return;var w=BUB.who,X=sx(w.x,w.y),Y=sy(w.x,w.y)-(w.sit?70:w.id&&NPCS.indexOf(w)>=0?({smith:126,gamble:142,guide:124,arch:134,tomb:148,stash:80})[w.id]||136:92)*(w.s||1);var a=Math.min(1,BUB.t*3,(3.2-BUB.t)*6);ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.font=(11.5*FZ)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ function drawBub(){if(BUB.t<=0||!BUB.who)return;var w=BUB.who,X=sx(w.x,w.y),Y=sy(w.x,w.y)-(w.sit?52:w.id&&NPCS.indexOf(w)>=0?({smith:126,gamble:142,guide:124,arch:134,tomb:148,stash:80})[w.id]||136:92)*(w.s||1);var a=Math.min(1,BUB.t*3,(3.2-BUB.t)*6);ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.font=(11.5*FZ)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   var tw=ctx.measureText(BUB.m).width+18,th=21*FZ;ctx.fillStyle='rgba(16,12,9,.9)';ctx.strokeStyle='#6a5a44';ctx.lineWidth=1.2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(X-tw/2,Y-th/2,tw,th,7);else ctx.rect(X-tw/2,Y-th/2,tw,th);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(X-5,Y+th/2-.5);ctx.lineTo(X,Y+th/2+6);ctx.lineTo(X+5,Y+th/2-.5);ctx.closePath();ctx.fill();ctx.fillStyle='#e6d8bc';ctx.fillText(BUB.m,X,Y+.5);ctx.restore()}
  /* ── 갱신 ── */
  var lt0=performance.now();(function tk(){var nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;try{if(P.zone=='town'){
@@ -5710,7 +5717,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   var lk=P2(x,y+hd,H-3);c.fillStyle='#3a3430';c.fillRect(lk[0]-4,lk[1]-2,8,8);c.strokeStyle='#5a524a';c.lineWidth=1.4;c.beginPath();c.arc(lk[0],lk[1]-2,3,Math.PI,0);c.stroke();c.fillStyle='#14100c';c.fillRect(lk[0]-.8,lk[1]+1.5,1.6,3);
   /* 이끼·긁힘 */
   c.fillStyle='rgba(70,90,50,.35)';c.beginPath();c.ellipse(d[0]+8,d[1]-3,8,3,0,0,7);c.fill();c.strokeStyle='rgba(200,180,140,.18)';c.lineWidth=.8;c.beginPath();var s1=P2(x-hw*.3,y+hd,H*.6),s2=P2(x-hw*.05,y+hd,H*.45);c.moveTo(s1[0],s1[1]);c.lineTo(s2[0],s2[1]);c.stroke();
-  if(hv){c.save();c.strokeStyle='rgba(255,217,74,.55)';c.lineWidth=1.5;c.beginPath();c.ellipse(C[0],C[1]+2,46,17,0,0,7);c.stroke();c.restore()}
+  
   var X=sx(n.x,n.y),Y=sy(n.x,n.y);c.font='14px Georgia,serif';c.textAlign='center';c.fillStyle='#f0e0b0';c.fillText('📦 창고',X,Y-60)}
  var _dn=drawNpc;drawNpc=function(n){if(n&&n.id=='stash'&&P.zone=='town'){var hv=false;try{hv=npcAt(mx,my)===n}catch(e){}try{shed(n,hv)}catch(e){}return}return _dn.apply(this,arguments)};
 })();
