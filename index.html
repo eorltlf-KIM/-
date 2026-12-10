@@ -826,7 +826,7 @@ amulet:()=>`<path d="M16 8 q16 24 32 0" fill="none" stroke="#ffd36a" stroke-widt
 boots:()=>`<path d="M20 10 h16 v26 l12 6 q5 2 5 8 h-33 z" fill="#2a1656" stroke="#ffd36a" stroke-width="1.8"/><path d="M14 22 q-6 4-4 10 l10-4z M14 32 q-6 4-3 9 l9-5z" fill="#ffd9fb" opacity=".85"/><path d="M20 50 h33" stroke="#ffd36a" stroke-width="3"/>${IST(28,24,3,'#fff',1.5)}${IST(44,44,2,'#ffd9fb',2)}`,
 cloak:()=>`<path d="M25 9 h14 l4 6 q9 19 7 40 q-18-7-36 0 q-2-21 7-40z" fill="#1e1046" stroke="#ffd36a" stroke-width="1.8"/><path d="M25 15 q7 5 14 0" fill="none" stroke="#ffd36a" stroke-width="2"/><circle cx="32" cy="17" r="3" fill="#ffe6ff"/>${IST(26,32,2.5,'#fff',1.6)}${IST(38,40,3,'#ffd9fb',2.1)}${IST(30,47,1.8,'#fff',1.3)}${IST(41,27,1.8,'#fff',2.6)}`},
 icSvg=it=>{if(it.rar==4&&ICM[it.slot])return `<svg class="ico mico" viewBox="0 0 64 64">${ICR}${ICM[it.slot]()}</svg>`;const c=Object.assign({},ICS,{gem:ICG[it.rar]||ICS.gem});const bn=typeof ibnOf=='function'&&ibnOf(it);if(bn)return `<svg class=ico viewBox="0 0 64 64">${ibnDeco(it.rar,IBN[bn](c))}</svg>`;if(it.rar>=3)c.metal='#d8c27a';if(it.rar==4){c.cloth='#4a1450';c.wood='#5a2a6a'}return `<svg class=ico viewBox="0 0 64 64">${ICP[it.slot](c)}</svg>`},
-ic=it=>it.scr?(it.ty=='sheet'?'✦':it.ty=='mbox'?mboxSvg():it.ty=='tbox'?tboxSvg():it.ty=='light'&&window.lightSvg?lightSvg():'📜'):ICP[it.slot]?icSvg(it):'📿',price=it=>Math.round((5+it.il*3)*(1+it.rar*1.5));
+ic=it=>it.scr?(it.ty=='sheet'?'✦':it.ty=='mbox'?mboxSvg():it.ty=='tbox'?tboxSvg():it.ty=='light'&&window.lightSvg?lightSvg():/^eb_/.test(it.ty)&&window.ebSvg?ebSvg(it.ty):'📜'):ICP[it.slot]?icSvg(it):'📿',price=it=>Math.round((5+it.il*3)*(1+it.rar*1.5));
 const _p=p=>p.map(v=>v.toFixed(1)).join(',');
 function star(cx,cy,n,ro,ri){const p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2?ri:ro;p.push(_p([cx+Math.cos(a)*r,cy+Math.sin(a)*r]))}return p.join(' ')}
 function arw(x1,y1,x2,y2,col,w){const a=Math.atan2(y2-y1,x2-x1),L=8,h=d=>_p([x2-Math.cos(a+d)*L,y2-Math.sin(a+d)*L]);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w||2.5}" stroke-linecap="round"/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${col}"/>`}
@@ -973,7 +973,7 @@ function it_(e){const c=e.target.closest('.cell');if(!c)return null;return c.dat
 $('inv').addEventListener('mouseover',e=>{if(IS_TOUCH)return;const it=it_(e),t=$('tip');if(!it){t.style.display='none';return}t.innerHTML=tipHTML(it);t.style.display='block'});
 $('inv').addEventListener('mousemove',e=>{if(IS_TOUCH)return;const t=$('tip');t.style.left=Math.min(innerWidth-250,e.clientX+14)+'px';t.style.top=Math.min(innerHeight-160,e.clientY+14)+'px'});
 $('inv').addEventListener('mouseleave',()=>$('tip').style.display='none');
-$('inv').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&c.dataset.s=='eq'){const sl=c.dataset.i,it=P.eq[sl];if(it)tapAct('u'+sl,tipHTML(it),()=>unequip(sl));return}if(!c||c.dataset.s!='inv')return;const i=+c.dataset.i,it=P.inv[i];if(!it)return;tapAct('e'+i,tipHTML(it),()=>{if(it.scr)return it.ty=='sheet'?openSheetTab():it.ty=='mbox'?openMBox():it.ty=='tbox'?openTBox():it.ty=='light'&&window.lightUse?lightUse():recall();const old=P.eq[it.slot];P.eq[it.slot]=it;if(old)P.inv[i]=old;else P.inv.splice(i,1);recalc();buildBar();renderInv();toast(it.name+' 장착',RAR[it.rar].c)})});
+$('inv').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&c.dataset.s=='eq'){const sl=c.dataset.i,it=P.eq[sl];if(it)tapAct('u'+sl,tipHTML(it),()=>unequip(sl));return}if(!c||c.dataset.s!='inv')return;const i=+c.dataset.i,it=P.inv[i];if(!it)return;tapAct('e'+i,tipHTML(it),()=>{if(it.scr)return it.ty=='sheet'?openSheetTab():it.ty=='mbox'?openMBox():it.ty=='tbox'?openTBox():it.ty=='light'&&window.lightUse?lightUse():/^eb_/.test(it.ty)&&window.ebUse?ebUse(it):recall();const old=P.eq[it.slot];P.eq[it.slot]=it;if(old)P.inv[i]=old;else P.inv.splice(i,1);recalc();buildBar();renderInv();toast(it.name+' 장착',RAR[it.rar].c)})});
 $('inv').addEventListener('contextmenu',e=>e.preventDefault());
 (function(){let dg=null,swallow=false,gh=null;const inv=$('inv');
 function cl(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('#inv .cell'):null}
@@ -1678,7 +1678,7 @@ if(P.slot>=NS()&&P.slot!=5&&P.slot!=6&&P.slot!=7)P.slot=0;P.cd=[0,0,0,0,0,0,0,0]
 function eNode(id){return TREE.sp.nodes.find(function(n){return n.id==id})}
 function eCur(){if(P.esk&&sk(P.esk))return P.esk;var f=TREE.sp.nodes.find(function(n){return sk(n.id)});P.esk=f?f.id:null;return P.esk}
 function eEquip(id){if(!sk(id))return;P.esk=id;sfx('skEq');toast('✦ '+eNode(id).n+' — Space에 장착','#c8f');renderTree();eHud(1)}
-function useE(){if(P.dead)return;if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');var id=eCur();if(!id)return toast('스킬 트리(T) › 특수마법에서 배우세요 (Lv.5부터)','#fc6');
+function useE(){if(P.dead)return;if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');var id=eCur();if(!id)return toast('아직 배운 특수마법이 없어요 — 정예·보스가 드물게 떨어뜨리는 마법책으로 배워요','#fc6');
  var n=eNode(id),r=sk(id);if(P.ecd>0||P.dash)return;var c=mpC(n);if(P.mp<c)return mpSay();P.mp-=c;P.ecd=P.ecdM=cdOf(n);SK[id](r);sfx('sk_'+id)}
 SK.e1=function(r){P.shT=P.shM=2.5+.25*(r-1);P.shR=.5+.025*(r-1);
  P.shBm=1+.25*(r-1);ring(P.x,P.y,60,'#bfe6ff');
@@ -3502,7 +3502,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
  inv.addEventListener('dblclick',function(e){if(IS_TOUCH)return;var c=e.target.closest&&e.target.closest('.cell');if(!c)return;
   if(c.dataset.s=='eq'){var sl=c.dataset.i;if(P.eq[sl])unequip(sl);return}
   if(c.dataset.s!='inv')return;var i=+c.dataset.i,it=P.inv[i];if(!it)return;
-  if(it.scr){it.ty=='sheet'?openSheetTab():it.ty=='mbox'?openMBox():it.ty=='tbox'?openTBox():it.ty=='light'&&window.lightUse?lightUse():recall();return}
+  if(it.scr){it.ty=='sheet'?openSheetTab():it.ty=='mbox'?openMBox():it.ty=='tbox'?openTBox():it.ty=='light'&&window.lightUse?lightUse():/^eb_/.test(it.ty)&&window.ebUse?ebUse(it):recall();return}
   var old=P.eq[it.slot];P.eq[it.slot]=it;if(old)P.inv[i]=old;else P.inv.splice(i,1);recalc();buildBar();renderInv();$('tip').style.display='none';toast(it.name+' 장착',RAR[it.rar].c);try{saveGame()}catch(_){}});
 })();
 
@@ -3820,9 +3820,9 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
   return '<button '+attr+' class="sbt'+(cur?' cur':'')+(n&&!cur?' occ':'')+'"><span class="sl">'+lab+'</span>'+body+'</button>'}
  function open(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n)return;var r=sk(n.id),idx=tIdx(c,i);
   var info=n.act?((n.act=='E'?'특수마법 · 마나 소모 없음':'액티브 · MP '+mpC(n))+' · 쿨 '+(+cdOf(n).toFixed(2))+'초'):'패시브';
-  var h='<div class="hd"><div>'+skIcon(n.id,c,40)+'</div><div><b>'+n.n+'</b><small>'+r+' / '+n.max+'단계 · '+info+'</small></div><span class="x">✕</span></div>';
-  h+='<div class="ds">'+n.d(Math.max(r,1))+'</div>';
-  if(!r)h+='<div class="ms">아직 배우지 않은 스킬이에요. + 버튼으로 배울 수 있어요.</div>';
+  var h='<div class="hd"><div>'+skIcon(n.id,c,40)+'</div><div><b>'+n.n+'</b><small>'+(c=='sp'?(r?'✓ 습득':'📕 미습득'):r+' / '+n.max+'단계')+' · '+info+'</small></div><span class="x">✕</span></div>';
+  h+='<div class="ds">'+n.d(c=='sp'?(n.max||5):Math.max(r,1))+'</div>';
+  if(!r)h+='<div class="ms">'+(c=='sp'?'정예·보스가 아주 드물게 떨어뜨리는 「마법책: '+n.n+'」을 읽으면 배워요.':'아직 배우지 않은 스킬이에요. + 버튼으로 배울 수 있어요.')+'</div>';
   else if(n.act=='E'){var on=P.esk==n.id;h+='<div class="rw"><button data-e="1" class="'+(on?'cur':'')+'">'+(on?'✓ 특수마법 칸에 장착됨':'특수마법 칸에 넣기')+'</button></div>'}
   else if(n.act&&idx!=null){h+='<div class="lb">스킬칸에 넣기 · 지금 들어 있는 스킬</div><div class="rw">'+sb('m',P.slot,'큰 칸',idx);for(var k=0;k<3;k++)h+=sb('k'+k,P.hk[k],(k+1)+'번',idx);h+='</div>'}
   box.innerHTML=h;box.classList.add('on');box._c=c;box._i=i;
@@ -3843,10 +3843,10 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
  function act(c){var s=c.dataset.s,m=window.npcInvMode?npcInvMode():null,it=item(c);
   if(c.closest('#npc')){return s=='shop'||s=='gb'?'구매':s=='st'?'가방으로':s=='bb'?'되사기':'선택'}
   if(m=='stash')return s=='inv'?'창고에 넣기':'해제';
-  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox|light)$/.test(it.ty)?'판매 불가':'판매'):'해제';
+  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox|light|eb_\w+)$/.test(it.ty)?'판매 불가':'판매'):'해제';
   if(m=='forge')return '선택';
   if(s=='eq')return '해제';
-  if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':it.ty=='light'?'등불 보기':'사용';
+  if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':it.ty=='light'?'등불 보기':/^eb_/.test(it.ty)?'배우기':'사용';
   return '착용'}
  function clear(){document.querySelectorAll('.cell.msel').forEach(function(e){e.classList.remove('msel')});sel=null}
  function mark(){if(!sel)return;var c=document.querySelector('.cell[data-s="'+sel.s+'"][data-i="'+sel.i+'"]');document.querySelectorAll('.cell.msel').forEach(function(e){if(e!==c)e.classList.remove('msel')});if(!c||!item(c)&&!c.closest('#npc')){if(!c)return;}if(c&&!c.classList.contains('msel')){c.dataset.act=act(c);c.classList.add('msel')}}
@@ -4352,10 +4352,10 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  function act(c){var s=c.dataset.s,m=window.npcInvMode?npcInvMode():null,it=item(c);
   if(c.closest('#npc')){return s=='shop'||s=='gb'||s=='pot'?'구매':s=='st'?'가방으로':s=='bb'?'되사기':'선택'}
   if(m=='stash')return s=='inv'?'창고에 넣기':'해제';
-  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox|light)$/.test(it.ty)?'판매 불가':'판매'):'해제';
+  if(m=='sell')return s=='inv'?(it&&it.scr&&/^(sheet|mbox|tbox|light|eb_\w+)$/.test(it.ty)?'판매 불가':'판매'):'해제';
   if(m=='forge')return '선택';
   if(s=='eq')return '해제';
-  if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':it.ty=='light'?'등불 보기':'사용';
+  if(it&&it.scr)return it.ty=='sheet'?'숙련 열기':(it.ty=='mbox'||it.ty=='tbox')?'열기':it.ty=='light'?'등불 보기':/^eb_/.test(it.ty)?'배우기':'사용';
   return '착용'}
  function clear(){document.querySelectorAll('.cell.msel').forEach(function(e){e.classList.remove('msel')});sel=null}
  function empty(c){return c.closest('#npc')?(!c.children.length&&!c.textContent.trim()):!item(c)}
@@ -5037,6 +5037,45 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   p.appendChild(h);p.appendChild(b);p.appendChild(n)}
  add();setInterval(add,1500);
 })();
+</script><style id="frnote">#tree .frnote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 10px;padding:8px 12px;border:1px solid #3f8a5a;border-radius:8px;background:linear-gradient(90deg,#14301f,#10201a);font:13px/1.45 var(--uif);color:#cfe8d6}#tree .frnote b{color:#7dffa8;font-size:14.5px;font-weight:800;white-space:nowrap}#tree .frnote span{color:#e4f4e8}body.mob #tree .frnote{font-size:12.5px;padding:7px 10px}body.mob #tree .frnote b{font-size:14px}</style><script>
+/* SPBOOK: 특수마법 = 마법책 드랍으로 배움 (한 번 배우면 끝, 최대 단계로 습득) — 정예·보스만 아주 낮은 확률 */
+(function(){
+ var CH_EL=.0015,CH_BOSS=.015;
+ function nodes(){return (TREE.sp&&TREE.sp.nodes)||[]}
+ function isSp(id){return nodes().some(function(n){return n.id==id})}
+ function node(id){return nodes().find(function(n){return n.id==id})}
+ nodes().forEach(function(n){var ty='eb_'+n.id;STK[ty]={name:'마법책: '+n.n,rar:3,il:0,eid:n.id};if(window.NOSELL)NOSELL[ty]='마법책: '+n.n});
+ window.ebSvg=function(ty){var id=ty.slice(3),c=id=='e1'?'#7cc8ff':'#c88cff';
+  return '<svg class=ico viewBox="0 0 64 64"><path d="M12 14 Q12 9 17 9 L50 9 L50 52 L17 52 Q12 52 12 57 Z" fill="#2a1640" stroke="#120a1c" stroke-width="2"/><path d="M12 57 Q12 52 17 52 L50 52 L50 57 Z" fill="#e8dcc0"/><path d="M15 12 L47 12 L47 49 L15 49 Z" fill="#3c1f5c"/><rect x="15" y="12" width="4" height="37" fill="#1e0f30"/><path d="M22 16 L44 16 L44 45 L22 45 Z" fill="none" stroke="#d8b04a" stroke-width="1.6"/><circle cx="33" cy="30.5" r="8.5" fill="'+c+'" opacity=".25"/><path d="M33 21 L35.2 28.3 L42.5 30.5 L35.2 32.7 L33 40 L30.8 32.7 L23.5 30.5 L30.8 28.3 Z" fill="'+c+'" stroke="#fff" stroke-width=".8"/><circle cx="33" cy="30.5" r="2" fill="#fff"/></svg>'};
+ window.ebUse=function(it){var id=it.ty.slice(3),n=node(id);if(!n)return;
+  if(sk(id)){$('tip').style.display='none';return toast('✦ 이미 배운 특수마법이에요 ('+n.n+') — 버리려면 바닥에 끌어다 놓으세요','#c8f')}
+  useStk(it.ty);P.sk[id]=n.max||5;if(!P.esk||!sk(P.esk))P.esk=id;
+  try{recalc();buildBar();renderInv();if(!$('tree').classList.contains('hid'))renderTree();eHud(1)}catch(e){}
+  $('tip').style.display='none';ring(P.x,P.y,90,'#c8f');ring(P.x,P.y,140,'#fff');try{sfx('level')}catch(e){}
+  try{if(window.ncard)ncard('📕 특수마법 습득: '+n.n,'Space 키(모바일: 특수마법 버튼)로 사용해요');}catch(e){}
+  toast('📕 특수마법 「'+n.n+'」을(를) 배웠다! — Space로 사용','#e0b0ff');try{saveGame()}catch(e){}};
+ /* 툴팁 */
+ var _t0=tipHTML0;tipHTML0=function(it){if(it&&it.scr&&/^eb_/.test(it.ty)){var id=it.ty.slice(3),n=node(id);if(!n)return _t0(it);var got=sk(id);
+  return '<div class=tn style="color:#e0b0ff">📕 마법책: '+n.n+'</div><div class=ts>특수마법 책 · 읽으면 바로 습득</div><hr class=tl>'+
+   '<div style="color:#e8dcff">'+n.d(n.max||5)+'</div><div style="color:#9cf;font-size:12.5px;margin-top:4px">쿨타임 '+(+cdOf(n).toFixed(1))+'초 · 마나 소모 없음</div>'+
+   (got?'<div style="color:#8fe39a;font-weight:700;margin-top:6px">✓ 이미 배운 특수마법</div>':'<div style="color:#ffd94a;font-weight:700;margin-top:6px">'+(IS_TOUCH?'두 번 눌러':'더블클릭해서')+' 배우기 · 한 번 배우면 영구 습득</div>')+
+   '<div style="color:#f8a08a;font-size:12.5px;margin-top:4px">🚫 판매 불가 · 버리려면 바닥에 끌어다 놓기</div>'}return _t0(it)};
+ /* 스킬 포인트로 올리기·내리기 막기 */
+ var _sp=skPlus;skPlus=function(c,i){if(c=='sp'){var n=TREE.sp.nodes[i];return toast(n&&sk(n.id)?'✦ 이미 배운 특수마법이에요':'📕 특수마법은 정예·보스가 떨어뜨리는 마법책으로만 배울 수 있어요','#c8f')}return _sp.apply(this,arguments)};
+ var _sm=skMinus;skMinus=function(id){if(isSp(id))return;return _sm.apply(this,arguments)};
+ var _rs=resetSkills;resetSkills=function(){var keep={};nodes().forEach(function(n){if(P.sk[n.id]){keep[n.id]=P.sk[n.id];delete P.sk[n.id]}});try{return _rs.apply(this,arguments)}finally{for(var k in keep)P.sk[k]=keep[k];try{recalc();buildBar();renderTree();eHud(1)}catch(e){}}};
+ /* 예전에 포인트로 찍은 특수마법: 포인트 돌려주고 최대 단계로 습득 처리 */
+ function mig(){if(P.spbk)return;var back=0;nodes().forEach(function(n){var r=P.sk[n.id]||0;if(r>0){back+=r*(r+1)/2;P.sk[n.id]=n.max||5}});P.spbk=1;if(back){P.sp=(P.sp||0)+back;try{recalc();buildBar();toast('✦ 특수마법이 마법책 방식으로 바뀌었어요 — 이미 배운 특수마법은 최대 단계로 유지, 쓴 스킬 포인트 '+back+'P 반환','#e0b0ff')}catch(e){}}}
+ if(SKEYS.indexOf('spbk')<0)SKEYS.push('spbk');setTimeout(mig,1500);setInterval(mig,2000);
+ /* 드랍 */
+ function want(){return nodes().filter(function(n){var ty='eb_'+n.id;return !sk(n.id)&&!stkN(ty)&&!loot.some(function(l){return l.k=='i'&&l.it&&l.it.ty==ty})})}
+ var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&!m.gob&&(m.el||m.boss||m.rfg)&&P.zone=='field'&&Math.random()<((m.boss||m.rfg)?CH_BOSS:CH_EL)){var w=want();if(w.length){var n=pick(w),ty='eb_'+n.id;
+   loot.push({k:'i',x:m.x+R(-20,20),y:m.y+R(-20,20),it:Object.assign({scr:1,ty:ty,n:1,slot:'scr'},STK[ty]),t:0});txt(m.x,m.y-70,'📕 특수마법 책!','#e0b0ff');ring(m.x,m.y,80,'#c8f');try{sfx('legend')}catch(e){}toast('📕 특수마법 책이 떨어졌다! — '+n.n,'#e0b0ff')}}}catch(e){}return r};
+ /* 스킬 창 특수마법 탭 표시 */
+ var _rt=renderTree;renderTree=function(){var r=_rt.apply(this,arguments);try{var t=$('tree');if(treeTab=='sp'){var cols=t.querySelector('.cols');if(cols&&!t.querySelector('.spnote')){var d=document.createElement('div');d.className='frnote spnote';d.innerHTML='<b>📕 마법책으로 습득</b><span>특수마법은 <em>정예·보스</em>가 아주 드물게 떨어뜨리는 마법책을 읽으면 배워요. 한 번 배우면 끝 — 스킬 포인트가 필요 없고 처음부터 최대 위력이에요.</span>';cols.parentNode.insertBefore(d,cols)}}
+   t.querySelectorAll('.node[data-c="sp"]').forEach(function(el){var n=TREE.sp.nodes[+el.dataset.i];if(!n)return;var got=sk(n.id),rk=el.querySelector('.rk');if(rk)rk.innerHTML=got?'<span class="spg ok">✓ 습득</span>':'<span class="spg no">📕 미습득</span>';var em=el.querySelector('em');if(em)em.textContent=got?'배운 특수마법 · 끌어서 Space 칸에 장착':'정예·보스가 떨어뜨리는 「마법책: '+n.n+'」을 읽으면 배워요';el.classList.toggle('spl',!got)})}catch(e){}return r};
+ var st=document.createElement('style');st.textContent='#tree .spg{display:inline-block;padding:2px 9px;border-radius:10px;font:700 12.5px/1.5 var(--uif);white-space:nowrap}#tree .spg.ok{background:#173a22;border:1px solid #3f8a5a;color:#8fe39a}#tree .spg.no{background:#2a1838;border:1px solid #6a4a8a;color:#d8b8f0}#tree .spnote{border-color:#7a5aa8!important;background:linear-gradient(90deg,#24163a,#181022)!important}#tree .spnote b{color:#e0b0ff!important}#tree .spnote em{font-style:normal;color:#ffd94a;font-weight:700}#tree .node[data-c="sp"] em{color:#c8b0e0!important}';document.head.appendChild(st);
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -5226,7 +5265,7 @@ var FB_DOMAIN='darkhunter.game';
   b.onclick=function(){if(mode=='guest'){sessionStorage.removeItem('dh_mode');location.reload();return}try{saveGame()}catch(e){}push(1);setTimeout(function(){(auth?auth.signOut():Promise.resolve()).then(function(){sessionStorage.removeItem('dh_uid');localStorage.removeItem(SAVEK);location.reload()})},600)};document.body.appendChild(b)}
 })();
 
-</script><style id="frnote">#tree .frnote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 10px;padding:8px 12px;border:1px solid #3f8a5a;border-radius:8px;background:linear-gradient(90deg,#14301f,#10201a);font:13px/1.45 var(--uif);color:#cfe8d6}#tree .frnote b{color:#7dffa8;font-size:14.5px;font-weight:800;white-space:nowrap}#tree .frnote span{color:#e4f4e8}body.mob #tree .frnote{font-size:12.5px;padding:7px 10px}body.mob #tree .frnote b{font-size:14px}</style><style id="mwin">
+</script><style id="mwin">
 /* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
 @media (max-width:640px) and (min-height:481px){
 html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
