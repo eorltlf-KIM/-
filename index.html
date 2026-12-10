@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796912655";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796912859";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -5859,6 +5859,21 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
   var hs=p.querySelectorAll('h5'),tst=null;for(var i=0;i<hs.length;i++)if(hs[i].textContent.indexOf('🧪')>=0)tst=hs[i];
   if(tst)p.insertBefore(b,tst);else p.appendChild(b)}
  add();setInterval(add,1500);
+})();
+</script><script>
+/* SBDARK: 삼성 인터넷 다크모드가 SVG 아이콘 색을 뒤집는 문제 — 아이콘을 같은 모양의 캔버스 그림으로 바꿔 끼움(캔버스는 뒤집지 않음) */
+(function(){
+ var on=/SamsungBrowser/i.test(navigator.userAgent)||/[?&]sbtest/.test(location.search);if(!on)return;
+ var C={},DPR=Math.min(3,window.devicePixelRatio||1);
+ function img(src,cb){var e=C[src];if(e){if(e.ok)cb(e.im);else e.q.push(cb);return}e=C[src]={ok:0,q:[cb],im:new Image()};e.im.onload=function(){e.ok=1;e.q.forEach(function(f){try{f(e.im)}catch(_){}});e.q=[]};e.im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}
+ function conv(sv){if(!sv.parentNode||sv.__sb)return;sv.__sb=1;var w=+sv.getAttribute('width')||sv.getBoundingClientRect().width||32,h=+sv.getAttribute('height')||w;
+  var src=sv.outerHTML;if(src.indexOf('xmlns=')<0)src=src.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  var cv=document.createElement('canvas');cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.width=w+'px';cv.style.height=h+'px';cv.className=(sv.getAttribute('class')||'')+' sbico';var st=sv.getAttribute('style');if(st)cv.style.cssText+=';'+st;cv.style.width=w+'px';cv.style.height=h+'px';
+  img(src,function(im){try{cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);if(sv.parentNode)sv.parentNode.replaceChild(cv,sv)}catch(_){}})}
+ function scan(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('svg.ico'))conv(n);else if(n.querySelectorAll)n.querySelectorAll('svg.ico').forEach(conv)}
+ function go(){scan(document.body);new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++)scan(a[j])}}).observe(document.body,{childList:true,subtree:true})}
+ var st=document.createElement('style');st.textContent='canvas.sbico{position:static;inset:auto;display:inline-block;vertical-align:middle;cursor:inherit}';document.head.appendChild(st);
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
