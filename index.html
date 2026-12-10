@@ -464,7 +464,8 @@ m1(r){const a=curA();P.face=a;P.spin=.3;P.sh=new Set();P.sm=(2+(r-1)*.5)*1.15;P.
 m2(r){const[x,y]=toward(450);zones.push({x,y,r:Math.round(60*Math.sqrt(r)),t:3,tk:0,m:(2+(r-1)*.5)*1.15*.7*.5*.75*.7,d:3})},
 m5(r){const[x,y]=toward(800),rd=170+(r-1)*15,m=5+(r-1);mets.push({x,y,t:0,dur:1.2,m,rd});ring(x,y,50,'#ff8a2a');const n=r-1,a0=R(0,6.283);for(let i=0;i<n;i++){const a=a0+i/n*6.283,d=rd*R(.9,1.3),ex=x+Math.cos(a)*d,ey=y+Math.sin(a)*d;mets.push({x:ex,y:ey,t:0,dur:.7,delay:1.2+i*.35,m:m*.3,rd:Math.round(rd*.55),ex:1})}},
 m3(r){let[x,y]=toward(600+50*r);const m=.6+(r-1)*.15,rd=140+(r-1)*15;if(D&&!walk(x,y,12)){const dx=x-P.x,dy=y-P.y,L=hyp(dx,dy)||1;let f=false;for(let d=L;d>=0;d-=12){const cx=P.x+dx/L*d,cy=P.y+dy/L*d;if(walk(cx,cy,12)){x=cx;y=cy;f=true;break}}if(!f){x=P.x;y=P.y}}dash(x,y,.14,()=>{nova(90,1.5,40)});P.dash.th=1}};
-function mpC(n){if(n&&n.act=='E')return 0;/* 특수마법은 마나 소모 없음 */return Math.round(n.mp*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
+function mpMul(id){const r=Math.max(1,(P.sk&&P.sk[id])||1);return (1+(r-1)*.25)*(1+(P.lvl-1)*.01)}/* 2026-12-10: 스킬 단계마다 +25%, 레벨마다 +1% */
+function mpC(n){if(n&&n.act=='E')return 0;/* 특수마법은 마나 소모 없음 */return Math.round(n.mp*mpMul(n.id)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
 function useSkill(i){if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');const n=SN(i),r=sk(n.id);if(!r)return toast('스킬 트리(T)에서 습득하세요','#fc6');if(P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();P.mp-=mpC(n);P.cd[i]=cdOf(n);SK[n.id](r)}
 function leftSkill(){const i=P.slot,n=SN(i);if(!n||!sk(n.id)||P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();useSkill(i)}
 function basic(){if(P.zone=='town'||P.atkcd>0||P.dash)return;P.atkcd=1/(WT[S.wt].spd*(1+S.aspd/100));
@@ -2865,7 +2866,7 @@ function arriveFx(){var hit=0,L=1.15;window.__hidePl=1;setTimeout(function(){win
   fx.push(b.f);P.beam=b;try{sfx('eqW')}catch(_){}};
  var _st=stUpd;stUpd=function(dt){_st.apply(this,arguments);var b=P.beam;if(!b)return;
   if(P.dead||P.zone=='town'||!held(b)||!sk('m7')){stop();return}
-  var cost=12*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100)*dt;if(P.mp<cost){stop();mpSay();return}P.mp-=cost;
+  var cost=12*mpMul('m7')*(1-Math.min(40,(S&&S.mpc)||0)/100)*dt;if(P.mp<cost){stop();mpSay();return}P.mp-=cost;
   b.t+=dt;var ta=aim(),da=Math.atan2(Math.sin(ta-b.a),Math.cos(ta-b.a));b.a+=da*Math.min(1,dt*14);P.face=b.a;b.f.x=P.x;b.f.y=P.y;
   (function(){var cx=Math.cos(b.a),cy=Math.sin(b.a),L=420;for(var d=10;d<=420;d+=6){if(!walk(P.x+cx*d,P.y+cy*d)){L=Math.max(10,d-4);break}}b.L=L})();
   b.tk-=dt;if(b.tk<=0){b.tk=.2;var cx=Math.cos(b.a),cy=Math.sin(b.a),mu=.45+(b.r-1)*.1,hits=[],e0=null,bu=1e9,gF=rG('m7','focus'),gR=rG('m7','refract');
@@ -4328,7 +4329,7 @@ body.mob #rtab>div[style*='display:flex']{flex-wrap:wrap!important;gap:6px!impor
 <script>
 /* SKSTAT: 스킬 MP·쿨타임 크게 (툴팁 + 스킬 트리 줄) */
 (function(){
- function info(n){var mp=mpC(n),cd=cdOf(n),mpt,cdt;if(n.act=='E')mpt='없음';else if(n.id=='m7'){mpt='초당 '+Math.round(12*(1+(P.lvl-1)*.006)*(1-Math.min(40,(S&&S.mpc)||0)/100));}else mpt=String(mp);cdt=cd<=0?'없음':(cd<1?cd.toFixed(1):(+cd.toFixed(1)))+'초';if(n.id=='m6')cdt=cd.toFixed(1)+'초 · 누르고 있기';if(n.id=='m7')cdt='유지형';return{mp:mpt,cd:cdt}}
+ function info(n){var mp=mpC(n),cd=cdOf(n),mpt,cdt;if(n.act=='E')mpt='없음';else if(n.id=='m7'){mpt='초당 '+Math.round(12*mpMul('m7')*(1-Math.min(40,(S&&S.mpc)||0)/100));}else mpt=String(mp);cdt=cd<=0?'없음':(cd<1?cd.toFixed(1):(+cd.toFixed(1)))+'초';if(n.id=='m6')cdt=cd.toFixed(1)+'초 · 누르고 있기';if(n.id=='m7')cdt='유지형';return{mp:mpt,cd:cdt}}
  window.skStatBox=function(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n||!n.act)return '';var o=info(n),ty=n.act=='E'?'특수마법 · Space · 마나 소모 없음':'액티브 · 끌어서 장착';
   return '<div class="sksb"><div class="mp"><small>마나 소모</small><b>💧 '+o.mp+'</b></div><div class="cd"><small>쿨타임</small><b>⏱ '+o.cd+'</b></div></div><div class="skty">'+ty+'</div>'};
  var _rt=renderTree;renderTree=function(){_rt.apply(this,arguments);var t=$('tree');if(!t)return;t.querySelectorAll('.node[data-c]').forEach(function(nd){var n=TREE[nd.dataset.c]&&TREE[nd.dataset.c].nodes[+nd.dataset.i];if(!n||!n.act)return;var nt=nd.querySelector('.nt');if(!nt||nt.querySelector('.skst'))return;var o=info(n),b=nt.querySelector('b');var e=document.createElement('span');e.className='skst';e.innerHTML='<i class="m">💧'+o.mp+'</i><i class="c">⏱'+o.cd.replace(' · 누르고 있기','')+'</i>';if(b)b.insertAdjacentElement('afterend',e);else nt.appendChild(e)})};
