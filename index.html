@@ -4830,7 +4830,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
   manaShell:{s:'armor',n:'마나 갑주',ic:'💠',d:'받는 피해의 30%를 생명력 대신 마나로 받습니다'},
   frostArmor:{s:'armor',n:'서리의 보복',ic:'❄️',d:'피격 시 20% 확률로 주변(120)에 냉기 폭발 — 피해 150% + 2초 둔화 (1.5초에 한 번)'},
   novaKill:{s:'amulet',n:'죽음의 메아리',ic:'💥',d:'적 처치 시 25% 확률로 그 자리가 폭발 (범위 110, 피해 130%)'},
-  spellEcho:{s:'amulet',n:'주문 메아리',ic:'🌀',d:'스킬 사용 시 20% 확률로 쿨타임이 즉시 초기화됩니다'},
+  spellEcho:{s:'amulet',n:'주문 메아리',ic:'🌀',d:'스킬 사용 시 10% 확률로 쿨타임이 즉시 초기화됩니다'},
   frostTouch:{s:'ring',n:'얼음 손길',ic:'🧊',d:'공격이 20% 확률로 적을 1초간 얼립니다 (보스 제외)'},
   execute:{s:'ring',n:'처형자의 인장',ic:'🪓',d:'체력이 12% 이하로 떨어진 적을 즉시 처형합니다 (보스 제외)'},
   fireWalk:{s:'boots',n:'불꽃 발자국',ic:'🔥',d:'걸어간 자리에 2초간 불길이 남아 적을 태웁니다 (0.5초마다 피해 35%)'},
@@ -4856,7 +4856,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
  }catch(e){}finally{G--}return r};
  var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt){if(!G&&has('novaKill')&&Math.random()<.25)boom(m.x,m.y,110,1.3,'#ff9a5a');if(has('hasteKill')){var on=P.hkT>0;P.hkT=3;if(!on)recalc()}}}catch(e){}return r};
  var _rc=recalc;recalc=function(){var r=_rc.apply(this,arguments);try{if(P.hkT>0&&has('hasteKill')){S.aspd+=30;S.ms+=15}}catch(e){}return r};
- var _us=useSkill;useSkill=function(i){var c0=P.cd[i];var r=_us.apply(this,arguments);try{if(P.cd[i]>0&&P.cd[i]!==c0&&has('spellEcho')&&Math.random()<.2){P.cd[i]=0;txt(P.x,P.y-60,'🌀 주문 메아리!','#c9a0ff');ring(P.x,P.y,50,'#c9a0ff')}}catch(e){}return r};
+ var _us=useSkill;useSkill=function(i){var c0=P.cd[i];var r=_us.apply(this,arguments);try{if(P.cd[i]>0&&P.cd[i]!==c0&&has('spellEcho')&&Math.random()<.1){P.cd[i]=0;txt(P.x,P.y-60,'🌀 주문 메아리!','#c9a0ff');ring(P.x,P.y,50,'#c9a0ff')}}catch(e){}return r};
  var _h=hurt;var fcd=0;hurt=function(d,ml){if(P.inv_t>0||P.dead)return _h.apply(this,arguments);if(has('manaShell')&&d>0){var ab=Math.min(P.mp,d*.3);P.mp-=ab;d-=ab}var h0=P.hp;var r=_h.call(this,d,ml);try{if(P.hp<h0&&has('frostArmor')&&tt-fcd>1.5&&Math.random()<.2){fcd=tt;boom(P.x,P.y,120,1.5,'#9fe8ff');mon.forEach(function(e){if(!e.dead&&hyp(e.x-P.x,e.y-P.y)<120+e.r)e.sl=2})}}catch(e){}return r};
  var lcd=-999;var _die=die;die=function(){if(has('lastStand')&&tt-lcd>90&&!P.dead){lcd=tt;P.hp=Math.round(S.hp*.3);P.inv_t=3;txt(P.x,P.y-70,'🕯️ 불멸!','#ffe08a',1);ring(P.x,P.y,90,'#ffe08a');try{sfx('fbig')}catch(e){}return}return _die.apply(this,arguments)};
  if(typeof SK!='undefined'&&SK.m3){var _m3=SK.m3;SK.m3=function(r){var x0=P.x,y0=P.y,res=_m3.apply(this,arguments);if(has('blinkBoom')){boom(x0,y0,120,2,'#b07aff');if(P.dash){var cb=P.dash.cb;P.dash.cb=function(){cb&&cb();try{boom(P.x,P.y,120,2,'#b07aff')}catch(e){}}}else boom(P.x,P.y,120,2,'#b07aff')}return res}}
