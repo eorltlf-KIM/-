@@ -3801,7 +3801,7 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
 #msk .x{margin-left:auto;font-size:22px;color:#9a8a70;padding:0 4px;cursor:pointer}
 #msk .ds{font-size:13px;line-height:1.55;margin:8px 0 6px;color:#f0e0b8}#msk .ms{font-size:11.5px;color:#d9a85a;margin-bottom:8px}
 #msk .rw{display:flex;gap:6px;flex-wrap:wrap}#msk .rw button{flex:1;min-width:60px;height:40px;border-radius:8px;border:1px solid #8a6a2a;background:#2a1e12;color:#ffd94a;font:bold 13px inherit}
-#msk .rw button.cur{background:#4a3a18;border-color:#ffd94a}#msk .lb{font-size:11px;color:#9a8a70;margin:2px 0 5px}
+#msk .rw button.cur{background:#4a3a18;border-color:#ffd94a}#msk .rw button.sbt{height:auto;min-height:84px;padding:5px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--uif)}#msk .sbt .sl{font-size:12.5px;font-weight:800;color:#ffd94a}#msk .sbt .si{width:30px;height:30px;display:flex;align-items:center;justify-content:center}#msk .sbt .si svg{width:28px;height:28px}#msk .sbt .si.off{filter:grayscale(1) brightness(.55)}#msk .sbt .si.emp{border:1.5px dashed #6a5a40;border-radius:6px;color:#8a7a60;font-size:16px}#msk .sbt .sn{font-size:11.5px;font-weight:700;color:#f0e0c0;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#msk .sbt .sn.em{color:#8a7a60;font-weight:500}#msk .sbt .sn.ok{color:#7dff9a}#msk .sbt .sw{font-size:10.5px;color:#ff9a6a;font-weight:700}#msk .rw button.sbt.cur{background:#16301a;border-color:#5ae07a;box-shadow:0 0 10px #5ae07a55}#msk .rw button.sbt.occ{background:#2a1a10}#msk .lb{font-size:11px;color:#9a8a70;margin:2px 0 5px}
 </style>
 <script>
 /* MSKILL: 모바일 스킬 트리 — 누르면 설명 + 스킬칸에 넣기 */
@@ -3809,13 +3809,18 @@ body.mob.npco #inv .ft{margin-top:4px!important;font-size:11px!important}
  var box=document.createElement('div');box.id='msk';document.body.appendChild(box);
  function tIdx(c,i){if(c==S.wt&&i<3)return i;if(c==S.wt&&i==3)return 5;if(c==S.wt&&i==4)return 6;if(c==S.wt&&i==5)return 7;if(c=='j')return 3+i;return null}
  function close(){box.classList.remove('on')}
+ function sb(key,si,lab,idx){var attr=key=='m'?'data-m="1"':'data-k="'+key.slice(1)+'"',cur=si===idx,n=null;try{if(si!=null)n=SN(si)}catch(e){}
+  var body;if(cur)body='<span class="si">'+skIcon(n.id,si>=3&&si!=5&&si!=6&&si!=7?'j':S.wt,26)+'</span><span class="sn ok">✓ 장착됨</span>';
+  else if(n){var r=sk(n.id);body='<span class="si'+(r?'':' off')+'">'+skIcon(n.id,si>=3&&si!=5&&si!=6&&si!=7?'j':S.wt,26)+'</span><span class="sn">'+n.n+'</span><span class="sw">'+(r?'↻ 교체':'미습득 · 교체')+'</span>'}
+  else body='<span class="si emp">＋</span><span class="sn em">비어 있음</span>';
+  return '<button '+attr+' class="sbt'+(cur?' cur':'')+(n&&!cur?' occ':'')+'"><span class="sl">'+lab+'</span>'+body+'</button>'}
  function open(c,i){var n=TREE[c]&&TREE[c].nodes[i];if(!n)return;var r=sk(n.id),idx=tIdx(c,i);
   var info=n.act?((n.act=='E'?'특수마법 · 마나 소모 없음':'액티브 · MP '+mpC(n))+' · 쿨 '+(+cdOf(n).toFixed(2))+'초'):'패시브';
   var h='<div class="hd"><div>'+skIcon(n.id,c,40)+'</div><div><b>'+n.n+'</b><small>'+r+' / '+n.max+'단계 · '+info+'</small></div><span class="x">✕</span></div>';
   h+='<div class="ds">'+n.d(Math.max(r,1))+'</div>';
   if(!r)h+='<div class="ms">아직 배우지 않은 스킬이에요. + 버튼으로 배울 수 있어요.</div>';
   else if(n.act=='E'){var on=P.esk==n.id;h+='<div class="rw"><button data-e="1" class="'+(on?'cur':'')+'">'+(on?'✓ 특수마법 칸에 장착됨':'특수마법 칸에 넣기')+'</button></div>'}
-  else if(n.act&&idx!=null){h+='<div class="lb">스킬칸에 넣기</div><div class="rw"><button data-m="1" class="'+(P.slot===idx?'cur':'')+'">큰 칸</button>';for(var k=0;k<3;k++)h+='<button data-k="'+k+'" class="'+(P.hk[k]===idx?'cur':'')+'">'+(k+1)+'번</button>';h+='</div>'}
+  else if(n.act&&idx!=null){h+='<div class="lb">스킬칸에 넣기 · 지금 들어 있는 스킬</div><div class="rw">'+sb('m',P.slot,'큰 칸',idx);for(var k=0;k<3;k++)h+=sb('k'+k,P.hk[k],(k+1)+'번',idx);h+='</div>'}
   box.innerHTML=h;box.classList.add('on');box._c=c;box._i=i;
   box.querySelector('.x').onclick=close;
   box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;var prev=P.hk[k];for(var q=0;q<3;q++)if(P.hk[q]===idx)P.hk[q]=null;P.hk[k]=idx;try{sfx('skEq')}catch(e){}toast(n.n+' → '+(k+1)+'번 칸','#ffd94a');done()}});
