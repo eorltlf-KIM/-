@@ -464,7 +464,7 @@ m1(r){const a=curA();P.face=a;P.spin=.3;P.sh=new Set();P.sm=(2+(r-1)*.5)*1.15;P.
 m2(r){const[x,y]=toward(450);zones.push({x,y,r:Math.round(60*Math.sqrt(r)),t:3,tk:0,m:(2+(r-1)*.5)*1.15*.7*.5*.75*.7,d:3})},
 m5(r){const[x,y]=toward(800),rd=170+(r-1)*15,m=5+(r-1);mets.push({x,y,t:0,dur:1.2,m,rd});ring(x,y,50,'#ff8a2a');const n=r-1,a0=R(0,6.283);for(let i=0;i<n;i++){const a=a0+i/n*6.283,d=rd*R(.9,1.3),ex=x+Math.cos(a)*d,ey=y+Math.sin(a)*d;mets.push({x:ex,y:ey,t:0,dur:.7,delay:1.2+i*.35,m:m*.3,rd:Math.round(rd*.55),ex:1})}},
 m3(r){let[x,y]=toward(600+50*r);const m=.6+(r-1)*.15,rd=140+(r-1)*15;if(D&&!walk(x,y,12)){const dx=x-P.x,dy=y-P.y,L=hyp(dx,dy)||1;let f=false;for(let d=L;d>=0;d-=12){const cx=P.x+dx/L*d,cy=P.y+dy/L*d;if(walk(cx,cy,12)){x=cx;y=cy;f=true;break}}if(!f){x=P.x;y=P.y}}dash(x,y,.14,()=>{nova(90,1.5,40)});P.dash.th=1}};
-function mpMul(id){const r=Math.max(1,(P.sk&&P.sk[id])||1);return (1+(r-1)*.25)*(1+(P.lvl-1)*.01)}/* 2026-12-10: 스킬 단계마다 +25%, 레벨마다 +1% */
+function mpMul(id){const r=Math.max(1,(P.sk&&P.sk[id])||1);return 1+(r-1)*.25}/* 2026-12-10: 스킬 단계마다 +25% (레벨 영향 없음) */
 function mpC(n){if(n&&n.act=='E')return 0;/* 특수마법은 마나 소모 없음 */return Math.round(n.mp*mpMul(n.id)*(1-Math.min(40,(S&&S.mpc)||0)/100))}
 function useSkill(i){if(P.zone=='town')return toast('마을에서는 전투할 수 없습니다','#fc6');const n=SN(i),r=sk(n.id);if(!r)return toast('스킬 트리(T)에서 습득하세요','#fc6');if(P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();P.mp-=mpC(n);P.cd[i]=cdOf(n);SK[n.id](r)}
 function leftSkill(){const i=P.slot,n=SN(i);if(!n||!sk(n.id)||P.cd[i]>0||P.dash)return;if(P.mp<mpC(n))return mpSay();useSkill(i)}
