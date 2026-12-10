@@ -1782,7 +1782,7 @@ function openMBox(){if(MBUSY)return;var idx=P.inv.findIndex(function(i){return i
   var h='<div class="hd"><b>능력치</b><span>Lv.'+P.lvl+' '+jb+'</span></div><div class="tl">'
    +T('공격력','atk',S.wmin+'~'+S.wmax)+T('방어력','def',Math.round(S.def))+T('초당 피해','dps','≈ '+Math.round(n.dps).toLocaleString(),'#ffcf6a')
    +T('생명력','hp',Math.round(S.hp),'#ff8a7a')+T('마나','mp',Math.round(S.mp),'#8cb4ff')+T('치명타','crit',f(n.crit,'%')+' · '+Math.round(n.critd)+'%')+'</div>'
-   +(P.job&&JOBS[P.job]?'<div class="jpas" style="--jc:'+JOBS[P.job].c+'"><div class="jpi">'+JOBS[P.job].e+'</div><div class="jpt"><small>'+JOBS[P.job].n+' 직업 패시브 · 항상 적용</small><b>'+JOBS[P.job].pas.split(' · ').map(function(x){return '<span>'+x+'</span>'}).join('')+'</b></div></div>':'')
+   +(P.job&&JOBS[P.job]?'<div class="jpas" style="--jc:'+JOBS[P.job].c+'">'+JOBS[P.job].e+' <i>직업 패시브</i> <b>'+JOBS[P.job].pas+'</b></div>':'')
    +'<div class="tg" id="chtg">상세 능력치 '+(open?'▲':'▼')+'</div>';
   if(open){var E={dmgp:['공격력 증가','+'+f(n.dmgp,'%'),'%'],aspd:['공격 속도','+'+f(n.aspd,'%'),'%'],cdr:['쿨타임 감소',f(n.cdr,'%'),'%'],mpc:['마나 소모 감소',f(n.mpc,'%'),'%'],dr:['받는 피해 감소',f(n.dr,'%'),'%'],rdr:['원거리 피해 감소',f(n.rdr,'%'),'%'],ls:['생명력 흡수',f(n.ls,'%'),'%'],hpr:['생명력 재생',f(n.hpr,'/초'),''],mpr:['마나 재생',f(n.mpr,'/초'),''],ms:['이동 속도','+'+f(n.ms,'%'),'%'],mf:['아이템 발견','+'+f(n.mf),''],gf:['골드 획득','+'+f(n.gf,'%'),'%'],xp:['경험치 획득','+'+f(n.xp,'%'),'%'],pk:['줍기 범위','+'+f(n.pk,'%'),'%']};
    function RB(k){var e=E[k],z=!n[k];return'<div class="br"><span>'+e[0]+'</span><i'+(cl(k)||(z?' class="z"':''))+'>'+e[1]+dd(k,e[2])+'</i></div>'}
@@ -5195,5 +5195,5 @@ var FB_DOMAIN='darkhunter.game';
 })();
 
 </script>
-<style>.jpas{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:9px 11px;border-radius:9px;border:1.5px solid var(--jc);background:linear-gradient(90deg,color-mix(in srgb,var(--jc) 22%,#120d0a),#120d0a);box-shadow:0 0 12px color-mix(in srgb,var(--jc) 35%,transparent);font-family:var(--uif)}.jpas .jpi{font-size:26px;filter:drop-shadow(0 0 6px var(--jc))}.jpas .jpt{display:flex;flex-direction:column;gap:3px;min-width:0}.jpas small{font-size:11.5px;color:var(--jc);font-weight:700;letter-spacing:.2px}.jpas b{display:flex;flex-wrap:wrap;gap:4px 6px}.jpas b span{font-size:14px;font-weight:800;color:#fff;background:#0008;border:1px solid color-mix(in srgb,var(--jc) 60%,transparent);border-radius:6px;padding:2px 8px}body.mob .jpas b span{font-size:12.5px}</style>
+<style>.jpas{margin:6px 0 0;padding:4px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--jc) 55%,transparent);background:color-mix(in srgb,var(--jc) 10%,#120d0a);font:12px/1.4 var(--uif);color:#c8b898}.jpas i{font-style:normal;color:var(--jc);font-weight:700}.jpas b{color:#fff;font-weight:700}body.mob .jpas{font-size:11px}</style>
 </body></html>
