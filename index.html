@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796916533";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796916660";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -4820,11 +4820,11 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  window.riftBar=function(){return '<i class=sp></i><b style="color:#c9a0ff">🌑 탑 '+RN.f+'층</b>'};
  window.riftHTML=function(){var b=best(),ok=P.lvl>=60,st=Math.max(1,b-1),fee=10000,can=P.gold>=fee;
   var h='<p class="rq">"저 탑이 태양을 가린 뒤로 세상은 어둠에 잠겼지… 끝없이 솟은 탑 꼭대기에 무엇이 있는지 아직 아무도 몰라. 얼마나 높이 오를 수 있겠나?"</p><div class="rbox"><div class="rr"><span>최고 기록</span><b>'+(b?b+'층':'없음')+'</b></div>'+
-   '<div class="rr2"><b style="color:#ff9a8a">탑 안에서는 경험치 −70% · 아이템 드랍률 −70%</b><br>층마다 몬스터 체력·공격 +6% · 시간 제한 없음 · 쓰러지면 도전 끝<br>탑 게이지를 채우면 <b>탑의 수호자</b> 등장 → 처치하면 보상과 다음 층 포탈</div>'+
+   '<div class="rr2"><b style="color:#ff9a8a">탑 안에서는 경험치 −30% · 아이템 드랍률 −30%</b><br>층마다 몬스터 체력·공격 +6% · 시간 제한 없음 · 쓰러지면 도전 끝<br>탑 게이지를 채우면 <b>탑의 수호자</b> 등장 → 처치하면 보상과 다음 층 포탈</div>'+
    '<div class="rr2">보상: 탑의 몬스터가 확률로 <b>탑의 상자</b>를 떨어뜨려요 — <b>높은 층일수록 잘 나와요</b><br>'+(function(){var q=tbR(Math.max(1,b));return '지금 최고 층 기준: 일반 '+q[0]+'% · 정예 '+q[1]+'% · 수호자 '+q[2]+'%'})()+'<br>상자: 골드 주머니 · 숙련 강화석 · 영석조각 · <b>1% 신화 장비</b><br>탑에서 쓰러져도 골드를 잃지 않아요 · 귀환(H)하면 그만두기</div><div class="rr"><span>입장료</span><b style="color:'+(can?'#ffd94a':'#ff7a6a')+'">10,000G</b></div></div>';
   if(!ok)return h+'<div class="rlock">🔒 Lv.60부터 입장할 수 있어요</div>';
   h+='<div class="rbtn"><button onclick="riftStart(1)">🌑 1층부터 시작</button>'+(b>1?'<button onclick="riftStart('+st+')">⏩ '+st+'층부터 시작<small>최고 기록 −1</small></button>':'')+'</div>'+(can?'':'<div class="rlock">💰 골드가 부족해요 (입장료 10,000G)</div>');return h};
- window.riftStart=function(f){if(P.lvl<60)return;if(P.gold<10000){toast('💰 골드가 부족합니다 (입장료 10,000G)','#ff7a6a');return}if(!window.__twOK){confirmBox('<div style="font-size:17px;font-weight:bold;color:#e0c8ff;margin-bottom:8px">🌑 태양을 가리는 탑</div><div style="font-size:13.5px;line-height:1.7">탑 안에서는<br><b style="color:#ff9a8a;font-size:15px">경험치 −70%</b> · <b style="color:#ff9a8a;font-size:15px">아이템 드랍률 −70%</b><br>대신 몬스터가 <b style="color:#c9a0ff">탑의 상자</b>를 떨어뜨려요<br><span style="font-size:12px;color:#b8a888">(높은 층일수록 드랍률 상승)</span><br><div style="margin-top:6px;font-size:14px">입장료 <b style="color:#ffd94a">10,000G</b></div><span style="color:#b8a888;font-size:12px">'+f+'층부터 시작 · 쓰러지면 도전 끝 (골드 손실 없음)</span></div>','입장하기',function(){window.__twOK=1;try{riftStart(f)}finally{window.__twOK=0}});return}P.gold-=10000;txt(P.x,P.y-60,'-10,000G','#ffd94a',1);closeNpc();RN.on=true;RN.f=f-1;P.tomb.runs=(P.tomb.runs||0)+1;next()};
+ window.riftStart=function(f){if(P.lvl<60)return;if(P.gold<10000){toast('💰 골드가 부족합니다 (입장료 10,000G)','#ff7a6a');return}if(!window.__twOK){confirmBox('<div style="font-size:17px;font-weight:bold;color:#e0c8ff;margin-bottom:8px">🌑 태양을 가리는 탑</div><div style="font-size:13.5px;line-height:1.7">탑 안에서는<br><b style="color:#ff9a8a;font-size:15px">경험치 −30%</b> · <b style="color:#ff9a8a;font-size:15px">아이템 드랍률 −30%</b><br>대신 몬스터가 <b style="color:#c9a0ff">탑의 상자</b>를 떨어뜨려요<br><span style="font-size:12px;color:#b8a888">(높은 층일수록 드랍률 상승)</span><br><div style="margin-top:6px;font-size:14px">입장료 <b style="color:#ffd94a">10,000G</b></div><span style="color:#b8a888;font-size:12px">'+f+'층부터 시작 · 쓰러지면 도전 끝 (골드 손실 없음)</span></div>','입장하기',function(){window.__twOK=1;try{riftStart(f)}finally{window.__twOK=0}});return}P.gold-=10000;txt(P.x,P.y-60,'-10,000G','#ffd94a',1);closeNpc();RN.on=true;RN.f=f-1;P.tomb.runs=(P.tomb.runs||0)+1;next()};
  function next(){RN.f++;RN.g=0;RN.guard=null;RN.np=null;P.map=MI;P.fieldPos=null;P.fieldLoot=null;LAY[MI].msg='태양을 가리는 탑 '+RN.f+'층 — 몬스터를 처치해 탑 게이지를 채우면 수호자가 나타납니다';buildDungeon(MI);spawnFloor(RN.f);P.hp=Math.min(S.hp,P.hp+S.hp*.25);P.mp=Math.min(S.mp,P.mp+S.mp*.25)}
  function pool(){var c=[1,2,3,4,5,6,7,8,9,10],mi=c[Math.floor(Math.random()*c.length)],ts=MT.filter(function(t){return (t.mp||0)==mi&&t.mp!=99});return ts.length?ts:MT.filter(function(t){return !t.mp})}
  function spawnFloor(f){mon=[];var ts=pool(),n=Math.min(48,24+f),L=lvl(f),k=mult(f),W=30;for(var i=0;i<n;i++){var x,y,tries=0;do{x=(1.5+Math.random()*(W-3))*TS;y=(1.5+Math.random()*(W-3))*TS;tries++}while((Math.hypot(x-P.x,y-P.y)<520||!walk(x,y,16))&&tries<40);var n0=mon.length;mkMon(ts[Math.floor(Math.random()*ts.length)],L,i%7==0,x,y,false);var m=mon[n0];if(m){m.hp=m.mh=Math.round(m.mh*k);m.dm*=k;m.rf=1}}}
@@ -4884,7 +4884,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
 })();
 </script>
 <script>
-/* TOWER: 마을의 거대한 탑 + 탑 안 경험치/드랍 −70% + 탑 몬스터 상자 드랍(탑 안에서만) */
+/* TOWER: 마을의 거대한 탑 + 탑 안 경험치/드랍 −30% + 탑 몬스터 상자 드랍(탑 안에서만) */
 (function(){
  function drawTower(X,Y,hv,n){var T=tt,H=560,bw=78,tw=30;ctx.save();
   /* 그림자 */
@@ -4919,11 +4919,11 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
  var _na=npcAt;npcAt=function(a,b){if(P.zone=='town'){var n=NPCS.find(function(q){return q.id=='rift'});if(n){var X=sx(n.x,n.y),Y=sy(n.x,n.y);if(Math.abs(a-X)<70&&b>Y-150&&b<Y+16)return n}}return _na.apply(this,arguments)};
  /* 탑 상자 드랍률(%) — 층이 높을수록 상승: 일반·정예·수호자 */
  window.tbR=function(f){f=Math.max(1,f||1);var r=function(v){return Math.round(v*100)/100};return [r(Math.min(3,.4*(1+.1*f))),r(Math.min(25,4*(1+.1*f))),r(Math.min(100,25+3*f))]};
- /* 탑 안 경험치·드랍 −70%, 탑의 상자는 탑 안에서만 */
+ /* 탑 안 경험치·드랍 −30%, 탑의 상자는 탑 안에서만 */
  var _k=kill;kill=function(m){if(!m||m.dead)return _k.apply(this,arguments);var inT=P.map==12&&P.zone=='field',sv=null,n0=loot.length;
-  if(inT&&typeof S!='undefined'&&S){sv=S.xp||0;S.xp=((1+sv/100)*.3-1)*100}
+  if(inT&&typeof S!='undefined'&&S){sv=S.xp||0;S.xp=((1+sv/100)*.7-1)*100}
   var r;try{r=_k.apply(this,arguments)}finally{if(sv!==null)S.xp=sv}
-  if(inT){for(var i=loot.length-1;i>=n0;i--){var l=loot[i];if(!l)continue;if((l.k=='i'&&!(l.it&&l.it.ty=='tbox'))||l.k=='r'){if(Math.random()<.7)loot.splice(i,1)}}
+  if(inT){for(var i=loot.length-1;i>=n0;i--){var l=loot[i];if(!l)continue;if((l.k=='i'&&!(l.it&&l.it.ty=='tbox'))||l.k=='r'){if(Math.random()<.3)loot.splice(i,1)}}
    if(m.rf||m.rfg){var f=(window.RIFT&&RIFT.f)||1,q=tbR(f),ch=(m.rfg?q[2]:m.el?q[1]:q[0])/100;if(Math.random()<ch&&STK.tbox){loot.push({k:'i',x:m.x+R(-20,20),y:m.y+R(-20,20),it:Object.assign({scr:1,ty:'tbox',n:1,slot:'scr'},STK.tbox),t:0});txt(m.x,m.y-56,'📦 탑의 상자!','#c9a0ff')}}}
   return r};
 })();
