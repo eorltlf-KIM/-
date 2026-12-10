@@ -1647,7 +1647,7 @@ renderPet=function(){var g=Math.min(P.gems,5),on=P.sumT>0,pe=P.petEq;
  var h='<h3>🐾 소환 <span class=phq data-tp="help">?</span><span class=x onclick="tog(\'pet\')">✕</span></h3>'+bar+'<div class=pls>';
  PETS.forEach(function(p,i){var sel=pe==p.id,L=sel&&on?(P.pets[p.id]||1):1,col=PT[p.t].c;
   h+='<div class="prw'+(sel?' sel':'')+'" data-tp="'+p.id+'" onclick="petPick('+p.id+')"><img src="'+petIcon(p.id,48)+'"><div class=pif><div><b style="color:'+col+'">'+p.n+'</b> <small>'+PROLE[i]+'</small>'+(sel&&on?' <small style="color:'+GR[P.sumG||0].c+'">· '+GR[P.sumG||0].n+'</small>':'')+'</div><div class=pss>'+p.st.map(function(q){return PSM[q[0]][0]+' +'+petVal(q[1],L)+PSM[q[0]][1]}).join(' · ')+'</div></div>'+(sel&&on?'<b class=pck>소환 중</b>':'')+'</div>'});
- h+='</div><div class=pft>'+(on?'소환수는 영석이 깨어날 때 5종 중 무작위로 나와요':'소환수는 영석조각 5개가 모이면 5종 중 무작위로 소환돼요 · 마우스를 올리면 스킬 정보')+'</div>';
+ h+='</div><div class=pft>'+(on?'소환수는 영석이 깨어날 때 5종 중 무작위로 나와요':'소환수는 영석조각 5개가 모이면 5종 중 무작위로 소환돼요'+(IS_TOUCH?'':' · 마우스를 올리면 스킬 정보'))+'</div>';
  $('pet').innerHTML=h;
  $('pet').querySelectorAll('[data-tp]').forEach(function(el){el.onmouseenter=function(){petTip(el)};el.onmouseleave=function(){var t=$('ptip');if(t)t.style.display='none'}})};
 function petPick(id){return toast('소환수는 무작위로 소환돼요','#9cf');if(P.sumT>0||SM.t>=0){if(P.petEq!=id)toast('소환 중에는 다른 소환수를 선택할 수 없습니다','#fc6');return}P.petEq=P.petEq==id?null:id;recalc();renderPet();sumHud();sfx('ui')}
@@ -3324,7 +3324,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   h+='<h5>룬 주머니 <small>'+S.length+'종 · '+tot+'개 / '+N+'</small></h5><div class="rfb">'+[[0,'전체'],[1,'일반'],[2,'희귀'],[3,'전설']].map(function(q){return '<span class="'+(RF.g==q[0]?'on':'')+'" data-rfg="'+q[0]+'">'+q[1]+'</span>'}).join('')+'<i></i>'+[['st','능력치'],['fx','특수']].map(function(q){return '<span class="'+(RF.k==q[0]?'on':'')+'" data-rfk="'+q[0]+'">'+q[1]+'</span>'}).join('')+'<span data-rfs="1">'+(RF.so=='g'?'↓ 등급순':'가나다순')+'</span></div><div id="rbag">';
   var cells=Math.max(16,Math.ceil((F.length+4)/8)*8);
   for(var i=0;i<cells;i++){var s=F[i];h+=s?'<div class="rc'+(SEL&&SEL.id==s.id&&SEL.g==s.g?' sel':'')+(NEW[s.id+s.g]?' nw':'')+'" data-id="'+s.id+'" data-g="'+s.g+'" style="border-color:'+RGC[s.g]+'99;box-shadow:0 0 6px '+RGC[s.g]+'33">'+runeSvg(s.id,s.g)+(s.n>1?'<b>×'+s.n+'</b>':'')+'<em>'+RBY[s.id].n.replace(' 룬','').replace(/의$/,'')+'</em></div>':'<div class="rc emp"></div>'}
-  h+='</div><div class="rhint"><b>더블클릭</b> 장착 · <b>우클릭</b> 합성 칸에 넣기 · <b>Shift+클릭</b> 같은 룬 모두 넣기</div>';
+  h+='</div><div class="rhint">'+(IS_TOUCH?'룬을 <b>한 번</b> 눌러 정보 보기 · <b>한 번 더</b> 누르면 장착·합성 메뉴':'<b>더블클릭</b> 장착 · <b>우클릭</b> 합성 칸에 넣기 · <b>Shift+클릭</b> 같은 룬 모두 넣기')+'</div>';
   h+=(window.fuseHTML?fuseHTML():'')+'</div>';
   return h}
  function draw(){var inv=$('inv');if(!inv||inv.classList.contains('hid'))return;var t=inv.querySelector('#ivtabs');if(t)t.outerHTML=tabsHtml();else{var h3=inv.querySelector('h3');if(!h3)return;h3.insertAdjacentHTML('afterend',tabsHtml())}
@@ -3357,7 +3357,7 @@ window.JOBR_ON=true;window.WHV='C';(function(){var _o=drawJobMage;drawJobMage=fu
   var ac=t.closest('[data-act]');if(ac){var k=ac.dataset.act;if(k=='craft'){craftRune();return}if(!SEL)return;if(k=='eq')popup(SEL.id,SEL.g);else if(k=='fuse')fuseRune(SEL.id,SEL.g);else if(k=='dust'){dustRune(SEL.id,SEL.g);if(rCnt(SEL.id,SEL.g)<1)SEL=null;renderGacha()}}},true);
  document.addEventListener('keydown',function(e){if(e.code=='Escape')closePop()});
  document.addEventListener('mousemove',function(e){if($('rpop')){tip.style.display='none';return}var c=e.target.closest&&e.target.closest('#rbag .rc,.rso.on');if(!c){tip.style.display='none';return}var id,g;if(c.dataset.id){id=c.dataset.id;g=+c.dataset.g}else{var it0=P.eq[c.dataset.isl],q=it0&&it0.rn&&it0.rn[+c.dataset.si];if(!q){tip.style.display='none';return}id=q.id;g=q.g}
-  var r=RBY[id];tip.style.borderColor=RGC[g];tip.innerHTML='<div class="t" style="color:'+RGC[g]+'">'+r.n+'</div><div class="g" style="color:'+RGC[g]+'">'+RGN[g]+' · 장비 소켓용</div><div class="d">'+r.d(GM[g])+'</div><div class="k">'+(c.dataset.id?'더블클릭: 장착 · 우클릭: 합성 칸에 넣기':'클릭: 해제')+'</div>';tip.style.display='block';
+  var r=RBY[id];tip.style.borderColor=RGC[g];tip.innerHTML='<div class="t" style="color:'+RGC[g]+'">'+r.n+'</div><div class="g" style="color:'+RGC[g]+'">'+RGN[g]+' · 장비 소켓용</div><div class="d">'+r.d(GM[g])+'</div><div class="k">'+(c.dataset.id?(IS_TOUCH?'한 번 더 누르면 장착 · 합성 메뉴':'더블클릭: 장착 · 우클릭: 합성 칸에 넣기'):(IS_TOUCH?'눌러서 해제':'클릭: 해제'))+'</div>';tip.style.display='block';
   var x=e.clientX-tip.offsetWidth-14;if(x<4)x=e.clientX+14;tip.style.left=x+'px';tip.style.top=Math.min(innerHeight-tip.offsetHeight-6,e.clientY+10)+'px'});
  /* 바닥 룬석 */
  window.runeBeam=function(l){var X=sx(l.x,l.y),Y=sy(l.x,l.y),c=RGC[l.g],bh=l.g==3?170:l.g==2?130:110;ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createLinearGradient(0,Y-bh,0,Y);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,c+'88');g.addColorStop(1,c);ctx.globalAlpha=(l.g==1?.6:.7)+.15*Math.sin(tt*4+l.x);ctx.fillStyle=g;var w=l.g==3?10:7;ctx.fillRect(X-w/2,Y-bh,w,bh);ctx.globalAlpha*=.6;ctx.fillRect(X-1,Y-bh*.9,2,bh*.9);var gg=ctx.createRadialGradient(X,Y-6,0,X,Y-6,18);gg.addColorStop(0,c);gg.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=.35;ctx.fillStyle=gg;ctx.fillRect(X-18,Y-24,36,36);ctx.restore();if(window.runeLabel)runeLabel(l,X,Y,c)};
@@ -5005,6 +5005,19 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   '#npc .lc .lr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}#npc .lc .lr small{font-size:11.5px;color:#ffe27a}#npc .lc .lr button{padding:5px 14px;border-radius:7px;border:1px solid #e0a040;background:linear-gradient(#5a3a10,#3a2408);color:#ffe8a8;font:bold 13px var(--uif);cursor:pointer}#npc .lc .lr button:disabled{opacity:.4;cursor:default}#npc .lc .lr .ok{font-style:normal;color:#8ff0a0;font-weight:700;font-size:12.5px}'+
   '#npc .lend{margin-top:10px;text-align:center;color:#ffe27a;font:bold 14px var(--uif);padding:8px;border:1px solid #c9a45a;border-radius:8px;background:#2a2010}#npc .lnt{margin-top:8px;font-size:11.5px;color:#8a7a60;text-align:center}';document.head.appendChild(st);
 })();
+</script>
+<style>.jpas{margin:6px 0 0;padding:4px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--jc) 55%,transparent);background:color-mix(in srgb,var(--jc) 10%,#120d0a);font:12px/1.4 var(--uif);color:#c8b898}.jpas i{font-style:normal;color:var(--jc);font-weight:700}.jpas b{color:#fff;font-weight:700}body.mob .jpas{font-size:11px}</style>
+<script>
+/* MWIN: 모바일 큰 창 — 룬 두 번째 누르기 = 장착·합성 메뉴, 메뉴에 "합성 칸에 넣기" 버튼 */
+(function(){if(!IS_TOUCH)return;
+ addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#rbag .rc[data-id]');if(!c)return;var s=window.__rsel&&__rsel();
+  if(s&&s.id==c.dataset.id&&s.g==+c.dataset.g)window.__rlc=[c.dataset.id+c.dataset.g,performance.now()];else window.__rlc=null},true);
+ new MutationObserver(function(){var d=document.getElementById('rpop');if(!d||d.querySelector('.mwfz'))return;var s=window.__rsel&&__rsel();if(!s||s.g>=3)return;
+  var b=document.createElement('button');b.className='pbtn mwfz';b.textContent='⚗ 합성 칸에 넣기';b.style.cssText='width:100%;margin:8px 0 2px;padding:10px 4px;font-size:14px';
+  b.onclick=function(ev){ev.stopPropagation();var c=document.querySelector('#rbag .rc[data-id="'+s.id+'"][data-g="'+s.g+'"]');var x=d.querySelector('.x');if(x)x.click();else d.remove();
+   if(c)c.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))};
+  var h=d.querySelector('.d');if(h&&h.nextSibling)h.parentNode.insertBefore(b,h.nextSibling);else d.appendChild(b)}).observe(document.body,{childList:true});
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -5194,6 +5207,23 @@ var FB_DOMAIN='darkhunter.game';
   b.onclick=function(){if(mode=='guest'){sessionStorage.removeItem('dh_mode');location.reload();return}try{saveGame()}catch(e){}push(1);setTimeout(function(){(auth?auth.signOut():Promise.resolve()).then(function(){sessionStorage.removeItem('dh_uid');localStorage.removeItem(SAVEK);location.reload()})},600)};document.body.appendChild(b)}
 })();
 
-</script>
-<style>.jpas{margin:6px 0 0;padding:4px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--jc) 55%,transparent);background:color-mix(in srgb,var(--jc) 10%,#120d0a);font:12px/1.4 var(--uif);color:#c8b898}.jpas i{font-style:normal;color:var(--jc);font-weight:700}.jpas b{color:#fff;font-weight:700}body.mob .jpas{font-size:11px}</style>
-</body></html>
+</script><style id="mwin">
+/* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
+@media (max-width:640px) and (min-height:481px){
+html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
+ left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;
+ transform:none!important;border-width:0!important;border-radius:0!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px calc(14px + env(safe-area-inset-bottom))!important;background:#16110d!important;z-index:30!important}
+html body.mob #tip,html body.mob #tip2{z-index:60!important}
+html body.mob:not(.npco) #inv.panel>h3,html body.mob #tree.panel>h3,html body.mob #pet.panel>h3,html body.mob #nsl.panel>h3,html body.mob #gacha.panel>h3{
+ position:sticky;top:0;z-index:5;margin:0 -12px 8px!important;padding:calc(10px + env(safe-area-inset-top)) 52px 9px 12px!important;background:#16110d!important;border-bottom:1px solid #3a2e20;
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;box-sizing:border-box;font-size:17px!important;line-height:1.25}
+html body.mob:not(.npco) #inv.panel>h3 .x,html body.mob #tree.panel>h3 .x,html body.mob #pet.panel>h3 .x,html body.mob #nsl.panel>h3 .x,html body.mob #gacha.panel>h3 .x{
+ position:absolute;right:4px;top:calc(4px + env(safe-area-inset-top));width:44px;height:44px;display:flex!important;align-items:center;justify-content:center;font-size:24px!important;margin:0!important;float:none!important;color:#cbb994}
+html body.mob:not(.npco) #inv .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+html body.mob:not(.npco) #inv .grid .cell{width:auto!important;height:auto!important;aspect-ratio:1/1;min-width:0!important}
+html body.mob:not(.npco) #inv .eq.doll{max-width:360px;margin-left:auto!important;margin-right:auto!important}
+html body.mob #pet .pgrid{grid-template-columns:repeat(5,1fr)!important}
+html body.mob #tree.panel>h3 small,html body.mob #tree.panel>h3 span:not(.x){font-size:13px}
+}
+</style></body></html>
