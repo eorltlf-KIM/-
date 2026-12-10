@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796910363";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796911033";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
 <style>
 :root{color-scheme:dark;--bg:#0d0a08;--pn:#1a1410ee;--bd:#7a5a32;--tx:#e8dcc4;--mut:#9a8a70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Batang','Nanum Myeongjo',serif;overflow:hidden;user-select:none}
@@ -667,7 +667,7 @@ function lightPass(){const cw=cv.width,ch=cv.height;if(!LC){LC=document.createEl
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(LC,0,0,cw,ch);ctx.restore();
  ctx.globalCompositeOperation='lighter';for(const[lx,ly,r,k]of Ls){if(lx<-r||lx>W+r||ly<-r||ly>H+r)continue;const col=k=='p'?'255,160,80':k=='t'||k=='f'?'255,120,40':null;let cs=col;if(!cs){const hx=k.replace('#','');const e=hx.length==3?hx.split('').map(c=>parseInt(c+c,16)):[0,2,4].map(i=>parseInt(hx.substr(i,2),16));cs=e.join(',')}const a=k=='p'?.13:k=='t'?.2:k=='f'?.16:.22,rr=k=='p'?r*.7:r*.8,g=ctx.createRadialGradient(lx,ly,0,lx,ly,rr);g.addColorStop(0,'rgba('+cs+','+a+')');g.addColorStop(1,'rgba('+cs+',0)');ctx.fillStyle=g;ctx.fillRect(lx-rr,ly-rr,rr*2,rr*2)}ctx.globalCompositeOperation='source-over';
  for(const m of mon){if(m.dead)continue;const X=sx(m.x,m.y),Y=sy(m.x,m.y);if(X<-40||X>W+40||Y<-80||Y>H+40)continue;const s=m.r/15*.95*(m.el?1.25:1),hy=Y-s*66;if(typeof drawRuneOverlay=='function')drawRuneOverlay(m,X,Y,s);if(m.cu>0){ctx.save();const pop=Math.max(0,1-(tt-(m.cuT||0))*3);if(pop>0){ctx.globalAlpha=pop;ctx.strokeStyle='#e0b0ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(X,Y-s*25,m.r*(1.2+2*(1-pop)),m.r*(1.6+2*(1-pop)),0,0,7);ctx.stroke();ctx.globalAlpha=1}ctx.strokeStyle='rgba(190,90,255,'+(.5+.3*Math.sin(tt*8))+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y,m.r*1.3,m.r*.6,0,0,7);ctx.stroke();for(let i=0;i<8;i++){const a=tt*2.5+i*.785,cx2=X+Math.cos(a)*m.r*1.25,cy2=Y-s*28+Math.sin(a)*m.r*.45+Math.sin(tt*3+i)*2,fr=Math.sin(a)>0;ctx.globalAlpha=fr?.95:.45;ctx.strokeStyle='#b07ae0';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(cx2,cy2,3.2,2,a,0,7);ctx.stroke()}ctx.globalAlpha=1;if(Math.random()<.08)sparks.push({x:m.x+R(-8,8),y:m.y,vx:0,vy:R(5,15),life:.6,t:0,c:'#7a2aba',r:2});ctx.font=(13*FZ)+'px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d9a0ff';ctx.fillText('☠',X,hy-(m.el?18:6));ctx.restore()}if((m.ag||m.hp<m.mh)&&!(m.boss&&window.BART_ON&&typeof BART!='undefined'&&BART&&BART[m.t.n])){ctx.fillStyle='#000b';ctx.fillRect(X-18,hy,36,4);ctx.fillStyle=m.el?'#fc3':'#c22';ctx.fillRect(X-18,hy,36*Math.max(0,m.hp/m.mh),4)}if(m.el){ctx.fillStyle='#fc3';ctx.font=(12*FZ)+'px Georgia,serif';ctx.textAlign='center';ctx.fillText(m.name,X,hy-6);if(m.afx&&window.afxLabel)try{afxLabel(m,X,hy)}catch(e){}}}
- if(!P.dead){const X=sx(P.x,P.y),Y=sy(P.x,P.y),hy=Y-(P.job?(P.eq.amulet&&P.eq.amulet.rar==4?86:76):66);ctx.fillStyle='#000b';ctx.fillRect(X-18,hy,36,4);ctx.fillStyle='#3fc83f';ctx.fillRect(X-18,hy,36*Math.max(0,Math.min(1,P.hp/S.hp)),4);ctx.fillStyle='#000b';ctx.fillRect(X-18,hy+6,36,4);ctx.fillStyle='#3f8cff';ctx.fillRect(X-18,hy+6,36*Math.max(0,Math.min(1,P.mp/S.mp)),4)}}
+ if(!P.dead&&!window.__hidePl){const X=sx(P.x,P.y),Y=sy(P.x,P.y),hy=Y-(P.job?(P.eq.amulet&&P.eq.amulet.rar==4?86:76):66);ctx.fillStyle='#000b';ctx.fillRect(X-18,hy,36,4);ctx.fillStyle='#3fc83f';ctx.fillRect(X-18,hy,36*Math.max(0,Math.min(1,P.hp/S.hp)),4);ctx.fillStyle='#000b';ctx.fillRect(X-18,hy+6,36,4);ctx.fillStyle='#3f8cff';ctx.fillRect(X-18,hy+6,36*Math.max(0,Math.min(1,P.mp/S.mp)),4)}}
 function draw(){LTS=[];ctx.setTransform(ZOOM,0,0,ZOOM,0,0);ctx.globalAlpha=1;ctx.fillStyle=P.map==2?'#050309':P.map&&P.zone!='town'?'#04070c':'#070504';ctx.fillRect(0,0,W,H);if(P.zone=='town'&&window.townBg)try{townBg()}catch(e){}
  const T=64,ti=Math.floor(P.x/T),tj=Math.floor(P.y/T),n=Math.ceil((W/3.2+H/1.6)/T)+2;
  for(let i=ti-n;i<=ti+n;i++)for(let j=tj-n;j<=tj+n;j++){const x=i*T,y=j*T,X0=sx(x,y),Y0=sy(x,y);if(D&&!D.fl.has(i+','+j))continue;if(P.zone=='town'&&window.TOUT&&hyp(x+32-TC,y+32-TC)>TOUT.R1)continue;if(X0<-100||X0>W+100||Y0<-60||Y0>H+60)continue;
@@ -4977,7 +4977,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
 /* TUTARROW: 1레벨 첫 시작 — 던전 안내인 쪽 화살표 가이드 */
 (function(){
  var went=false;
- function on(){if(P.zone=='field')went=true;return P.zone=='town'&&!went&&P.lvl<=1&&(P.kills||0)==0&&!P.dead&&$('npc').classList.contains('hid')}
+ function on(){if(P.zone=='field')went=true;return !(window.TOUR&&TOUR()&&!TOUR().done)&&P.zone=='town'&&!went&&P.lvl<=1&&(P.kills||0)==0&&!P.dead&&$('npc').classList.contains('hid')}
  function chev(x,y,a,s,al,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=al;ctx.fillStyle=col;ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14*s,0);ctx.lineTo(-8*s,-12*s);ctx.lineTo(-3*s,0);ctx.lineTo(-8*s,12*s);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}
  var _d=draw;draw=function(){var r=_d.apply(this,arguments);try{if(!on())return r;var n=NPCS.find(function(q){return q.id=='guide'});if(!n)return r;
   ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
@@ -5096,7 +5096,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
    clearTimeout(t);b.disabled=true;b.textContent='초기화 중…';
    try{noSave=true}catch(e){}
    try{localStorage.removeItem(SAVEK)}catch(e){}
-   try{sessionStorage.setItem('arpg_rst','1')}catch(e){}
+   try{sessionStorage.setItem('arpg_rst','1')}catch(e){}try{localStorage.removeItem('arpg_tour')}catch(e){}
    setTimeout(function(){location.reload()},150)};
   var n=document.createElement('div');n.style.cssText='font-size:11px;color:#a08a70;margin:3px 2px 0;line-height:1.4';n.textContent='레벨·장비·골드·스킬 등 캐릭터 정보가 모두 지워지고 1레벨로 다시 시작해요 (설정은 유지)';
   p.appendChild(h);p.appendChild(b);p.appendChild(n)}
@@ -5775,6 +5775,74 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  },100);
  /* 대장간 망치 소리: 거리 따라 크기 (가까울수록 크게) */
  if(window.SFXD){var _cl=SFXD.clang;SFXD.clang=function(){try{var n=NPCS.find(function(q){return q.id=='smith'}),k=n?prox(n.x,n.y,520):1;if(k<=0)return;tn(1800,.18,'square',.05*k);tn(2700,.22,'sine',.06*k,{at:.01});ns(.08,.08*k,{f0:4000,f1:2000,ft:'highpass'})}catch(e){}}}
+})();
+</script><style id="tourcss">
+#tour{position:fixed;inset:0;z-index:9000;cursor:default;-webkit-user-select:none;user-select:none;touch-action:none}
+#tour .tb{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.1s cubic-bezier(.4,0,.2,1)}
+#tour .tb.t{top:0}#tour .tb.b{bottom:0}
+#tour.on .tb{height:12vh}
+#tour .bk{position:absolute;inset:0;background:#000;opacity:1;transition:opacity 1.6s ease;pointer-events:none}
+#tour.on .bk{opacity:0}#tour.out .bk{opacity:0}
+#tour .cap{position:absolute;left:6%;right:6%;bottom:calc(12vh + 22px);text-align:center;font:italic 600 25px/1.45 Georgia,'Nanum Myeongjo','Batang',serif;color:#f1dcb2;letter-spacing:.5px;text-shadow:0 0 14px #000,0 0 4px #000,0 2px 2px #000;opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1.2s ease;pointer-events:none}
+#tour .cap.v{opacity:1;transform:none}
+#tour .sk{white-space:nowrap;width:auto;min-width:96px;position:absolute;right:22px;bottom:calc(6vh - 15px);font:600 14px var(--uif,sans-serif);color:#b89a6a;background:transparent;border:1px solid #5a4428;border-radius:16px;padding:6px 14px;cursor:pointer;opacity:.85}
+#tour .sk:hover{color:#ffd94a;border-color:#8a6a30}
+html body.tourOn>*:not(#c):not(#tour){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .5s,visibility 0s .5s}
+body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
+@media (max-width:700px){#tour .cap{font-size:17px;left:3%;right:3%}#tour .sk{right:12px}}
+</style><script>
+/* TOUR: 첫 접속 오프닝 — 성벽 밖 어둠 → 마을 → 모닥불 → 등불 → 내 캐릭터. 새 캐릭터 1회, 설정에서 다시 보기 */
+(function(){
+ var T=null;
+ function lamp(){var n=NPCS.find(function(q){return q.id=='lamp0'});return n?[n.x-TC,n.y-TC]:[-300,120]}
+ function npc(id,d){var n=NPCS.find(function(q){return q.id==id});return n?[n.x-TC,n.y-TC]:d}
+ function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function start(){if(T||P.zone!='town')return;
+  try{localStorage.setItem('arpg_tour','1')}catch(e){}
+  var L=lamp(),G=npc('guide',[-114,-252]);
+  var K=[[0,1250,1150,.78],[3.2,1020,930,.8],[6.4,430,390,.9],[9.6,55,70,1.12],[12.6,L[0],L[1],1.05],[14.2,G[0],G[1],1.02],[16.4,null,null,1]];
+  var C=[[.6,3.0,'빛이 사라진 세상…'],[3.6,6.0,'어둠 속에 남은 마지막 마을.'],[6.8,9.4,'사람들은 작은 불씨 하나에 기대어 버티고 있다.'],[10.0,13.2,'꺼진 여섯 개의 등불을 다시 밝혀라.']];
+  var o=document.createElement('div');o.id='tour';o.innerHTML='<div class="bk"></div><div class="tb t"></div><div class="tb b"></div><div class="cap"></div><button class="sk">건너뛰기 ▸</button>';
+  document.body.appendChild(o);document.body.classList.add('tourOn');
+  T={t0:performance.now(),t:0,K:K,C:C,o:o,ci:-1,z0:ZOOM,w0:W,h0:H,end:0,cam:{x:TC+K[0][1],y:TC+K[0][2]}};
+  P.mv=false;P.goto=null;P.atk=false;window.__hidePl=1;try{closeNpc()}catch(e){}
+  setTimeout(function(){o.classList.add('on')},60);
+  o.querySelector('.sk').onclick=function(e){e.stopPropagation();finish()};
+  o.addEventListener('pointerdown',function(e){if(e.target.classList.contains('sk'))return;if(T&&T.t>1.2)finish()});
+ }
+ function finish(){if(!T||T.end)return;T.end=1;var o=T.o;o.classList.add('out');o.classList.remove('on');o.querySelector('.cap').classList.remove('v');
+  ZOOM=T.z0;W=T.w0;H=T.h0;document.body.classList.remove('tourOn');window.__hidePl=0;try{arriveFx()}catch(e){}document.body.classList.add('tourEnd');
+  var t0=T;setTimeout(function(){o.remove();document.body.classList.remove('tourEnd');if(T===t0)T=null},1200);T.done=1}
+ window.startTour=start;window.TOUR=function(){return T};
+ addEventListener('keydown',function(e){if(T&&!T.done){e.preventDefault();e.stopImmediatePropagation();if(T.t>1.2&&(e.key=='Escape'||e.key==' '||e.key=='Enter'))finish()}},true);
+ function step(dt){var K=T.K;T.t=(performance.now()-T.t0)/1000;window.__hidePl=1;var t=T.t;
+  if(t>=K[K.length-1][0]){finish();return}
+  var i=0;while(i<K.length-2&&t>=K[i+1][0])i++;
+  var a=K[i],b=K[i+1],u=ez(Math.min(1,(t-a[0])/(b[0]-a[0])));
+  var bx=b[1]==null?P.x-TC:b[1],by=b[2]==null?P.y-TC:b[2],ax=a[1]==null?P.x-TC:a[1],ay=a[2]==null?P.y-TC:a[2];
+  T.cam.x=TC+ax+(bx-ax)*u;T.cam.y=TC+ay+(by-ay)*u;var z=a[3]+(b[3]-a[3])*u;
+  ZOOM=T.z0*z;W=innerWidth/ZOOM;H=innerHeight/ZOOM;
+  var ci=-1;for(var j=0;j<T.C.length;j++)if(t>=T.C[j][0]&&t<T.C[j][1])ci=j;
+  if(ci!==T.ci){var cp=T.o.querySelector('.cap');T.ci=ci;if(ci<0)cp.classList.remove('v');else{cp.classList.remove('v');(function(tx){setTimeout(function(){if(T&&T.ci==ci){cp.textContent=tx;cp.classList.add('v')}},cp.textContent?450:0)})(T.C[ci][2])}}
+  P.mv=false;P.goto=null;P.atk=false}
+ var lt=performance.now();
+ var _d=draw;draw=function(){var now=performance.now(),dt=Math.min(.05,(now-lt)/1000);lt=now;
+  if(!T||T.done||P.zone!='town'){if(T&&!T.done&&P.zone!='town')finish();return _d.apply(this,arguments)}
+  step(dt);if(T.done)return _d.apply(this,arguments);
+  var rx=P.x,ry=P.y;T.rx=rx;T.ry=ry;P.x=T.cam.x;P.y=T.cam.y;try{return _d.apply(this,arguments)}finally{P.x=rx;P.y=ry}};
+ /* 새 캐릭터 첫 마을 진입 시 1회 */
+ var ok=0;setInterval(function(){if(T)return;var seen=0;try{seen=localStorage.getItem('arpg_tour')=='1'}catch(e){}if(seen){ok=0;return}
+  var lg=document.getElementById('lg'),w=document.getElementById('welcome');
+  var ready=P.zone=='town'&&P.lvl<=1&&!P.dead&&(!lg||lg.classList.contains('hid'))&&!document.getElementById('dhin')&&!window.__hidePl&&(!w||w.classList.contains('hid'))&&!document.hidden;
+  if(P.lvl>1){try{localStorage.setItem('arpg_tour','1')}catch(e){}return}
+  ok=ready?ok+1:0;if(ok>=3)start()},500);
+ /* 설정: 오프닝 다시 보기 */
+ function add(){var p=document.getElementById('sndp');if(!p||document.getElementById('tourre'))return;
+  var b=document.createElement('button');b.id='tourre';b.className='cfb';b.textContent='🎬 오프닝 다시 보기';b.style.marginTop='10px';
+  b.onclick=function(){if(P.zone!='town'){try{toast('마을에서 볼 수 있어요','#ffd94a')}catch(e){}return}var q=document.getElementById('sndp');if(q)q.classList.remove('on');setTimeout(start,250)};
+  var hs=p.querySelectorAll('h5'),tst=null;for(var i=0;i<hs.length;i++)if(hs[i].textContent.indexOf('🧪')>=0)tst=hs[i];
+  if(tst)p.insertBefore(b,tst);else p.appendChild(b)}
+ add();setInterval(add,1500);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
