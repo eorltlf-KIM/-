@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796892109";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796895299";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>어둠의 사냥꾼 - 액션 RPG</title><meta name="color-scheme" content="dark">
 <style>
 :root{color-scheme:dark;--bg:#0d0a08;--pn:#1a1410ee;--bd:#7a5a32;--tx:#e8dcc4;--mut:#9a8a70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Batang','Nanum Myeongjo',serif;overflow:hidden;user-select:none}
@@ -653,7 +653,7 @@ function fig(X,Y,s,o){if(o.k)return fig2(X,Y,s,o);ctx.save();ctx.translate(X,Y);
  ctx.restore()}
 let LTS=[],LC=null,LX=null,GFX=true;try{GFX=localStorage.getItem('arpg_gfx')!='0'}catch(e){}
 function lightPass(){const cw=cv.width,ch=cv.height;if(!LC){LC=document.createElement('canvas');LX=LC.getContext('2d')}const hw=Math.ceil(cw/2),hh=Math.ceil(ch/2);if(LC.width!=hw||LC.height!=hh){LC.width=hw;LC.height=hh}
- const tw=P.zone=='town',dark=tw?.42*(1-(window.LAMPN||0)*.1):P.map==8?.76:P.map==11?(.76):P.map==10?(D&&D.ecl?.9:.72):P.map==9?.6:P.map==13?.7:P.map==6?.7:P.map==7?.66:P.map==4?.7:P.map==5?.68:P.map==1?.6:P.map==3?.62:.74,fl=Math.sin(tt*9)*6+Math.sin(tt*23)*3;
+ const tw=P.zone=='town',dark=tw?(window.SUNUP?.06:.42*(1-(window.LAMPN||0)*.1)):P.map==8?.76:P.map==11?(.76):P.map==10?(D&&D.ecl?.9:.72):P.map==9?.6:P.map==13?.7:P.map==6?.7:P.map==7?.66:P.map==4?.7:P.map==5?.68:P.map==1?.6:P.map==3?.62:.74,fl=Math.sin(tt*9)*6+Math.sin(tt*23)*3;
  const Ls=[[sx(P.x,P.y),sy(P.x,P.y)-20,(tw?420:340)+fl,'p']];
  if(tw){Ls.push([sx(TC,TC),sy(TC,TC)-10,460+fl*2,'f']);const an=NPCS.find(q=>q.id=='arch');if(an)Ls.push([sx(an.x,an.y),sy(an.x,an.y)-70,210,'#b48cff'])}
  for(const p of proj)Ls.push([sx(p.x,p.y),sy(p.x,p.y)-18,110,p.col]);for(const p of ep)if(!p.ar)Ls.push([sx(p.x,p.y),sy(p.x,p.y)-18,60,'#c4f']);
@@ -736,7 +736,7 @@ for(const z of zones){const age=(z.d||3)-z.t,fi=Math.min(1,age*5)*Math.min(1,z.t
  if(P.map==5&&P.zone!='town'){for(let i=0;i<55;i++){const x=((i*137.5+Math.sin(tt*.8+i)*50+tt*(8+i%3*5))%W+W)%W,y=(tt*(18+i%5*9)+i*67)%H;ctx.fillStyle=i%3?'rgba(170,20,30,.65)':'rgba(90,80,80,.5)';ctx.save();ctx.translate(x,y);ctx.rotate(tt*2+i);ctx.fillRect(-2,-1,i%3?4:3,i%3?2:3);ctx.restore()}}
  if(P.map==3&&P.zone!='town'){ctx.fillStyle='rgba(255,150,50,.75)';for(let i=0;i<60;i++){const x=((i*137.5+Math.sin(tt*1.3+i)*30)%W+W)%W,y=H-((tt*(26+i%5*14)+i*61)%H);ctx.fillRect(x,y,i%3?2:3,i%3?2:3)}}
  if(P.map==1&&P.zone!='town'){ctx.fillStyle='rgba(235,245,255,.75)';for(let i=0;i<80;i++){const x=((i*137.5+tt*(14+i%4*6)+Math.sin(tt+i)*20)%W+W)%W,y=(tt*(34+i%5*16)+i*53)%H;ctx.fillRect(x,y,i%3?2:3,i%3?2:3)}}
- g=ctx.createRadialGradient(W/2,cy,70,W/2,cy,Math.max(W,H)*.62+fl);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.4)');g.addColorStop(1,P.zone=='town'?'rgba(0,0,0,.72)':'rgba(0,0,0,.94)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ g=ctx.createRadialGradient(W/2,cy,70,W/2,cy,Math.max(W,H)*.62+fl);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.4)');g.addColorStop(1,P.zone=='town'?(window.SUNUP?'rgba(0,0,0,.32)':'rgba(0,0,0,.72)'):'rgba(0,0,0,.94)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.font=(12*FZ)+'px Georgia,serif';ctx.textAlign='center';
  if(window.runeBeam)for(const l of loot)if(l.k=='r')runeBeam(l);for(const l of loot){if(l.k!='i')continue;if(hideLow&&l.it.rar<2){l.rc=null;continue}const s=l.it.name,w=ctx.measureText(s).width+12,x=sx(l.x,l.y),y=sy(l.x,l.y)-24,hv=mx>x-w/2&&mx<x+w/2&&my>y-9&&my<y+9;l.rc=[x-w/2,y-9,w,18];
   ctx.fillStyle=hv?'#000e':'#000a';ctx.fillRect(x-w/2,y-9,w,18);ctx.strokeStyle=RAR[l.it.rar].c;ctx.lineWidth=1;ctx.strokeRect(x-w/2,y-9,w,18);ctx.fillStyle=RAR[l.it.rar].c;ctx.fillText(s,x,y+4)}
@@ -4527,7 +4527,7 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  function mlv(){var r=MAPS[P.map].ml;return r[1]}
  function tpl(){var ts=MT.filter(function(t){return (t.mp||0)==P.map&&t.mp!=99&&!t.fan});return ts.length?ts:MT.filter(function(t){return (t.mp||0)==P.map})}
  /* 배치 */
- function roll(){F.sh=[];F.ch=[];F.gob=null;if(P.zone!='field'||!D||P.map==11||P.map==12)return;var used=[];
+ function roll(){F.sh=[];F.ch=[];F.gob=null;if(P.zone!='field'||!D||P.map==11||P.map==12||P.map==14)return;var used=[];
   if(Math.random()<.7){var p=pickPos(500,used);if(p){p.k=BK[Math.floor(Math.random()*BK.length)];F.sh.push(p);used.push(p)}}
   if(Math.random()<.25){var p2=pickPos(500,used);if(p2){p2.k=BK[Math.floor(Math.random()*BK.length)];F.sh.push(p2);used.push(p2)}}
   if(Math.random()<.4){var c=pickPos(600,used);if(c){c.st=0;c.w=0;c.ms=[];F.ch.push(c);used.push(c)}}
@@ -4704,7 +4704,7 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
   /* 일식: 탑 꼭대기 너머 가려진 태양 */
   var ex=X,ey=Y-H-70;ctx.save();ctx.globalCompositeOperation='lighter';var cg=ctx.createRadialGradient(ex,ey,30,ex,ey,150);cg.addColorStop(0,'rgba(255,200,120,.55)');cg.addColorStop(.35,'rgba(255,140,60,.22)');cg.addColorStop(1,'rgba(255,100,40,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(ex,ey,150,0,7);ctx.fill();
    for(var i=0;i<14;i++){var a=i/14*6.283+T*.08,l=58+12*Math.sin(T*1.3+i*1.7);ctx.strokeStyle='rgba(255,220,160,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ex+Math.cos(a)*38,ey+Math.sin(a)*38);ctx.lineTo(ex+Math.cos(a)*l,ey+Math.sin(a)*l);ctx.stroke()}ctx.restore();
-  ctx.fillStyle='#050308';ctx.beginPath();ctx.arc(ex,ey,38,0,7);ctx.fill();ctx.strokeStyle='rgba(255,230,180,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ex,ey,38,0,7);ctx.stroke();
+  if(window.SUNUP){ctx.save();ctx.globalCompositeOperation='lighter';var sg=ctx.createRadialGradient(ex,ey,10,ex,ey,190);sg.addColorStop(0,'rgba(255,250,220,1)');sg.addColorStop(.3,'rgba(255,220,120,.7)');sg.addColorStop(1,'rgba(255,180,60,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(ex,ey,190,0,7);ctx.fill();ctx.restore()}ctx.fillStyle=window.SUNUP?'#fff6d0':'#050308';ctx.beginPath();ctx.arc(ex,ey,38,0,7);ctx.fill();ctx.strokeStyle='rgba(255,230,180,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ex,ey,38,0,7);ctx.stroke();
   /* 소용돌이 구름 */
   for(var c=0;c<7;c++){var ca=T*.15+c*.9,cr=70+c*14;ctx.fillStyle='rgba(20,12,30,'+(.35-c*.03)+')';ctx.beginPath();ctx.ellipse(ex+Math.cos(ca)*cr*.8,ey+30+Math.sin(ca)*14,cr*.7,18,0,0,7);ctx.fill()}
   /* 탑 몸통 */
@@ -5190,6 +5190,108 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  var st=document.createElement('style');st.textContent='#ebfl{position:fixed;inset:0;pointer-events:none;z-index:25;box-shadow:inset 0 0 0 0 rgba(200,140,255,0);opacity:0}#ebfl.on{animation:ebfl 1.3s ease-out}@keyframes ebfl{0%{opacity:0;box-shadow:inset 0 0 40px 10px rgba(200,140,255,.0)}15%{opacity:1;box-shadow:inset 0 0 90px 24px rgba(200,140,255,.75)}100%{opacity:0;box-shadow:inset 0 0 60px 10px rgba(200,140,255,0)}}#inv .cell.r5,#npc .cell.r5,#npc .scell.r5{border-color:#b070ff!important;box-shadow:inset 0 0 10px #c88cff66}';document.head.appendChild(st);
  window.ebFx=function(){var e=document.getElementById('ebfl');if(!e){e=document.createElement('div');e.id='ebfl';document.body.appendChild(e)}e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 })();
+</script><style id="cfgfit">/* CFGFIT: 환경설정 창이 화면보다 길면 안에서 스크롤, 제목줄(✕)은 위에 고정 */
+#sndp{max-height:calc(100vh - 66px - 10px)!important;max-height:calc(100dvh - 66px - 10px - env(safe-area-inset-top))!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#sndp .cfh{position:sticky;top:-10px;z-index:3;background:#140e0a;margin:-10px -14px 8px!important;padding:10px 14px 7px!important}
+#sndp #cfx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:32px;margin:-6px -8px -6px 0;font-size:20px;cursor:pointer;color:#cbb994}
+</style><script>
+/* FINAL: 등불 엔딩 — 6번째 등불 해금 연출 · 탑 꼭대기 「태양의 옥좌」 · 최종 보스 일식의 군주(3페이즈) · 엔딩·보상 */
+(function(){
+ var MI=14,BN='일식의 군주';
+ MAPS[MI]={n:'태양의 옥좌',lv:60,ml:[90,90],boss:95,hide:1};
+ var BOSS14={n:BN,col:'#14101c',r:34,hp:26,sp:70,dm:2.0,min:1,mp:99,fan:1,nova:1,fin:1};MT.push(BOSS14);
+ MV[BN]={k:'demon',col:'#14101c',skin:'#ffcf6a',leg:'#06040a',eye:'#ffe27a',horn:1};
+ LAY[MI]={rooms:[[11,33,6,6]],cor:[[12,28,4,5]],boss:[0,0,28,28],start:[14,36],bt:BOSS14,bl:90,
+  msg:'태양의 옥좌 입장 — 탑 꼭대기, 검은 태양 아래에서 일식의 군주가 기다립니다. 어둠이 짙어지면 등불 곁에서 싸우세요'};
+ var CX=14*TS,CY=14*TS,PR=9*TS,LMc=['#ff6a6a','#6ab8ff','#ffb04a','#8fe39a','#c8a0ff','#ffe27a'];
+ function pillars(){var a=[];for(var i=0;i<6;i++){var an=i/6*6.283+.52;a.push({x:CX+Math.cos(an)*PR,y:CY+Math.sin(an)*PR,c:LMc[i]})}return a}
+ var PIL=pillars();
+ function lit(){return (P.tomb&&P.tomb.lamp)||0}
+ window.SUNUP=!!(P.tomb&&P.tomb.sun);setInterval(function(){window.SUNUP=!!(P.tomb&&P.tomb.sun)},1000);
+ function inFin(){return P.zone=='field'&&P.map==MI}
+ function boss(){return inFin()?mon.find(function(m){return m.boss&&!m.dead&&m.name==BN}):null}
+ function nearPil(r){for(var i=0;i<PIL.length;i++)if(hyp(P.x-PIL[i].x,P.y-PIL[i].y)<(r||175))return PIL[i];return null}
+ /* 탑 창에 꼭대기 버튼 */
+ window.finalGo=function(){if(lit()<6)return toast('마을의 등불 6개를 모두 밝혀야 꼭대기로 오를 수 있어요','#fc6');if(P.lvl<60)return toast('Lv.60부터 오를 수 있어요','#fc6');
+  LAY[MI].bl=Math.max(70,Math.min(110,P.lvl+5));MAPS[MI].ml=[LAY[MI].bl,LAY[MI].bl];closeNpc();goField(MI)};
+ var _rn=renderNpc;renderNpc=function(){var r=_rn.apply(this,arguments);try{if(curNpc&&curNpc.id=='rift'){var k=lit(),done=P.tomb&&P.tomb.sun,d=document.createElement('div');d.className='fsum'+(k>=6?'':' lk');
+   d.innerHTML=k>=6?'<b>☀️ 탑 꼭대기 — 태양의 옥좌</b><span>'+(done?'태양을 되찾았다. 일식의 군주는 언제든 다시 도전할 수 있다.':'마을의 등불이 길을 밝혔다. 검은 태양 아래, <em>일식의 군주</em>가 기다린다.')+'</span><button onclick="finalGo()">'+(done?'다시 도전하기':'꼭대기로 오르기')+'</button>'
+    :'<b>🔒 탑 꼭대기</b><span>마을의 등불 6개를 모두 밝히면 길이 열린다 ('+k+'/6)</span>';$('npc').appendChild(d)}}catch(e){}return r};
+ /* 6번째 등불 → 빛줄기 연출 */
+ var BEAM=0;var _ll=window.lampLight;if(_ll)window.lampLight=function(){var k0=lit();var r=_ll.apply(this,arguments);try{if(k0<6&&lit()>=6){BEAM=tt+4.5;
+   setTimeout(function(){try{sfx('fbig')}catch(e){}toast('🌄 여섯 등불의 빛이 탑 꼭대기로 모인다… 탑으로 가는 길이 열렸다!','#ffe27a');try{if(window.ncard)ncard('☀️ 탑 꼭대기 개방','태양을 가리는 탑을 눌러 「꼭대기로 오르기」 — 일식의 군주가 기다립니다')}catch(e){}},1800)}}catch(e){}return r};
+ /* ── 전투 상태 ── */
+ var F={ph:1,shT:0,shard:3,msgT:0};
+ var lt0=performance.now();
+ (function tk(){var nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;try{var b=boss();if(!b){if(!inFin())F.ph=1}else{
+   var hr=b.hp/b.mh,np=hr>.66?1:hr>.33?2:3;if(np>F.ph){F.ph=np;F.shT=1.6;ring(b.x,b.y,260,np==2?'#6a4aa8':'#ffe27a');try{sfx('boss')}catch(e){}
+    if(np==2)toast('🌑 일식이 짙어진다 — 등불 곁에서만 군주에게 제대로 피해를 줄 수 있다!','#c8a0ff');
+    if(np==3){toast('☀️ 검은 태양에 금이 간다! 군주가 광폭해진다!','#ffe27a');b.rage=1}}
+   if(F.shT>0)F.shT-=dt;
+   if(F.ph==3){F.shard-=dt;if(F.shard<=0){F.shard=2.2;for(var i=0;i<5;i++)bz.push({x:P.x+R(-200,200),y:P.y+R(-200,200),r:72,t:0,dur:1.1,dm:b.dm*1.3,l:b.l})}}
+   if(F.ph==2&&!nearPil()){F.msgT-=dt;if(F.msgT<=0){F.msgT=3;txt(P.x,P.y-70,'어둠 속에선 피해가 약해져요 — 등불 곁으로!','#c8a0ff')}}}}catch(e){}requestAnimationFrame(tk)})();
+ /* 피해 규칙: 페이즈 전환 중 무적, 2페이즈엔 등불 곁이 아니면 피해 25%만 */
+ var _dm=dmg;dmg=function(m){var h0=m?m.hp:0;var r=_dm.apply(this,arguments);try{if(m&&m.name==BN&&inFin()&&!m.dead){var lost=h0-m.hp;if(lost>0){if(F.shT>0)m.hp=h0;else if(F.ph==2&&!nearPil())m.hp+=lost*.75}}}catch(e){}return r};
+ /* 그리기: 등불 기둥, 검은 태양, 2페이즈 어둠 */
+ function drawPil(p){var X=sx(p.x,p.y),Y=sy(p.x,p.y),T=tt,on=F.ph>=2&&boss(),near=on&&hyp(P.x-p.x,P.y-p.y)<175;ctx.save();
+  if(on){ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(X,Y,10,X,Y,150);g.addColorStop(0,p.c+'88');g.addColorStop(1,p.c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(X,Y,150,75,0,0,7);ctx.fill();ctx.restore();
+   ctx.strokeStyle=p.c;ctx.globalAlpha=near?.9:.45;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.ellipse(X,Y,140,70,0,0,7);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+  ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(X,Y+2,20,9,0,0,7);ctx.fill();
+  var g2=ctx.createLinearGradient(X-11,0,X+11,0);g2.addColorStop(0,'#3a3240');g2.addColorStop(.5,'#5a5060');g2.addColorStop(1,'#1e1824');ctx.fillStyle=g2;ctx.fillRect(X-10,Y-92,20,92);ctx.fillStyle='#2a2430';ctx.fillRect(X-15,Y-100,30,10);ctx.fillRect(X-14,Y-6,28,8);
+  var fl=Math.sin(T*9+p.x)*2;ctx.save();ctx.globalCompositeOperation='lighter';var g3=ctx.createRadialGradient(X,Y-110,2,X,Y-110,on?46:28);g3.addColorStop(0,'#ffffff');g3.addColorStop(.3,p.c);g3.addColorStop(1,p.c+'00');ctx.fillStyle=g3;ctx.beginPath();ctx.arc(X,Y-110,on?46:28,0,7);ctx.fill();ctx.restore();
+  ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(X,Y-108,6,11+fl,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(X,Y-106,2.5,5,0,0,7);ctx.fill();
+  try{LTS.push([X,Y-100,on?300:180,p.c])}catch(e){}ctx.restore()}
+ function drawSun(b){var X=sx(b.x,b.y),Y=sy(b.x,b.y)-(b.r||34)*2.6-40,T=tt,r=30;ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(X,Y,r*.8,X,Y,r*3);g.addColorStop(0,'rgba(255,210,130,.75)');g.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,r*3,0,7);ctx.fill();
+  for(var i=0;i<12;i++){var a=i/12*6.283+T*.4;ctx.strokeStyle='rgba(255,220,150,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X+Math.cos(a)*r*1.1,Y+Math.sin(a)*r*1.1);ctx.lineTo(X+Math.cos(a)*r*(1.6+.3*Math.sin(T*2+i)),Y+Math.sin(a)*r*(1.6+.3*Math.sin(T*2+i)));ctx.stroke()}ctx.restore();
+  ctx.fillStyle='#050308';ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill();ctx.strokeStyle='#ffe8b0';ctx.lineWidth=2;ctx.stroke();
+  if(F.ph>=3){ctx.save();ctx.strokeStyle='rgba(255,240,180,'+(.7+.3*Math.sin(T*10))+')';ctx.lineWidth=2.2;ctx.shadowColor='#ffd94a';ctx.shadowBlur=10;var C=[[0,-1,.2,-.3,.5,.1],[-.9,.3,-.4,.1,-.1,.5],[.6,.8,.3,.3,.1,.6]];C.forEach(function(c){ctx.beginPath();ctx.moveTo(X+c[0]*r,Y+c[1]*r);ctx.lineTo(X+c[2]*r,Y+c[3]*r);ctx.lineTo(X+c[4]*r,Y+c[5]*r);ctx.stroke()});ctx.restore()}}
+ var hk=0;function hook(){if(hk||!window.FEV)return;hk=1;var _dl=FEV.drawList;FEV.drawList=function(L){_dl(L);if(inFin()){PIL.forEach(function(p){L.push({d:p.x+p.y,f:function(){try{drawPil(p)}catch(e){}}})});var b=boss();if(b)L.push({d:b.x+b.y+2,f:function(){try{drawSun(b)}catch(e){}}})}}}
+ setInterval(hook,500);hook();
+ var DC=null;
+ var _dr=draw;draw=function(){var r=_dr.apply(this,arguments);try{
+   /* 6번째 등불 빛줄기 */
+   if(BEAM>tt&&P.zone=='town'){var tw=NPCS.find(function(n){return n.id=='rift'});if(tw){var TX=sx(tw.x,tw.y),TY=sy(tw.x,tw.y)-630,k=1-(BEAM-tt)/4.5;ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);ctx.globalCompositeOperation='lighter';
+    NPCS.forEach(function(n,i){if(n.lamp==null)return;var X=sx(n.x,n.y),Y=sy(n.x,n.y)-70,c=LMc[n.lamp]||'#ffe27a',e=Math.min(1,k*2);ctx.strokeStyle=c;ctx.globalAlpha=.85*(1-Math.max(0,k-.8)*5);ctx.lineWidth=5;ctx.shadowColor=c;ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+(TX-X)*e,Y+(TY-Y)*e);ctx.stroke()});
+    if(k>.5){ctx.globalAlpha=(k-.5)*2*(1-Math.max(0,k-.85)*6);var g=ctx.createRadialGradient(TX,TY,5,TX,TY,140);g.addColorStop(0,'#fffbe0');g.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(TX,TY,140,0,7);ctx.fill()}ctx.restore()}}
+   /* 2페이즈 어둠 (등불·플레이어 주변만 밝음) */
+   var b=boss();if(b&&F.ph==2){var w=cv.width,h=cv.height;if(!DC){DC=document.createElement('canvas')}if(DC.width!=w||DC.height!=h){DC.width=w;DC.height=h}var x=DC.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.fillStyle='rgba(4,2,10,.62)';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';
+    function hole(wx,wy,rad){var X=sx(wx,wy)*ZOOM,Y=sy(wx,wy)*ZOOM,R2=rad*ZOOM,g=x.createRadialGradient(X,Y,R2*.3,X,Y,R2);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,R2,0,7);x.fill()}
+    PIL.forEach(function(p){hole(p.x,p.y,170)});hole(P.x,P.y,95);hole(b.x,b.y,70);
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(DC,0,0);ctx.restore()}
+   /* 엔딩 후 마을: 따뜻한 햇빛 */
+   if(window.SUNUP&&P.zone=='town'){ctx.save();ctx.setTransform(1,0,0,1,0,0);var w=cv.width,h=cv.height;ctx.globalCompositeOperation='screen';var sg=ctx.createRadialGradient(w*.35,-h*.1,10,w*.35,-h*.1,Math.max(w,h)*1.1);sg.addColorStop(0,'rgba(255,220,150,.42)');sg.addColorStop(.6,'rgba(255,190,110,.16)');sg.addColorStop(1,'rgba(255,170,90,.05)');ctx.fillStyle=sg;ctx.fillRect(0,0,w,h);ctx.restore()}
+   /* 칭호·태양 오라 */
+   if(P.tomb&&P.tomb.sun&&!P.dead){ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);var X=sx(P.x,P.y),Y=sy(P.x,P.y);ctx.font='bold '+(11*FZ)+'px sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.strokeText('☀ 빛을 되찾은 자',X,Y-78);ctx.fillStyle='#ffe08a';ctx.fillText('☀ 빛을 되찾은 자',X,Y-78);ctx.restore()}
+  }catch(e){}return r};
+ /* 태양 오라(발밑) */
+ var hk2=0;function hook2(){if(hk2||!window.FEV)return;hk2=1;var _dl=FEV.drawList;FEV.drawList=function(L){_dl(L);}}
+ (function(){var _g=window.gp;})();
+ var auraT=0;setInterval(function(){try{if(P.tomb&&P.tomb.sun&&!P.dead&&Math.random()<.9){var a=Math.random()*6.283;sparks.push({x:P.x+Math.cos(a)*22,y:P.y+Math.sin(a)*12,vx:R(-8,8),vy:R(-60,-25),life:.9,t:0,c:Math.random()<.5?'#ffe08a':'#fff6c8',r:R(1.2,2.2)})}}catch(e){}},120);
+ /* 엔딩 */
+ function ending(first,it){var o=document.createElement('div');o.id='fend';
+  o.innerHTML='<div class="fsky"></div><div class="fsun"></div><div class="ftx">'+
+   '<p class="l1">검은 태양에 마지막 금이 간다…</p><p class="l2">갇혀 있던 빛이 쏟아져 내린다.</p><p class="l3">탑을 감싼 어둠이 걷히고,<br>오랜 밤 끝에 세상에 아침이 찾아왔다.</p>'+
+   '<div class="frw"><b>☀️ 태양을 되찾았다</b>'+(first?'<span>👑 칭호 「빛을 되찾은 자」</span><span>✨ 태양 오라</span>'+(it?'<span style="color:#e63cff">✦ 신화 장비 · '+it.name+'</span>':'')+'<span>🏘️ 마을에 해가 떴다</span>':'<span>일식의 군주를 다시 쓰러뜨렸다</span>')+'</div>'+
+   '<button onclick="finalHome()">마을로 돌아가기</button></div>';document.body.appendChild(o);try{sfx('level')}catch(e){}}
+ window.finalHome=function(){var o=document.getElementById('fend');if(o)o.remove();try{goTown()}catch(e){}};
+ var _bk=bossKill;bossKill=function(m){var r=_bk.apply(this,arguments);try{if(m&&m.name==BN&&inFin()){var first=!(P.tomb&&P.tomb.sun),it=null;P.tomb=P.tomb||{};
+   if(first){P.tomb.sun=1;window.SUNUP=true;var SL=['weapon','armor','amulet','ring','boots','cloak'];for(var k=0;k<3000;k++){var g=genItem(Math.max(80,m.l),80,pick(SL),null,true,[100,100,100]);if(g.rar==4){it=g;break}}
+    if(it){if(P.inv.length<24)P.inv.push(it);else loot.push({k:'i',x:P.x,y:P.y,it:it,t:0});try{renderInv()}catch(e){}}}
+   P.tomb.sunK=(P.tomb.sunK||0)+1;try{saveGame()}catch(e){}flash=.6;
+   setTimeout(function(){ending(first,it)},2600)}}catch(e){}return r};
+ /* 캐릭터 창 칭호 */
+ var st=document.createElement('style');st.textContent=
+  '#npc .fsum{margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid #c9a44a;background:linear-gradient(135deg,#2a1e08,#1a1206);display:flex;flex-direction:column;gap:6px;font:13px/1.5 var(--uif);color:#e8d8b0}#npc .fsum b{color:#ffe08a;font-size:15px}#npc .fsum em{font-style:normal;color:#ffb060;font-weight:700}#npc .fsum button{align-self:flex-start;padding:8px 16px;border-radius:6px;border:1px solid #ffd94a;background:#4a3410;color:#ffe9a8;font:700 14px var(--uif);cursor:pointer}#npc .fsum.lk{border-color:#4a3e2e;background:#15100c;color:#a89878}#npc .fsum.lk b{color:#c8b898}'+
+  '#fend{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;animation:fendBg 6s ease forwards}@keyframes fendBg{0%{background:#000}60%{background:#2a1a10}100%{background:#5a3a1a}}'+
+  '#fend .fsky{position:absolute;inset:0;background:linear-gradient(#ffcf7a00,#ffb05a00);animation:fsky 6s ease forwards}@keyframes fsky{0%{opacity:0}100%{opacity:1;background:linear-gradient(#ffd98a,#ff9a4a 55%,#3a2410)}}'+
+  '#fend .fsun{position:absolute;left:50%;top:22%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#050308;box-shadow:0 0 40px 10px #ffb05a88;animation:fsun 6s ease forwards}@keyframes fsun{0%{background:#050308}45%{background:#050308;box-shadow:0 0 60px 20px #ffd98a}70%{background:#fff6d0;box-shadow:0 0 140px 60px #fff0b0}100%{background:#fffbe8;box-shadow:0 0 200px 90px #ffe9a8;transform:translateY(-20px)}}'+
+  '#fend .ftx{position:relative;z-index:2;text-align:center;font:16px/1.7 var(--uif);color:#fff;text-shadow:0 2px 6px #000;padding:20px;max-width:520px;margin-top:120px}#fend p{opacity:0;margin:8px 0}#fend .l1{animation:fin 1.2s ease .4s forwards}#fend .l2{animation:fin 1.2s ease 2.2s forwards}#fend .l3{animation:fin 1.4s ease 3.8s forwards;font-size:18px;font-weight:700;color:#fff6d0}@keyframes fin{to{opacity:1}}'+
+  '#fend .frw{opacity:0;animation:fin 1s ease 5.4s forwards;margin:16px auto 0;padding:12px 16px;border-radius:10px;background:#000a;border:1px solid #ffd94a;display:flex;flex-direction:column;gap:4px;font-size:14px}#fend .frw b{color:#ffe08a;font-size:17px}'+
+  '#fend button{opacity:0;animation:fin .8s ease 6.2s forwards;margin-top:16px;padding:10px 26px;border-radius:8px;border:1px solid #ffd94a;background:#4a3410;color:#ffe9a8;font:700 15px var(--uif);cursor:pointer}'+
+  '.ftitle{margin:6px 0 0;padding:3px 8px;border-radius:6px;border:1px solid #c9a44a;background:#2a1e0a;font:700 12px/1.4 var(--uif);color:#ffe08a;text-align:center}';
+ document.head.appendChild(st);
+ var _ri=renderInv;renderInv=function(){var r=_ri.apply(this,arguments);try{if(P.tomb&&P.tomb.sun){var j=document.querySelector('#inv .jpas'),host=j||document.querySelector('#inv .stg,#inv .stats');if(host&&!document.querySelector('#inv .ftitle')){var d=document.createElement('div');d.className='ftitle';d.textContent='👑 칭호 · 빛을 되찾은 자';host.parentNode.insertBefore(d,host.nextSibling)}}}catch(e){}return r};
+})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
@@ -5379,11 +5481,7 @@ var FB_DOMAIN='darkhunter.game';
   b.onclick=function(){if(mode=='guest'){sessionStorage.removeItem('dh_mode');location.reload();return}try{saveGame()}catch(e){}push(1);setTimeout(function(){(auth?auth.signOut():Promise.resolve()).then(function(){sessionStorage.removeItem('dh_uid');localStorage.removeItem(SAVEK);location.reload()})},600)};document.body.appendChild(b)}
 })();
 
-</script><style id="cfgfit">/* CFGFIT: 환경설정 창이 화면보다 길면 안에서 스크롤, 제목줄(✕)은 위에 고정 */
-#sndp{max-height:calc(100vh - 66px - 10px)!important;max-height:calc(100dvh - 66px - 10px - env(safe-area-inset-top))!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
-#sndp .cfh{position:sticky;top:-10px;z-index:3;background:#140e0a;margin:-10px -14px 8px!important;padding:10px 14px 7px!important}
-#sndp #cfx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:32px;margin:-6px -8px -6px 0;font-size:20px;cursor:pointer;color:#cbb994}
-</style><style id="mwin">
+</script><style id="mwin">
 /* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
 @media (max-width:640px) and (min-height:481px){
 html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
