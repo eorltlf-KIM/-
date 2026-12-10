@@ -4210,13 +4210,13 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
 <script>
 /* GMB: 도박상인 카인 — 골드 미니게임 3종 (상인 우위 4%) */
 (function(){
- var RTP=.96,T='card',MINB=1000,BET=1000,LB=0;
- var C={on:0,cur:0,hist:[],m:1,n:0,last:null},X={on:0,cur:[],op:[],n:0,dead:0,last:null},Dc={roll:0,a:1,b:1,pick:null,last:null};
+ var RTP=.96,T='slot',MINB=1000,BET=1000,LB=0;
+ var C={on:0,cur:0,hist:[],m:1,n:0,last:null},Dc={roll:0,a:1,b:1,pick:null,last:null};
  function mx(){return Math.max(MINB,P.lvl*1000)}
  function clampB(){BET=Math.max(MINB,Math.min(BET,mx()));}
  function endG(){BET=MINB}
  function f(n){return Math.round(n).toLocaleString()}
- function busy(){return C.on||X.on||Dc.roll}
+ function busy(){return C.on||Dc.roll||(typeof SL!='undefined'&&SL.spin)}
  function pay(w,msg){P.gold+=Math.round(w);try{sfx(w>=BET*5?'fbig':'fok')}catch(e){}if(w>=BET*5){toast('💰 대박! +'+f(w)+'G','#ffd94a')}try{saveGame()}catch(e){}}
  function take(){if(P.gold<BET){toast('골드가 부족해요 ('+f(BET)+'G 필요)','#f66');try{sfx('err')}catch(e){}return false}P.gold-=BET;LB=BET;try{sfx('coin')}catch(e){}return true}
  function rr(){renderNpc()}
@@ -4244,15 +4244,26 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
   if(C.on){var r=C.cur.r,mh=pH(r)>0?C.fair/pH(r)*RTP:0,ml=pL(r)>0?C.fair/pL(r)*RTP:0;
    h+='<div class="gmul">'+(C.n?'현재 <b>×'+m.toFixed(2)+'배'+'</b> · '+f(BET*m)+'G':'첫 번째 예측')+'</div><div class="gact"><button class="gb hi"'+(mh?'':' disabled')+' onclick="gmCard(1)">▲ 높다<small>'+(mh?'×'+mh.toFixed(2)+'배':'불가')+'</small></button><button class="gb lo"'+(ml?'':' disabled')+' onclick="gmCard(-1)">▼ 낮다<small>'+(ml?'×'+ml.toFixed(2)+'배':'불가')+'</small></button><button class="gb out"'+(C.n?'':' disabled')+' onclick="gmCardOut()">💰 그만 받기<small>'+(C.n?f(BET*m)+'G':'1번 이상 맞혀야')+'</small></button></div>'}
   else{h+=res(C)+'<div class="gact"><button class="gb go" onclick="gmCardStart()">🃏 게임 시작 <small>'+f(BET)+'G</small></button></div>'}return h}
- /* 상자 */
- window.gmBoxStart=function(){if(X.on||!take())return;var a=Math.floor(Math.random()*9),b;do{b=Math.floor(Math.random()*9)}while(b==a);X={on:1,cur:[a,b],op:[],fair:1,n:0,last:null};rr()};
- window.gmBox=function(i){if(!X.on||X.op.indexOf(i)>=0)return;var left=9-X.op.length,safe=left-2;X.op.push(i);
-  if(X.cur.indexOf(i)>=0){X.on=0;X.last='lose';X.bad=i;X.lb=LB;endG();try{sfx('err')}catch(e){}}else{X.fair*=left/safe;X.n++;try{sfx('pick')}catch(e){}if(X.n>=7){gmBoxOut();return}}rr()};
- window.gmBoxOut=function(){if(!X.on||!X.n)return;var w=BET*X.fair*RTP;X.on=0;X.last='win';X.lw=w;pay(w);endG();rr()};
- function boxUI(){var h='<div class="gdesc">상자 9개 중 <b>2개에 저주</b>가 숨어 있어요. 안전한 상자를 열수록 배율이 오르고, 저주를 열면 전부 잃어요.</div><div class="ggrid">';
-  for(var i=0;i<9;i++){var o=X.op.indexOf(i)>=0,cur=X.cur.indexOf(i)>=0,show=o||(!X.on&&X.cur.length&&cur);var cls='gbx'+(show?(cur?' bad':' ok'):'')+(X.on&&!o?' can':'');h+='<div class="'+cls+'" onclick="gmBox('+i+')">'+(show?(cur?'💀':'💰'):'📦')+'</div>'}h+='</div>';
-  if(X.on){var m=X.fair*RTP,left=9-X.op.length,nm=X.fair*left/(left-2)*RTP;h+='<div class="gmul">'+(X.n?'현재 <b>×'+m.toFixed(2)+'배'+'</b> · '+f(BET*m)+'G':'상자를 하나 여세요')+' <span class="gnx">다음 상자 ×'+nm.toFixed(2)+'배'+' · 안전 확률 '+Math.round((left-2)/left*100)+'%</span></div><div class="gact"><button class="gb out"'+(X.n?'':' disabled')+' onclick="gmBoxOut()">💰 그만 받기<small>'+(X.n?f(BET*m)+'G':'1개 이상 열어야')+'</small></button></div>'}
-  else h+=res(X)+'<div class="gact"><button class="gb go" onclick="gmBoxStart()">📦 게임 시작 <small>'+f(BET)+'G</small></button></div>';return h}
+ /* 슬롯머신 (장비 그림, 3×3, 가로·세로·대각 8줄) */
+ var SY=[{n:'나무 지팡이',r:0,s:'weapon',w:30,m:.8},{n:'가죽 장화',r:1,s:'boots',w:24,m:1.8},{n:'은 반지',r:1,s:'ring',w:20,m:3.5},{n:'판금 갑옷',r:2,s:'armor',w:12,m:9},{n:'금 목걸이',r:2,s:'amulet',w:8,m:27},{n:'별빛 망토',r:3,s:'cloak',w:4,m:135},{n:'신화 무기',r:4,s:'weapon',w:2,m:900}];
+ var SW=SY.reduce(function(a,b){return a+b.w},0),ICO=null;
+ function ico(i){if(!ICO)ICO=SY.map(function(y){try{return icSvg({name:y.n,rar:y.r,slot:y.s})}catch(e){return '<b>'+y.n[0]+'</b>'}});return ICO[i]}
+ function rs(){var x=Math.random()*SW;for(var i=0;i<SY.length;i++){x-=SY[i].w;if(x<0)return i}return 0}
+ var LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],LNN=['윗줄','가운데 줄','아랫줄','왼쪽 세로','가운데 세로','오른쪽 세로','대각선 ↘','대각선 ↙'];
+ var SL={spin:0,g:[0,1,2,3,4,5,6,0,1].map(function(){return rs()}),win:[],last:null,pull:0};
+ function gridHTML(){var h='<div class="sgrid" id="sgrid">';for(var i=0;i<9;i++){var w=SL.win.some(function(l){return LN[l].indexOf(i)>=0});h+='<div class="scell r'+SY[SL.g[i]].r+(w?' hit':'')+'" data-i="'+i+'">'+ico(SL.g[i])+'</div>'}
+  if(SL.win.length){h+='<svg class="slines" viewBox="0 0 300 300">';SL.win.forEach(function(l){var a=LN[l][0],b=LN[l][2],p=function(k){return [50+(k%3)*100,50+Math.floor(k/3)*100]},A=p(a),B=p(b);h+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'});h+='</svg>'}return h+'</div>'}
+ window.gmPull=function(){if(SL.spin||!take())return;SL.spin=1;SL.win=[];SL.last=null;SL.pull=1;var res=[];for(var i=0;i<9;i++)res.push(rs());
+  rr();var t0=performance.now(),stops=[700,1050,1400],done=[0,0,0];try{sfx('ui')}catch(e){}
+  (function tick(){var t=performance.now()-t0,g=$('sgrid');for(var c=0;c<3;c++){var stop=t>=stops[c];for(var r=0;r<3;r++){var k=r*3+c;SL.g[k]=stop?res[k]:rs();if(g){var el=g.querySelector('[data-i="'+k+'"]');if(el&&(!stop||!done[c])){el.innerHTML=ico(SL.g[k]);el.className='scell r'+SY[SL.g[k]].r+(stop?' land':' spin')}}}if(stop&&!done[c]){done[c]=1;try{sfx('pick')}catch(e){}}}
+   if(t<stops[2]+60){setTimeout(tick,65);return}
+   SL.spin=0;SL.pull=0;var tot=0;SL.win=[];LN.forEach(function(l,li){var a=res[l[0]];if(res[l[1]]==a&&res[l[2]]==a){SL.win.push(li);tot+=SY[a].m}});
+   if(tot>0){var w=BET*tot;SL.last='win';SL.lw=w;SL.lm=tot;pay(w)}else{SL.last='lose';SL.lb=LB;try{sfx('err')}catch(e){}}endG();if(curNpc&&curNpc.id=='gamble')rr()})()};
+ function slotUI(){var h='<div class="gdesc"><b>레버</b>를 당겨 돌리세요! 같은 장비 3개가 <b>가로·세로·대각선</b>으로 이어지면 그 장비 배율만큼 받아요. 여러 줄이면 <b>합산</b>.</div>';
+  h+='<div class="smach"><div class="sframe">'+gridHTML()+'</div><div class="slever'+(SL.pull?' pull':'')+(SL.spin?' dis':'')+'" onclick="gmPull()" title="레버 당기기"><i class="sstick"></i><b class="sknob"></b><span class="sbase"></span></div></div>';
+  if(SL.last=='win')h+='<div class="gmres win">🎉 '+SL.win.length+'줄 · ×'+(Math.round(SL.lm*100)/100)+'배 · '+f(SL.lw)+'G 획득!</div>';else if(SL.last=='lose')h+='<div class="gmres lose">💀 꽝! '+f(SL.lb||0)+'G를 잃었어요</div>';else h+='<div class="gmres"></div>';
+  h+='<div class="gact"><button class="gb go"'+(SL.spin?' disabled':'')+' onclick="gmPull()">🎰 레버 당기기 <small>'+f(BET)+'G</small></button></div>';
+  h+='<div class="spay">'+SY.slice().reverse().map(function(y,ri){var i=SY.length-1-ri;return '<div class="sp r'+y.r+'">'+ico(i)+'<b>×'+y.m+'배</b></div>'}).join('')+'</div><div class="spn">한 줄 기준 배율 · 8줄(가로 3 · 세로 3 · 대각 2)</div>';return h}
  /* 주사위 */
  var DB={hi:{n:'높음',d:'합 8~12',p:15/36,ok:function(a,b){return a+b>=8}},lo:{n:'낮음',d:'합 2~6',p:15/36,ok:function(a,b){return a+b<=6}},sv:{n:'럭키 7',d:'합이 7',p:6/36,ok:function(a,b){return a+b==7}},db:{n:'같은 눈',d:'두 눈이 같음',p:6/36,ok:function(a,b){return a==b}}};
  function dm(k){return Math.floor(RTP/DB[k].p*100)/100}
@@ -4263,10 +4274,11 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
  function diceUI(){var h='<div class="gdesc">주사위 2개를 굴리기 전에 결과를 고르세요. 고른 칸이 맞으면 배율만큼 받아요.</div><div class="gtable dice">'+die(Dc.a)+die(Dc.b)+'<span class="gsum">'+(Dc.roll?'…':'합 '+(Dc.a+Dc.b))+'</span></div>';
   h+=res(Dc)+'<div class="gact dice">';for(var k in DB)h+='<button class="gb'+(Dc.pick==k&&!Dc.roll&&Dc.last?(Dc.last=='win'?' won':' lost'):'')+'"'+(Dc.roll?' disabled':'')+' onclick="gmDice(\''+k+'\')">'+DB[k].n+' <b>×'+dm(k).toFixed(2)+'배'+'</b><small>'+DB[k].d+'</small></button>';return h+'</div>'}
  function res(g){if(g.last=='win')return '<div class="gmres win">🎉 '+f(g.lw)+'G를 받았어요!</div>';if(g.last=='lose')return '<div class="gmres lose">💀 '+f(g.lb||0)+'G를 잃었어요</div>';return '<div class="gmres"></div>'}
+ var _on=window.openNpc;if(typeof openNpc=='function'){var _o=openNpc;openNpc=function(n){if(n&&n.id=='gamble'&&!busy())T='slot';return _o.apply(this,arguments)}}
  window.gmHTML=function(){clampB();var h='<p class="gq">"운은 용기 있는 자의 편이지… 걸어 보겠나?"</p>';
-  h+='<div class="gtabs">'+[['card','🃏 운명의 카드'],['box','📦 저주받은 상자'],['dice','🎲 해골 주사위']].map(function(t){return '<button class="'+(T==t[0]?'on':'')+'" onclick="gmTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="gtabs">'+[['slot','🎰 장비 슬롯'],['card','🃏 운명의 카드'],['dice','🎲 해골 주사위']].map(function(t){return '<button class="'+(T==t[0]?'on':'')+'" onclick="gmTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   if(GV==null)GV=P.gold;setTimeout(gAnim,0);h+='<div class="gbet"><span class="ggold" id="gmG">💰 <b>'+f(GV)+'</b>G</span><span class="gbv">걸 금액 <b>'+f(BET)+'G</b></span><button onclick="gmBet(\'min\')"'+(busy()?' disabled':'')+'>최소</button><button onclick="gmBet(\'h\')"'+(busy()?' disabled':'')+'>½</button><button onclick="gmBet(\'x2\')"'+(busy()?' disabled':'')+'>×2배</button><button onclick="gmBet(\'max\')"'+(busy()?' disabled':'')+'>최대</button></div><div class="glim">최대 '+f(mx())+'G (레벨 × 1,000)</div>';
-  h+='<div class="garea">'+(T=='card'?cardUI():T=='box'?boxUI():diceUI())+'</div>';return h};
+  h+='<div class="garea">'+(T=='slot'?slotUI():T=='card'?cardUI():diceUI())+'</div>';return h};
  var st=document.createElement('style');st.textContent=
  '#npc .gq{margin:0 0 8px;color:#c8b898;font-style:italic}#npc .gtabs{display:flex;gap:5px;margin-bottom:8px}#npc .gtabs button{flex:1;padding:8px 0;background:#0f0b09;border:1px solid #3a2e20;color:#c8b898;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit}#npc .gtabs button.on{border-color:#c98ae0;color:#f0d0ff;background:#24132c}'+
  '#npc .gbet{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#120d0a;border:1px solid #3a2e20;border-radius:7px;padding:7px 8px}#npc .gbet span{font-size:13px;color:#d8c8a8}#npc .gbet span b{color:#ffd94a}#npc .gbet .gbv{margin-left:auto;margin-right:4px}#npc .gbet .gbv b{color:#fff;font-size:15px}#npc .gbet button{padding:5px 9px;background:#1c1510;border:1px solid #5a4a30;color:#e8d8b0;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit}#npc .gbet button:disabled{opacity:.35}'+
@@ -4284,7 +4296,7 @@ html body.mob #top{max-width:calc(100% - 190px)!important}
  '#npc .gtable.dice{align-items:center;gap:14px}#npc .gdie{width:58px;height:58px;border-radius:11px;background:#efe6d0;border:2px solid #8a7a5a;display:grid;grid-template-columns:repeat(3,1fr);padding:7px;box-sizing:border-box;gap:2px;box-shadow:0 3px 8px #000a}#npc .gdie i{border-radius:50%}#npc .gdie i.on{background:#2a1010;box-shadow:inset 0 0 0 1px #000}#npc .gdie.rl{animation:groll .14s linear infinite}@keyframes groll{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}100%{transform:rotate(-12deg)}}#npc .gsum{font-size:18px;color:#ffe08a;font-weight:bold;min-width:52px}'+
  '#npc .gact.dice{display:grid;grid-template-columns:1fr 1fr;gap:6px}#npc .gact.dice .gb{min-width:0}#npc .gact.dice .gb b{color:#ffd94a}#npc .gb.won{border-color:#5ac060;background:#1a3a1c}#npc .gb.lost{border-color:#e05050;background:#3a1414}'+
  '#npc .gmres{text-align:center;font-size:14px;font-weight:bold;min-height:20px;margin:4px 0}#npc .gmres.win{color:#9ef0a0}#npc .gmres.lose{color:#ff9a8a}'+
- 'body.mob.npco.npc-gamble #npc{max-height:86vh!important}body.mob #npc .gtabs button{font-size:12px}';document.head.appendChild(st);
+ '#npc .smach{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}#npc .sframe{padding:8px;border-radius:12px;background:linear-gradient(#3a2a14,#1c1208);border:2px solid #c9a45a;box-shadow:0 0 16px #ffd94a33,inset 0 0 12px #000}#npc .sgrid{position:relative;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:5px}#npc .scell{border-radius:8px;background:radial-gradient(#2a2016,#120c08);border:1px solid #4a3a26;display:flex;align-items:center;justify-content:center}#npc .scell svg{width:50px;height:50px}#npc .scell.r1{border-color:#4a5a9a}#npc .scell.r2{border-color:#9a8a3a}#npc .scell.r3{border-color:#c06a20;box-shadow:inset 0 0 8px #ff8a2a44}#npc .scell.r4{border-color:#c03ae0;box-shadow:inset 0 0 10px #e63cff66}#npc .scell.spin svg{filter:blur(1.5px) brightness(1.2);transform:translateY(3px)}#npc .scell.land{animation:sland .22s ease-out}@keyframes sland{0%{transform:translateY(-10px)}70%{transform:translateY(3px)}100%{transform:none}}#npc .scell.hit{background:radial-gradient(#5a4a14,#2a1e08);border-color:#ffd94a;box-shadow:0 0 12px #ffd94a99;animation:shit .6s ease-in-out infinite alternate}@keyframes shit{to{box-shadow:0 0 20px #ffd94acc}}#npc .slines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#npc .slines line{stroke:#ffe27a;stroke-width:6;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 4px #ffb02a)}#npc .slever{position:relative;width:34px;height:176px;cursor:pointer}#npc .slever.dis{cursor:default;opacity:.85}#npc .sstick{position:absolute;left:14px;top:22px;width:6px;height:120px;background:linear-gradient(90deg,#888,#eee,#777);border-radius:3px;transform-origin:50% 100%;transition:transform .15s}#npc .sknob{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#d02020 55%,#6a0808);box-shadow:0 2px 6px #000a;transition:top .15s}#npc .sbase{position:absolute;left:5px;bottom:14px;width:24px;height:24px;border-radius:6px;background:linear-gradient(#5a4630,#2a1e12);border:1px solid #c9a45a}#npc .slever.pull .sstick{transform:scaleY(.25)}#npc .slever.pull .sknob{top:106px}#npc .slever:not(.dis):hover .sknob{filter:brightness(1.2)}#npc .spay{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}#npc .sp{display:flex;align-items:center;gap:4px;background:#120d0a;border:1px solid #3a2e20;border-radius:6px;padding:2px 5px}#npc .sp svg{width:26px;height:26px;flex:none}#npc .sp b{color:#ffd94a;font-size:12.5px;font-family:var(--uif)}#npc .sp.r3{border-color:#c06a20}#npc .sp.r4{border-color:#c03ae0}#npc .spn{font-size:11px;color:#8a7a60;text-align:center;margin-top:4px}'+'body.mob.npco.npc-gamble #npc{max-height:86vh!important}body.mob #npc .gtabs button{font-size:12px}';document.head.appendChild(st);
 })();
 </script>
 <style id="rtabread">
