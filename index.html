@@ -774,8 +774,9 @@ if(it.scr)return `<div class=tn>${it.name||'소모품'}</div><div class=ts>소�
  for(const k of ks){const ps=AF[k][2]=='/초';h+=`<div class=ta><span>${AF[k][0]}${ps?' (초당)':''}</span><b>+${it.st[k]}${ps?'':AF[k][2]}</b></div>`}return h}
 const AO={weapon:['dmgp','crit','aspd','ls','mp','hp','def','ms'],armor:['hp','def','mp','hpr','mpr','ls','ms'],amulet:['dmgp','crit','aspd','ls','hp','mp','def','ms'],boots:['hp','def','mp','dmgp','crit','aspd','ls','ms'],cloak:['dr','rdr','lowdr','hspd','ecd','shb','potcd','thorn'],ring:['xp','gf','mf','mpc','pk']};
 const afOrd=it=>{const o=AO[it.slot]||Object.keys(AF);return Object.keys(it.st).sort((a,b)=>o.indexOf(a)-o.indexOf(b))};
-const stkN=ty=>P.inv.reduce((a,i)=>a+(i.scr&&i.ty==ty?i.n:0),0),stkRoom=ty=>P.inv.reduce((a,i)=>a+(i.scr&&i.ty==ty?20-i.n:0),0)+(24-P.inv.length)*20,shN=()=>stkN('sheet');
-function addStk(ty,n){let left=n;for(const i of P.inv)if(i.scr&&i.ty==ty&&i.n<20&&left>0){const t=Math.min(20-i.n,left);i.n+=t;left-=t}while(left>0&&P.inv.length<24){const t=Math.min(20,left);P.inv.push(Object.assign({scr:1,ty,n:t,slot:'scr'},STK[ty]));left-=t}return n-left}
+const stkN=ty=>P.inv.reduce((a,i)=>a+(i.scr&&i.ty==ty?i.n:0),0),stkRoom=ty=>P.inv.reduce((a,i)=>a+(i.scr&&i.ty==ty?stMax(ty)-i.n:0),0)+(24-P.inv.length)*stMax(ty),shN=()=>stkN('sheet');
+function stMax(ty){return ty=='light'?99:20}
+function addStk(ty,n){const M=stMax(ty);let left=n;for(const i of P.inv)if(i.scr&&i.ty==ty&&i.n<M&&left>0){const t=Math.min(M-i.n,left);i.n+=t;left-=t}while(left>0&&P.inv.length<24){const t=Math.min(M,left);P.inv.push(Object.assign({scr:1,ty,n:t,slot:'scr'},STK[ty]));left-=t}return n-left}
 function useStk(ty){for(let i=0;i<P.inv.length;i++){const it=P.inv[i];if(it.scr&&it.ty==ty){it.n--;if(it.n<=0)P.inv.splice(i,1);return true}}return false}
 var IBN={
 '나무 지팡이':function(c){return '<path d="M16 58 Q20 46 24 40 Q30 30 34 24" stroke="#7a4a22" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M16 58 Q20 46 24 40 Q30 30 34 24" stroke="#a8703a" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M34 24 q-2-12 8-16 q10 0 10 10 q-2 8-10 8 q-6 0-6-6 q0-4 4-4" stroke="#7a4a22" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="17" r="7" fill="'+c.gem+'" opacity=".25"/><circle cx="42" cy="17" r="3.6" fill="'+c.gem+'"/><path d="M24 40 q-8-2-10-8 q6 0 10 4z" fill="#5e8a3a" stroke="'+c.line+'" stroke-width="1"/><path d="M28 34 l-4-3" stroke="'+c.line+'" stroke-width="1.2"/>'},
@@ -4416,7 +4417,7 @@ var __skst=document.createElement('style');__skst.textContent='#nsl h3 .nslic{di
  var SO={weapon:0,armor:1,cloak:2,amulet:3,ring:4,boots:5,helm:6,gloves:7};
  window.sortInv=function(){var eq=[],sc={};P.inv.forEach(function(it){if(!it)return;if(it.scr){var k=it.ty;if(!sc[k])sc[k]={it:it,n:0};sc[k].n+=it.n||1}else eq.push(it)});
   eq.sort(function(a,b){return (b.rar-a.rar)||((SO[a.slot]??9)-(SO[b.slot]??9))||((b.il||0)-(a.il||0))||String(a.name).localeCompare(String(b.name))});
-  var out=eq.slice(),ord=['tbox','sheet','light','mbox'];Object.keys(sc).sort(function(a,b){return (ord.indexOf(a)<0?9:ord.indexOf(a))-(ord.indexOf(b)<0?9:ord.indexOf(b))}).forEach(function(k){var n=sc[k].n,base=sc[k].it;while(n>0){var t=Math.min(20,n);out.push(Object.assign({},base,{n:t}));n-=t}});
+  var out=eq.slice(),ord=['tbox','sheet','light','mbox'];Object.keys(sc).sort(function(a,b){return (ord.indexOf(a)<0?9:ord.indexOf(a))-(ord.indexOf(b)<0?9:ord.indexOf(b))}).forEach(function(k){var n=sc[k].n,base=sc[k].it;while(n>0){var t=Math.min(typeof stMax=='function'?stMax(k):20,n);out.push(Object.assign({},base,{n:t}));n-=t}});
   if(out.length>24){/* 합친 뒤에도 넘치면 원래대로 */return false}P.inv=out;return true};
  window.invSortBtn=function(){if(!sortInv())return toast('정리할 수 없어요','#f66');try{document.querySelectorAll('.cell.msel').forEach(function(e){e.classList.remove('msel')})}catch(e){}renderInv();try{sfx('ui')}catch(e){}toast('🧹 가방을 정리했어요','#9cf');try{saveGame()}catch(e){}};
  function put(){var inv=$('inv');if(!inv||inv.classList.contains('hid'))return;var ft=inv.querySelector('.ft');if(!ft||ft.querySelector('.isb'))return;var b=document.createElement('button');b.className='isb';b.innerHTML='🧹 정리';b.title='등급 높은 순으로 정리 (소모품은 뒤로)';b.onclick=function(e){e.stopPropagation();invSortBtn()};ft.appendChild(b)}
@@ -4943,7 +4944,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   {n:'행운의 등불',ic:'🍀',c:'#7aff8a',d:'아이템 발견 +15 · 골드 획득 +10%',f:function(s){s.mf+=15;s.gf+=10}},
   {n:'지혜의 등불',ic:'📖',c:'#c9a0ff',d:'경험치 +8%',f:function(s){s.xp+=8}},
   {n:'태양의 등불',ic:'☀️',c:'#ffe27a',d:'받는 피해 −5% · 치명타 확률 +2%',f:function(s){s.dr+=5;s.crit+=2}}];
- var CS=[2,4,6,9,13,18],CG=[5000,20000,50000,100000,200000,400000],R0=400,ANG=[15,75,135,195,255,315];
+ var CS=[8,16,24,36,52,72],CG=[5000,20000,50000,100000,200000,400000],R0=400,ANG=[15,75,135,195,255,315];
  window.LAMPS=LM;
  function lit(){return Math.max(0,Math.min(6,P.tomb.lamp||0))}function sh(){return stkN('light')}
  STK.light={name:'빛의 조각',rar:3,il:0};
@@ -4951,7 +4952,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  window.lightUse=function(){toast('🕯️ 마을 광장의 등불을 눌러 빛의 조각을 쓰세요 (보유 '+sh()+'개)','#ffe27a')};
  function spend(n){for(var i=0;i<n;i++)useStk('light');try{renderInv()}catch(e){}}
  function mig(){var o=P.tomb.lt||0;if(o>0){var g=addStk('light',o);P.tomb.lt=o-g;if(g)try{renderInv()}catch(e){}}}mig();setInterval(mig,5000);
- var _t0=tipHTML0;tipHTML0=function(it){if(it&&it.scr&&it.ty=='light')return '<div class=tn style="color:#ffe27a">✦ 빛의 조각</div><div class=ts>희귀 재료 · 중첩 '+it.n+'/20</div><hr class=tl><div>꺼진 마을 등불을 다시 밝히는 데 쓰는 조각.<br>마을 광장의 등불을 눌러 사용하세요.</div><div style="color:#c8b898;font-size:12.5px;margin-top:4px">몬스터가 아주 드물게 떨어뜨리며, 높은 레벨 사냥터일수록 조금 더 잘 나와요.</div><div style="color:#f8a08a;font-size:12.5px;margin-top:6px">🚫 판매 불가 · 버리려면 바닥에 끌어다 놓기</div>';return _t0(it)};
+ var _t0=tipHTML0;tipHTML0=function(it){if(it&&it.scr&&it.ty=='light')return '<div class=tn style="color:#ffe27a">✦ 빛의 조각</div><div class=ts>희귀 재료 · 중첩 '+it.n+'/99</div><hr class=tl><div>꺼진 마을 등불을 다시 밝히는 데 쓰는 조각.<br>마을 광장의 등불을 눌러 사용하세요.</div><div style="color:#c8b898;font-size:12.5px;margin-top:4px">몬스터가 아주 드물게 떨어뜨리며, 높은 레벨 사냥터일수록 조금 더 잘 나와요.</div><div style="color:#f8a08a;font-size:12.5px;margin-top:6px">🚫 판매 불가 · 버리려면 바닥에 끌어다 놓기</div>';return _t0(it)};
  window.LAMPN=lit();setInterval(function(){window.LAMPN=lit()},500);
  LM.forEach(function(l,i){var a=ANG[i]*Math.PI/180;NPCS.push({id:'lamp'+i,name:'빛의 등불',icon:'🕯️',x:TC+Math.cos(a)*R0,y:TC+Math.sin(a)*R0,col:'#222',skin:'#ccc',helm:'#333',can:'#333',lamp:i})});
  /* 보너스 */
