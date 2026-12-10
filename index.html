@@ -4944,7 +4944,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
   {n:'행운의 등불',ic:'🍀',c:'#7aff8a',d:'아이템 발견 +15 · 골드 획득 +10%',f:function(s){s.mf+=15;s.gf+=10}},
   {n:'지혜의 등불',ic:'📖',c:'#c9a0ff',d:'경험치 +8%',f:function(s){s.xp+=8}},
   {n:'태양의 등불',ic:'☀️',c:'#ffe27a',d:'받는 피해 −5% · 치명타 확률 +2%',f:function(s){s.dr+=5;s.crit+=2}}];
- var CS=[8,16,24,36,52,72],CG=[5000,20000,50000,100000,200000,400000],R0=400,ANG=[15,75,135,195,255,315];
+ var CS=[8,16,24,36,52,72],CG=[10000,40000,100000,200000,400000,800000],R0=400,ANG=[15,75,135,195,255,315];
  window.LAMPS=LM;
  function lit(){return Math.max(0,Math.min(6,P.tomb.lamp||0))}function sh(){return stkN('light')}
  STK.light={name:'빛의 조각',rar:3,il:0};
@@ -4959,7 +4959,7 @@ body.mob #npc .dun .dn{font-size:13.5px}body.mob #npc .dun .mlv{font-size:11px}b
  var _rc=recalc;recalc=function(){var r=_rc.apply(this,arguments);try{for(var i=0;i<lit();i++)LM[i].f(S);P.hp=Math.min(P.hp,S.hp);P.mp=Math.min(P.mp,S.mp)}catch(e){}return r};try{recalc()}catch(e){}
  /* 빛의 조각 드랍 */
  function gain(n,m){for(var q=0;q<n;q++)loot.push({k:'lt',x:m.x+R(-18,18),y:m.y+R(-12,12)});txt(m.x,m.y-62,'✦ 빛의 조각!','#ffe27a');var x=m.x,y=m.y;for(var i=0;i<10;i++)sparks.push({x:x,y:y-20,vx:R(-60,60),vy:R(-120,-30),life:.8,t:0,c:i%2?'#fff6c0':'#ffd94a',r:R(1.5,3)})}
- var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&P.zone=='field'){var lm=1+(m.l||1)/60,ch=(m.boss||m.rfg)?Math.min(.5,.15*lm):m.gob?.3:m.el?.015*lm:.001*lm;if(Math.random()<ch)gain(1,m)}}catch(e){}return r};
+ var _k=kill;kill=function(m){var r=_k.apply(this,arguments);try{if(m&&!m.alt&&!m.spl&&P.zone=='field'){var lm=1+(m.l||1)/60,ch=(m.boss||m.rfg)?Math.min(.3,.075*lm):m.gob?.2:m.el?.0075*lm:.0005*lm;if(Math.random()<ch)gain(1,m)}}catch(e){}return r};
  /* 등불 그리기 */
  function drawLamp(n,X,Y,hv){var i=n.lamp,on=i<lit(),L=LM[i],T=tt,nx=i==lit(),can=nx&&sh()>=CS[i]&&P.gold>=CG[i];ctx.save();
   ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(X,Y+2,20,7,0,0,7);ctx.fill();
