@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796911744";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796912195";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -2564,7 +2564,7 @@ addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.targ
  if(!Array.isArray(P.hk))P.hk=[null,null,null];
  function fix(){if(!Array.isArray(P.hk))P.hk=[null,null,null];while(P.hk.length<3)P.hk.push(null);P.hk.length=3;for(var k=0;k<3;k++)if(!valid(P.hk[k]))P.hk[k]=null;
   if(!P._hkInit){P._hkInit=1;if(P.hk.every(function(x){return x==null})){var c=[];for(var i=0;i<nSlots();i++)if(i!==P.slot&&sk(SN(i).id))c.push(i);for(var k2=0;k2<3&&k2<c.length;k2++)P.hk[k2]=c[k2]}}}
- window.hkUse=function(k){fix();var i=P.hk[k];if(i==null)return toast('스킬 트리(T)에서 스킬을 '+(k+1)+'번 칸으로 끌어다 장착하세요','#fc6');useSkill(i)};
+ window.hkUse=function(k){fix();var i=P.hk[k];if(i==null)return toast('스킬 트리(T)에서 스킬을 '+(k+1)+'번 칸으로 끌어다 놓거나, 아이콘을 더블클릭해 장착하세요','#fc6');useSkill(i)};
  function slotHTML(k){var i=P.hk[k];if(i==null)return'<div class="hks emp" data-k="'+k+'"><b>'+(k+1)+'</b><span class="em">끌어서<br>장착</span></div>';var n=SN(i),r=sk(n.id);return'<div class="hks on'+(r?'':' lock')+'" data-k="'+k+'" title="'+n.n+' · MP '+mpC(n)+' · '+(k+1)+'번 키"><b>'+(k+1)+'</b>'+skIcon(n.id,i>=3&&i!=5&&i!=6&&i!=7?'j':S.wt,42)+'<u></u><span class="cdt"></span></div>'}
  function draw(){fix();var L=$('hL');if(!L)return;var b=$('hkb');if(!b){b=document.createElement('div');b.id='hkb'}if(b.parentElement!==L||L.firstChild!==b)L.insertBefore(b,L.firstChild);b.innerHTML=slotHTML(0)+slotHTML(1)+slotHTML(2);document.querySelectorAll('#chips .chip').forEach(function(c,k){var i=P.hk[k];c.innerHTML=i==null?(k+1)+'':'<span style="position:relative;display:inline-block">'+skIcon(SN(i).id,i>=3&&i!=5&&i!=6&&i!=7?'j':S.wt,30)+'<b style="position:absolute;left:-2px;top:-4px;font-size:11px;color:#ffd94a;text-shadow:0 0 3px #000">'+(k+1)+'</b></span>'})}
  var _bb=buildBar;buildBar=function(){var r=_bb.apply(this,arguments);draw();return r};
@@ -2585,6 +2585,18 @@ addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.targ
   else if(d.src.k!=null){P.hk[d.src.k]=null;sfx('uneq')}
   buildBar();if(!$('tree').classList.contains('hid'))renderTree();try{saveGame()}catch(_){}}
  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',function(){document.body.classList.remove('hkdrag');if(D){if(D.g)D.g.remove();if(D.tg&&D.tg.el)D.tg.el.classList.remove('hkdrop');D=null}},true);
+ /* 더블클릭 장착: 스킬 아이콘 더블클릭 → 비어 있는 1~3번 칸에 자동 장착 (한 번 클릭 = 기존처럼 랭크업, 더블클릭 때는 랭크업 안 함) */
+ var dbT=null,pass=0;
+ function quickEq(nd){var i=treeIdx(nd);if(i==null||!sk(SN(i).id))return;fix();
+  var have=P.hk.indexOf(i);if(have>=0){toast(SN(i).n+' — 이미 '+(have+1)+'번 칸에 있어요','#cdbf9f');return}
+  var k=P.hk.indexOf(null);if(k<0){try{sfx('err')}catch(_){}toast('빈 칸이 없어요 — 끌어다 놓으면 바꿔 넣을 수 있어요','#fc6');return}
+  P.hk[k]=i;try{sfx('skEq')}catch(_){}toast(SN(i).n+' → '+(k+1)+'번 칸','#ffd94a');buildBar();
+  var el=document.querySelector('#hkb .hks[data-k="'+k+'"]');if(el){el.classList.add('hkdrop');setTimeout(function(){el.classList.remove('hkdrop')},450)}
+  if(!$('tree').classList.contains('hid'))renderTree();try{saveGame()}catch(_){}}
+ document.addEventListener('click',function(e){if(pass||IS_TOUCH)return;var ni=e.target.closest&&e.target.closest('#tree .node.dg .ni');if(!ni)return;var nd=ni.closest('.node');
+  e.stopImmediatePropagation();e.preventDefault();
+  if(e.detail>=2){clearTimeout(dbT);dbT=null;quickEq(nd);return}
+  clearTimeout(dbT);var tg=e.target;dbT=setTimeout(function(){dbT=null;if(!document.body.contains(tg))return;pass=1;try{tg.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))}finally{pass=0}},260)},true);
  setTimeout(function(){fix();buildBar()},400);
 })();
 
