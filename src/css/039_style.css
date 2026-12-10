@@ -1,0 +1,4 @@
+
+.sk .bcdt{position:absolute!important;inset:0!important;left:0!important;top:0!important;display:flex!important;align-items:center;justify-content:center;font:900 36px/1 'Pretendard','Noto Sans KR',sans-serif!important;color:#fff!important;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 2px 6px #000,0 0 12px #000a;pointer-events:none;z-index:6;letter-spacing:-1px;margin:0!important;padding:0!important}
+body.mob .sk .bcdt{font-size:34px!important}
+#esl.sk .bcdt{font-size:30px!important}body.mob #esl.sk .bcdt{font-size:26px!important}

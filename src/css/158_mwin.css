@@ -1,0 +1,19 @@
+
+/* MWIN: 모바일 세로 화면 — 큰 창(가방·룬·소환·스킬·숙련)을 화면 전체 시트로 */
+@media (max-width:640px) and (min-height:481px){
+html body.mob:not(.npco) #inv.panel,html body.mob #tree.panel,html body.mob #pet.panel,html body.mob #nsl.panel,html body.mob #gacha.panel{
+ left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;
+ transform:none!important;border-width:0!important;border-radius:0!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px calc(14px + env(safe-area-inset-bottom))!important;background:#16110d!important;z-index:30!important}
+html body.mob #tip,html body.mob #tip2{z-index:60!important}
+html body.mob:not(.npco) #inv.panel>h3,html body.mob #tree.panel>h3,html body.mob #pet.panel>h3,html body.mob #nsl.panel>h3,html body.mob #gacha.panel>h3{
+ position:sticky;top:0;z-index:5;margin:0 -12px 8px!important;padding:calc(10px + env(safe-area-inset-top)) 52px 9px 12px!important;background:#16110d!important;border-bottom:1px solid #3a2e20;
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;box-sizing:border-box;font-size:17px!important;line-height:1.25}
+html body.mob:not(.npco) #inv.panel>h3 .x,html body.mob #tree.panel>h3 .x,html body.mob #pet.panel>h3 .x,html body.mob #nsl.panel>h3 .x,html body.mob #gacha.panel>h3 .x{
+ position:absolute;right:4px;top:calc(4px + env(safe-area-inset-top));width:44px;height:44px;display:flex!important;align-items:center;justify-content:center;font-size:24px!important;margin:0!important;float:none!important;color:#cbb994}
+html body.mob:not(.npco) #inv .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+html body.mob:not(.npco) #inv .grid .cell{width:auto!important;height:auto!important;aspect-ratio:1/1;min-width:0!important}
+html body.mob:not(.npco) #inv .eq.doll{max-width:360px;margin-left:auto!important;margin-right:auto!important}
+html body.mob #pet .pgrid{grid-template-columns:repeat(5,1fr)!important}
+html body.mob #tree.panel>h3 small,html body.mob #tree.panel>h3 span:not(.x){font-size:13px}
+}

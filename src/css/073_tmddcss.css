@@ -1,0 +1,23 @@
+
+#tm{gap:8px}
+#tm #tmInv,#tm #tmMenu{width:auto!important;height:40px;padding:6px 10px!important;gap:6px;justify-content:center;flex-direction:row}
+#tm #tmMenu .ic{font-size:18px;line-height:1;color:#e8d8b0}
+#tm #tmMenu.on{border-color:#e0b860;background:#2a1f12}
+#tm #tmmb:empty{display:none}
+#tm #tmmb{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d22;color:#fff;font:bold 12px/20px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #1a1410}
+#tmdd{display:none;position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;gap:3px;padding:6px;min-width:178px;background:#1a1410f5;border:2px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #000a;z-index:9}
+#tmdd.on{display:flex}
+#tm #tmdd button{width:100%!important;height:40px!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:6px 10px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;font-size:14px}
+#tm #tmdd button:hover{background:#2a1f12!important;border-color:#5a4a30!important}
+#tm #tmdd button .ic{font-size:19px!important;transform:none!important}
+#tm #tmdd button .lb{font-size:14px!important;margin:0!important}
+#tm #tmdd button kbd{display:inline-block!important;margin-left:auto}
+#tm #tmdd button b:not(:empty){position:static!important;order:2;margin-left:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#d22;color:#fff;font:bold 11px/18px Arial,sans-serif;text-align:center;box-shadow:none}
+#tm #tmdd button kbd{order:3}
+#tm #tmdd button.lk .lki{left:2px!important;top:2px!important}
+body.mob #tm #tmInv,body.mob #tm #tmMenu{width:auto!important;height:40px!important;padding:0 9px!important;flex-direction:row!important;gap:4px!important}
+body.mob #tm #tmInv .lb,body.mob #tm #tmMenu .lb{font-size:12px!important;margin:0!important}
+body.mob #tm #tmInv .ic{transform:scale(.85)}
+body.mob #tmdd{min-width:160px}
+body.mob #tm #tmdd button kbd{display:none!important}
+html body.mob #top{max-width:calc(100% - 190px)!important}

@@ -1,0 +1,8 @@
+/* ===== 신화 판매 확인 ===== */
+function confirmBox(html,okT,onOk){const o=document.createElement('div');o.id='cfm';o.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center';
+ o.innerHTML=`<div style="background:#1a1410;border:2px solid #e63cff;border-radius:10px;padding:18px 20px;width:min(340px,88vw);color:#e8dcc0;text-align:center;box-shadow:0 0 24px rgba(230,60,255,.35);font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">${html}<div style="display:flex;gap:10px;margin-top:14px"><button class=nb id=cfmN style="flex:1;margin:0">취소</button><button class=nb id=cfmY style="flex:1;margin:0;background:#4a1450;border-color:#e63cff;color:#ffd9fb">${okT}</button></div></div>`;
+ document.body.appendChild(o);const close=()=>o.remove();o.querySelector('#cfmN').onclick=close;o.querySelector('#cfmY').onclick=()=>{close();onOk()};o.addEventListener('click',e=>{if(e.target===o)close()})}
+var _sellInvM=sellInv;sellInv=function(i){const it=P.inv[i];if(!it||it.rar!=4)return _sellInvM(i);$('tip').style.display='none';
+ confirmBox(`<div style="font-size:15px;color:#e63cff;font-weight:bold;margin-bottom:8px">✦ 특별한 장비입니다 ✦</div><div style="color:#ffd9fb;margin-bottom:6px">${it.en?'+'+it.en+' ':''}${it.name}${it.bt?' '+'★'.repeat(it.bt):''}</div><div>신화 장비입니다. 정말 판매하시겠습니까?</div><div style="color:#ffd94a;margin-top:6px">판매 가격: ${price(it)}G</div>`,'판매',()=>{const j=P.inv.indexOf(it);if(j>=0)_sellInvM(j)})};
+setInterval(()=>{const b=document.getElementById('rcb'),c=document.getElementById('rcp');if(!b)return;b.classList.toggle('dis',P.zone=='town');const k=P.rc>0?1-P.rc/1.5:0;c.setAttribute('stroke-dashoffset',String(125.7*(1-k)))},50);
+

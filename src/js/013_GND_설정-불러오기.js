@@ -1,0 +1,1 @@
+/* GND 설정 불러오기 */(function(){try{if(localStorage.getItem('arpg_gnd')=='0'){window.GND_ON=window.GNDM_ON=false}}catch(e){}})();

@@ -1,0 +1,5 @@
+
+#chips .chip{position:relative;overflow:hidden}
+#chips .chip .ccd{position:absolute;left:0;right:0;bottom:0;height:0;background:#000b;pointer-events:none;z-index:2}
+#chips .chip .cct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 15px/1 sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:3}
+#chips .chip.cdn{border-color:#5a4a30!important}

@@ -1,0 +1,4 @@
+
+:root{--uif:Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#bartip,#bartip *,#tip,#tip2,.panel,.panel button,.panel input,.panel select,#top,#toast,#tm,#tm button,#tmdd,#lvp,#stbar,#pmm,#ulb,.ncard,#msk,#fmap,#rpop,#cfm,#mbars,#chips,#hL .sk small,#zmp,#gdp,#guide{font-family:var(--uif)!important}
+#bartip .btD,#bartip .btN{letter-spacing:-.1px}

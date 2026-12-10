@@ -1,0 +1,1 @@
+:root{color-scheme:only dark}@media (prefers-color-scheme:dark){:root{--pcs:dark}}@media (prefers-color-scheme:light){:root{--pcs:light}}html,body{background:#000}svg,canvas,img{forced-color-adjust:none}

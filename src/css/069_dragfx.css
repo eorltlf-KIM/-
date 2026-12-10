@@ -1,0 +1,6 @@
+
+@keyframes hkpulse{0%,100%{box-shadow:0 0 0 2px #ffd94a66,0 0 8px #ffb02a55;border-color:#c9a45a}50%{box-shadow:0 0 0 3px #ffd94acc,0 0 22px #ffcf4acc;border-color:#ffe08a}}
+body.hkdrag #hkb .hks,body.hkdrag #hL .sk.big,body.hkdrag #chips .chip{animation:hkpulse .7s ease-in-out infinite!important;border-color:#ffd94a!important;position:relative}
+body.hkdrag #hkb .hks::after,body.hkdrag #hL .sk.big::after,body.hkdrag #chips .chip::after{content:'';position:absolute;inset:0;background:rgba(255,217,74,.12);pointer-events:none;border-radius:inherit}
+body.hkdrag #hkb .hks.hkdrop,body.hkdrag #hL .sk.big.hkdrop,body.hkdrag #chips .chip.hkdrop{animation:none!important;transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 28px #ffe08a!important;border-color:#fff!important}
+body.hkdrag #hkb .hks.hkdrop::after,body.hkdrag #hL .sk.big.hkdrop::after,body.hkdrag #chips .chip.hkdrop::after{background:rgba(255,240,180,.3)}

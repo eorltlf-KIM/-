@@ -1,0 +1,4 @@
+/* CFGFIT: 환경설정 창이 화면보다 길면 안에서 스크롤, 제목줄(✕)은 위에 고정 */
+#sndp{max-height:calc(100vh - 66px - 10px)!important;max-height:calc(100dvh - 66px - 10px - env(safe-area-inset-top))!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#sndp .cfh{position:sticky;top:-10px;z-index:3;background:#140e0a;margin:-10px -14px 8px!important;padding:10px 14px 7px!important}
+#sndp #cfx{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:32px;margin:-6px -8px -6px 0;font-size:20px;cursor:pointer;color:#cbb994}
