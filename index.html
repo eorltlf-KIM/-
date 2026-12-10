@@ -4814,6 +4814,11 @@ function tboxSvg(){return '<svg class=ico viewBox="0 0 64 64"><defs><linearGradi
   ctx.lineWidth=3;ctx.strokeStyle='#000';for(var i=0;i<parts.length;i++){ctx.strokeText(parts[i].n,x,ty);ctx.fillStyle=parts[i].c;ctx.fillText(parts[i].n,x,ty);x+=ws[i]+gap}
   ctx.restore()};
 })();
+</script>
+<script>
+/* MOBLIGHT: 모바일은 조명 효과 끔(시야 확보), PC만 설정에서 켜고 끄기 */
+(function(){function f(){if(document.body.classList.contains('mob')||(typeof IS_TOUCH!='undefined'&&IS_TOUCH)){GFX=false;var c=$('gfx');if(c)c.checked=false}}f();setInterval(f,1000);
+ var st=document.createElement('style');st.textContent='body.mob label.ck:has(#gfx){display:none!important}';document.head.appendChild(st)})();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
