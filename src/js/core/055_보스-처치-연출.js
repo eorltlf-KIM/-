@@ -5,11 +5,11 @@
  function cl(v){return v<0?0:v>1?1:v}
  function sm(a,b,v){v=cl((v-a)/(b-a));return v*v*(3-2*v)}
  function gl(X,Y,r,col,al){if(al<=0)return;var g=ctx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba('+col+','+al+')');g.addColorStop(1,'rgba('+col+',0)');ctx.fillStyle=g;ctx.fillRect(X-r,Y-r,r*2,r*2)}
- function sprite(b,X,Y,o2){var m=b.m,v=MV[m.t.n]||{},s=b.s,o=Object.assign({d:b.dr},v);if(o2)Object.assign(o,o2);try{fig(X,Y,s,o)}catch(_){}}
+ function sprite(b,X,Y,o2){var m=b.m,v=MV[m.t.n]||{},s=b.s,o=Object.assign({d:b.dr},v);if(window.BOSSHQ&&BOSSHQ[m.t.n]){try{BOSSHQ[m.t.n](X,Y,s,b.dr,{ac:0,hp:1,mh:1,dead:1})}catch(_){}return}if(o2)Object.assign(o,o2);try{fig(X,Y,s,o)}catch(_){}}
  function now(b){return window.__BT!=null?window.__BT:(performance.now()-b.t0)/1000}
  var DUR={A:3.6,B:3.6,C:3.2};
  /* A: 재의 붕괴 */
- function drA(b,e){var X=sx(b.x,b.y),Y=sy(b.x,b.y),s=b.s,h=s*70;
+ function drA(b,e){var X=sx(b.x,b.y),Y=sy(b.x,b.y),s=b.s,h=s*((window.BOSSHQ&&BOSSHQ[b.m.t.n])?96:70);
   var sink=sm(.3,1.6,e),dis=sm(1.3,2.5,e);
   // 바닥 그을음
   ctx.save();ctx.globalAlpha=sm(.2,1.2,e)*(1-sm(3,3.6,e));var g=ctx.createRadialGradient(X,Y,0,X,Y,s*40);g.addColorStop(0,'rgba(10,4,2,.85)');g.addColorStop(.6,'rgba(20,8,4,.4)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(X,Y,s*40,s*18,0,0,7);ctx.fill();ctx.restore();
