@@ -44,12 +44,22 @@
  function onFirst(L){try{if(L.c==S.wt){var idx=L.i<3?L.i:L.i+2;if(idx!=null){var cur=SN(P.slot);if(!cur||!(P.sk[cur.id]>0))P.slot=idx}}buildBar();if(typeof eHud=='function')eHud(1)}catch(_){}
   hideCard();toast('✨ '+L.n.n+' 습득! '+(MOB()?'큰 스킬 버튼':'왼클릭 칸')+'에 넣었어요 — 이제 던전 안내인 가르에게 가보세요','#ffd94a');
   setTimeout(function(){try{if(!$('tree').classList.contains('hid')&&!canSpend())tog('tree')}catch(_){}},1400);try{saveGame()}catch(_){}}
+ /* 새로 배운 스킬은 빈 단축 칸(1·2·3)에 자동으로 넣기 (큰 칸·단축 칸에 이미 있으면 그대로) */
+ var prevR=null,prevL=null;
+ function autoSlot(){var ns=(TREE[S.wt]&&TREE[S.wt].nodes)||[],cur={};ns.forEach(function(n){cur[n.id]=P.sk[n.id]||0});
+  var nNew=0;if(prevR)ns.forEach(function(n){if(prevR[n.id]===0&&cur[n.id]>0)nNew++});var jump=Math.abs((P.lvl||1)-(prevL||P.lvl))>1;prevL=P.lvl;
+  if(prevR&&nNew==1&&!jump){for(var i=0;i<ns.length;i++){var n=ns[i];if(n.act=='E')continue;if(prevR[n.id]===0&&cur[n.id]>0){var idx=i<3?i:i+2;if(!Array.isArray(P.hk))P.hk=[null,null,null];if(P.slot===idx||P.hk.indexOf(idx)>=0)continue;
+     var cs=SN(P.slot);if(!cs||!(P.sk[cs.id]>0)){P.slot=idx;toast('✨ '+n.n+' → '+(MOB()?'큰 스킬 버튼':'왼클릭 칸'),'#ffd94a')}
+     else{var e=P.hk.indexOf(null);if(e<0)for(var j=0;j<P.hk.length;j++){var h=SN(P.hk[j]);if(P.hk[j]==null||!h||!(P.sk[h.id]>0)){e=j;break}}if(e>=0){P.hk[e]=idx;toast('✨ '+n.n+' → '+(e+1)+'번 칸에 넣었어요','#ffd94a')}}
+     try{buildBar();if(typeof eHud=='function')eHud(1)}catch(_){}}}}
+  prevR=cur}
  /* 레벨업 감지 → 전투가 잠잠할 때 스킬 창 */
  var AUTO=true;try{AUTO=localStorage.getItem('arpg_lvtree')!=='0'}catch(_){}
  var lastLv=P.lvl,pend=0;
  function calm(){if(P.zone=='town')return true;var lc=window.mpLastC?mpLastC():-99;if(tt-lc<1.5)return false;for(var i=0;i<mon.length;i++){var m=mon[i];if(!m.dead&&m.ag&&hyp(m.x-P.x,m.y-P.y)<260)return false}return true}
  setInterval(function(){try{
    var L=learned();if(L&&!had){had=true;onFirst(L)}else if(!L)had=false;
+   autoSlot();
    var tourOn=window.TOUR&&TOUR()&&!TOUR().done,wel=$('welcome')&&!$('welcome').classList.contains('hid');
    var q=card.querySelector('.skgSl');if(q)q.textContent=MOB()?'큰 스킬 버튼':'왼클릭 칸';var show=!L&&P.zone=='town'&&!tourOn&&!wel&&!P.dead&&$('tree').classList.contains('hid')&&$('npc').classList.contains('hid');card.classList.toggle('on',!!show);
    var pm=$('tmMenu');if(pm)pm.classList.toggle('skgp',!L&&!tourOn);
