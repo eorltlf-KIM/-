@@ -51,7 +51,7 @@ function closeWelcome(){$('welcome').classList.add('hid');try{localStorage.setIt
 addEventListener('keydown',e=>{if(!$('welcome').classList.contains('hid')){if(e.key=='Enter'||e.key=='Escape'){closeWelcome();e.preventDefault();e.stopImmediatePropagation()}return}if(e.key=='F1'){e.preventDefault();togHelp()}},true);
 const eq0=Object.assign({},P.eq);let fv=false,fin=false,last='';
 let su=false;{const _us=useSkill;useSkill=function(i){const c0=P.cd[i]||0,r=_us.apply(this,arguments);if((P.cd[i]||0)>c0)su=true;return r}}
-const Q=[['던전 안내인 가르에게 가서 던전 입장',()=>fv],['왼클릭으로 얼음 폭풍 써 보기',()=>su||P.kills>0],['몬스터 10마리 처치',()=>P.kills>=10],['더 좋은 장비를 얻어 장착하기',()=>['weapon','armor','amulet','boots'].some(k=>P.eq[k]&&P.eq[k]!==eq0[k])],['귀환 버튼(H)으로 마을에 돌아오기',()=>fv&&P.zone=='town']];
+const Q=[['스킬 창에서 마법 1개 배우기',()=>!!(window.skLearned&&skLearned())||fv],['던전 안내인 가르에게 가서 던전 입장',()=>fv],['왼클릭으로 배운 마법 써 보기',()=>su||P.kills>0],['몬스터 10마리 처치',()=>P.kills>=10],['더 좋은 장비를 얻어 장착하기',()=>['weapon','armor','amulet','boots'].some(k=>P.eq[k]&&P.eq[k]!==eq0[k])],['귀환 버튼(H)으로 마을에 돌아오기',()=>fv&&P.zone=='town']];
 setInterval(()=>{if(P.guideDone&&!fin){fin=true;$('quest').classList.add('fin')}if(fin)return;if(P.zone=='field')fv=true;const d=Q.map(q=>q[1]()),k=d.join();if(k===last)return;last=k;const cur=d.indexOf(false);
 $('ql').innerHTML=Q.map((q,i)=>`<li class="${d[i]?'done':i==cur?'cur':''}"><i>${d[i]?'✅':i==cur?'▶':'⬜'}</i>${q[0]}</li>`).join('');
 if(cur<0){fin=true;P.guideDone=1;saveGame&&saveGame();P.gold+=300;renderInv();toast('🎉 시작 가이드 완료! 보상: 300G','#ffd94a');setTimeout(()=>$('quest').classList.add('fin'),3500)}},400)})();

@@ -2,7 +2,7 @@
 /* TUTARROW: 1레벨 첫 시작 — 던전 안내인 쪽 화살표 가이드 */
 (function(){
  var went=false;
- function on(){if(P.zone=='field')went=true;return !(window.TOUR&&TOUR()&&!TOUR().done)&&P.zone=='town'&&!went&&P.lvl<=1&&(P.kills||0)==0&&!P.dead&&$('npc').classList.contains('hid')}
+ function on(){if(P.zone=='field')went=true;return !(window.TOUR&&TOUR()&&!TOUR().done)&&P.zone=='town'&&!went&&P.lvl<=1&&(P.kills||0)==0&&!P.dead&&$('npc').classList.contains('hid')&&(!window.skLearned||!!skLearned())}
  function chev(x,y,a,s,al,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=al;ctx.fillStyle=col;ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14*s,0);ctx.lineTo(-8*s,-12*s);ctx.lineTo(-3*s,0);ctx.lineTo(-8*s,12*s);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}
  var _d=draw;draw=function(){var r=_d.apply(this,arguments);try{if(!on())return r;var n=NPCS.find(function(q){return q.id=='guide'});if(!n)return r;
   ctx.save();ctx.setTransform(ZOOM,0,0,ZOOM,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
