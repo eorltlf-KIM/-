@@ -12,9 +12,10 @@
  var OC=document.createElement('canvas'),FXQ=null,OUT='drop-shadow(1px 0 0 #07040a) drop-shadow(-1px 0 0 #07040a) drop-shadow(0 1px 0 #07040a) drop-shadow(0 -1px 0 #07040a)';
  function fxd(c,fn){if(FXQ){FXQ.push({m:c.getTransform(),f:fn});return}fn(c)}
  /* 외곽선: 몸은 따로 그려 바깥 테두리에만 1px 어두운 선, 빛·연기는 선 없이 위에 */
- function outlined(art,H,SH){return function(X,Y,s,d,m){var main=ctx,T=main.getTransform(),p=T.transformPoint(new DOMPoint(X,Y)),sc=Math.hypot(T.a,T.b)||1,k=Math.min(s,1.75)*.4;SH=SH||1;
+ function outlined(art,H,SH,NOL){return function(X,Y,s,d,m){var main=ctx,T=main.getTransform(),p=T.transformPoint(new DOMPoint(X,Y)),sc=Math.hypot(T.a,T.b)||1,k=Math.min(s,1.75)*.4;SH=SH||1;
   var Sz=Math.ceil((H||460)*k*sc),ax=Math.round(Sz/2),ay=Math.round(Sz*.8);if(OC.width<Sz||OC.height<Sz){OC.width=OC.height=Sz}var Z=OC.width;
   main.save();var s2=Math.min(s,1.75)*SH;main.fillStyle=rg(main,X,Y+2,48*s2,[0,'rgba(0,0,0,.6)',.6,'rgba(0,0,0,.35)',1,'rgba(0,0,0,0)']);main.beginPath();main.ellipse(X,Y+2,48*s2,15*s2,0,0,7);main.fill();main.fillStyle='rgba(40,30,26,.35)';main.beginPath();main.ellipse(X+4*s2*d,Y+3,34*s2,9*s2,0,0,7);main.fill();main.restore();
+  if(NOL){try{art(X,Y,s,d,m)}catch(_){}return}
   var o=OC.getContext('2d');o.setTransform(1,0,0,1,0,0);o.globalAlpha=1;o.globalCompositeOperation='source-over';o.filter='none';o.clearRect(0,0,Z,Z);o.setTransform(T.a,T.b,T.c,T.d,T.e-p.x+ax,T.f-p.y+ay);
   var q=FXQ=[];window.__bhqNS=1;ctx=o;try{art(X,Y,s,d,m)}finally{ctx=main;window.__bhqNS=0;FXQ=null}
   var f0=main.filter&&main.filter!='none'?main.filter+' ':'';main.save();main.setTransform(1,0,0,1,0,0);main.filter=f0+OUT;main.drawImage(OC,0,0,Z,Z,Math.round(p.x-ax),Math.round(p.y-ay),Z,Z);main.restore();
