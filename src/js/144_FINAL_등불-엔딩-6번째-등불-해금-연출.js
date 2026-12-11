@@ -35,7 +35,9 @@
    if(F.ph==3){F.shard-=dt;if(F.shard<=0){F.shard=2.2;for(var i=0;i<5;i++)bz.push({x:P.x+R(-200,200),y:P.y+R(-200,200),r:72,t:0,dur:1.1,dm:b.dm*1.3,l:b.l})}}
    if(F.ph==2&&!nearPil()){F.msgT-=dt;if(F.msgT<=0){F.msgT=3;txt(P.x,P.y-70,'어둠 속에선 피해가 약해져요 — 등불 곁으로!','#c8a0ff')}}}}catch(e){}requestAnimationFrame(tk)})();
  /* 피해 규칙: 페이즈 전환 중 무적, 2페이즈엔 등불 곁이 아니면 피해 25%만 */
- var _dm=dmg;dmg=function(m){var h0=m?m.hp:0;var r=_dm.apply(this,arguments);try{if(m&&m.name==BN&&inFin()&&!m.dead){var lost=h0-m.hp;if(lost>0){if(F.shT>0)m.hp=h0;else if(F.ph==2&&!nearPil())m.hp+=lost*.75}}}catch(e){}return r};
+ var _dm=dmg;dmg=function(m){var h0=m?m.hp:0,n0=txs.length;var r=_dm.apply(this,arguments);try{if(m&&m.name==BN&&inFin()&&!m.dead){var lost=h0-m.hp;if(lost>0){var red=0;if(F.shT>0){m.hp=h0;red=2}else if(F.ph==2&&!nearPil()){m.hp+=lost*.75;red=1}
+   if(red)for(var i=n0;i<txs.length;i++){var q=txs[i];if(typeof q.s=='number'||/^\d+$/.test(q.s)){if(red==2){q.s='무적';q.col='#bbb';q.big=0}else{q.s=Math.max(1,Math.round(+q.s*.25));q.col='#8a7aa8';q.big=0}}}
+   if(red==1&&tt-(F.dimT||-9)>1.2){F.dimT=tt;txt(m.x,m.y-m.r-60,'어둠이 피해를 삼킨다','#a890d8')}}}}catch(e){}return r};
  /* 그리기: 등불 기둥, 검은 태양, 2페이즈 어둠 */
  function drawPil(p){var X=sx(p.x,p.y),Y=sy(p.x,p.y),T=tt,on=F.ph>=2&&boss(),near=on&&hyp(P.x-p.x,P.y-p.y)<175;ctx.save();
   if(on){ctx.save();ctx.globalCompositeOperation='lighter';var g=ctx.createRadialGradient(X,Y,10,X,Y,150);g.addColorStop(0,p.c+'88');g.addColorStop(1,p.c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(X,Y,150,75,0,0,7);ctx.fill();ctx.restore();
