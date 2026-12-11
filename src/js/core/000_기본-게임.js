@@ -133,7 +133,7 @@ function genItem(il,bonus,fs,fwt,myth,tbl){let r=Math.random()*100-bonus*.2,rar=
  for(const k of ks)it.st[k]=(slot=='ring'||slot=='cloak')?ringV(k,il,rar):Math.max(1,Math.round(AF[k][1]*(AF[k][2]=='%'?Math.min(1+il*.03,4):1+il*.12)*R(.7,1.3)*(rar==4?1.9:rar==3?1.4:1)*(rar>=2&&slot!='cloak'?.5:1)*(slot=='cloak'&&k=='ms'?.5:1)));return it}
 function amMpr(il,rar){return Math.max(.5,Math.round((.8+(il||1)*.035)*RAR[rar||0].m*10)/10)}
 function amFix(it){if(it&&it.slot=='amulet'&&!it.scr&&it.mpr==null)it.mpr=amMpr(it.il,it.rar);return it}
-function recalc(){const s={cdr:0,dmgp:0,crit:5,aspd:0,hp:95+P.lvl*12,mp:44+P.lvl*4,def:0,ls:0,ms:0,hpr:0,xp:0,gf:0,mf:0,mpc:0,pk:0,dr:0,rdr:0,lowdr:0,hspd:0,ecd:0,shb:0,potcd:0,thorn:0,wmin:2,wmax:4,wt:'staff',critd:1.5,mpr:3};
+function recalc(){const s={cdr:0,dmgp:0,crit:5,aspd:0,hp:95+P.lvl*12,mp:66+P.lvl*4,def:0,ls:0,ms:0,hpr:0,xp:0,gf:0,mf:0,mpc:0,pk:0,dr:0,rdr:0,lowdr:0,hspd:0,ecd:0,shb:0,potcd:0,thorn:0,wmin:2,wmax:4,wt:'staff',critd:1.5,mpr:3};
  for(const k in P.eq){const it=P.eq[k];if(!it)continue;const bm=enBM(it),om=enOM(it);for(const a in it.st)s[a]+=Math.round(it.st[a]*om*10)/10;if(it.def)s.def+=Math.round(it.def*bm*om);if(it.ms)s.ms+=Math.round(it.ms*om*10)/10;if(it.cdr)s.cdr+=Math.round(it.cdr*om*10)/10;if(it.slot=='amulet'){amFix(it);if(it.mpr)s.mpr+=Math.round(it.mpr*om*10)/10}if(it.slot=='ring'&&it.critd)s.critd+=Math.round(it.critd*om)/100;if(it.slot=='weapon'){s.wmin=Math.round(it.dmg[0]*bm);s.wmax=Math.round(it.dmg[1]*bm);s.wt=it.wt}}
  s.hp*=1+sk('c1')*.005;s.crit+=sk('c2')*.5;s.ms+=sk('c4')*.5;
  s.mpr+=sk('m4')*.15;if(window.nslApply)nslApply(s);

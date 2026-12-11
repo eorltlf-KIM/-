@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796962543";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796963092";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -270,7 +270,7 @@ function genItem(il,bonus,fs,fwt,myth,tbl){let r=Math.random()*100-bonus*.2,rar=
  for(const k of ks)it.st[k]=(slot=='ring'||slot=='cloak')?ringV(k,il,rar):Math.max(1,Math.round(AF[k][1]*(AF[k][2]=='%'?Math.min(1+il*.03,4):1+il*.12)*R(.7,1.3)*(rar==4?1.9:rar==3?1.4:1)*(rar>=2&&slot!='cloak'?.5:1)*(slot=='cloak'&&k=='ms'?.5:1)));return it}
 function amMpr(il,rar){return Math.max(.5,Math.round((.8+(il||1)*.035)*RAR[rar||0].m*10)/10)}
 function amFix(it){if(it&&it.slot=='amulet'&&!it.scr&&it.mpr==null)it.mpr=amMpr(it.il,it.rar);return it}
-function recalc(){const s={cdr:0,dmgp:0,crit:5,aspd:0,hp:95+P.lvl*12,mp:44+P.lvl*4,def:0,ls:0,ms:0,hpr:0,xp:0,gf:0,mf:0,mpc:0,pk:0,dr:0,rdr:0,lowdr:0,hspd:0,ecd:0,shb:0,potcd:0,thorn:0,wmin:2,wmax:4,wt:'staff',critd:1.5,mpr:3};
+function recalc(){const s={cdr:0,dmgp:0,crit:5,aspd:0,hp:95+P.lvl*12,mp:66+P.lvl*4,def:0,ls:0,ms:0,hpr:0,xp:0,gf:0,mf:0,mpc:0,pk:0,dr:0,rdr:0,lowdr:0,hspd:0,ecd:0,shb:0,potcd:0,thorn:0,wmin:2,wmax:4,wt:'staff',critd:1.5,mpr:3};
  for(const k in P.eq){const it=P.eq[k];if(!it)continue;const bm=enBM(it),om=enOM(it);for(const a in it.st)s[a]+=Math.round(it.st[a]*om*10)/10;if(it.def)s.def+=Math.round(it.def*bm*om);if(it.ms)s.ms+=Math.round(it.ms*om*10)/10;if(it.cdr)s.cdr+=Math.round(it.cdr*om*10)/10;if(it.slot=='amulet'){amFix(it);if(it.mpr)s.mpr+=Math.round(it.mpr*om*10)/10}if(it.slot=='ring'&&it.critd)s.critd+=Math.round(it.critd*om)/100;if(it.slot=='weapon'){s.wmin=Math.round(it.dmg[0]*bm);s.wmax=Math.round(it.dmg[1]*bm);s.wt=it.wt}}
  s.hp*=1+sk('c1')*.005;s.crit+=sk('c2')*.5;s.ms+=sk('c4')*.5;
  s.mpr+=sk('m4')*.15;if(window.nslApply)nslApply(s);
@@ -7142,6 +7142,11 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
  var KIND={'늪의 어머니 모르가':'po','서리 여왕 글라시아':'ice','심해의 무녀 레비아':'ice','공허의 감시자 네메시스':'vo','심연의 눈 아자토스':'vo','일식의 화신 녹스':'vo','일식의 군주':'vo'};
  window.bsCombo=function(m,A){var s=m._bs||setup(m);if(s.off||!s.combo||m.dead||P.zone!='field')return;var o={x:m.x,y:m.y,r:150*(1+s.ar),t:0,dur:.8,dm:m.dm*1.6,l:m.l,_bs:1},kd=KIND[m.t.n];if(kd)o[kd]=1;bz.push(o);
   if(hyp(P.x-m.x,P.y-m.y)>o.r*.6){var a=Math.atan2(P.y-m.y,P.x-m.x),o2={x:m.x+Math.cos(a)*o.r*1.2,y:m.y+Math.sin(a)*o.r*1.2,r:o.r*.7,t:0,dur:1.05,dm:o.dm,l:m.l,_bs:1};if(kd)o2[kd]=1;bz.push(o2)}};
+})();
+</script><script>/* MPEARLY: 초보자 마나 재생 — Lv1~20 마나 재생 +3/초, Lv20~35 사이 서서히 0 (기본 최대 마나 +22는 코어 recalc에서 44→66) */
+(function(){
+ window.mpEarly=function(lv){lv=lv||1;return lv<=20?3:lv>=35?0:3*(35-lv)/15};
+ var _rc=recalc;recalc=function(){var r=_rc.apply(this,arguments);try{var b=mpEarly(P.lvl);if(b>0&&S)S.mpr=Math.round(((S.mpr||0)+b)*100)/100}catch(_){}return r};
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
