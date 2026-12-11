@@ -16,11 +16,13 @@
   '#tmMenu.skgp,#mtree.skgp{animation:skgP 1s ease-in-out infinite;border-color:#ffd94a!important}'+
   '.skgb{margin:8px 10px 6px;padding:9px 12px;border-radius:9px;border:1.5px solid #ffd94a;background:linear-gradient(90deg,#3a2808,#1c1306);color:#ffe9a8;font-family:var(--uif);font-size:13.5px;line-height:1.45;animation:skgP 1.3s ease-in-out infinite}.skgb b{color:#fff;font-size:15px}'+
   '#tree .node.skgn{outline:2px solid #ffd94a!important;outline-offset:-2px;box-shadow:0 0 14px #ffb02a99!important;animation:skgN 1.1s ease-in-out infinite}@keyframes skgN{50%{box-shadow:0 0 24px #ffb02add!important;outline-color:#fff3b0}}'+
-  'body.mob #skgCard{top:118px}';
+  'body.mob #skgCard{top:118px}'+
+  '#skgLv{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:44;display:none;font-family:var(--uif);font-weight:800;font-size:15px;padding:9px 16px;border-radius:22px;border:1.5px solid #ffd94a;background:linear-gradient(#5a3c10,#2a1a06);color:#fff3c8;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px #000,0 4px 16px #000a;animation:skgP 1.1s ease-in-out infinite}#skgLv.on{display:block}body.mob #skgLv{top:96px;font-size:14px}';
  document.head.appendChild(css);
  var card=document.createElement('div');card.id='skgCard';card.innerHTML='<h6>🔮 먼저 마법을 하나 배워야 해요</h6><p>사냥을 나가기 전에 <b>스킬 창</b>에서 마음에 드는 <b>마나운용 마법 1개</b>를 골라 배우세요.<br>처음 배운 마법은 <b class="skgSl">왼클릭 칸</b>에 자동으로 들어가요.</p><button type="button">📖 스킬 창 열기</button>';
  document.body.appendChild(card);card.querySelector('button').onclick=function(){openTree()};
  function hideCard(){card.classList.remove('on')}
+ var lvb=document.createElement('button');lvb.id='skgLv';lvb.type='button';document.body.appendChild(lvb);lvb.onclick=function(){pend=0;mode='lvl';lvb.classList.remove('on');openTree()};
  function openTree(){try{if(window.tmClose)tmClose()}catch(_){}if($('tree').classList.contains('hid'))tog('tree');else renderTree()}
  /* 던전 입장 막기 */
  function block(){toast('먼저 스킬 창에서 마법을 1개 배워야 사냥을 나갈 수 있어요','#ffd94a');openTree()}
@@ -45,7 +47,7 @@
  /* 레벨업 감지 → 전투가 잠잠할 때 스킬 창 */
  var AUTO=true;try{AUTO=localStorage.getItem('arpg_lvtree')!=='0'}catch(_){}
  var lastLv=P.lvl,pend=0;
- function calm(){var lc=window.mpLastC?mpLastC():-99;if(tt-lc<2.5)return false;for(var i=0;i<mon.length;i++){var m=mon[i];if(!m.dead&&m.ag&&hyp(m.x-P.x,m.y-P.y)<420)return false}return true}
+ function calm(){if(P.zone=='town')return true;var lc=window.mpLastC?mpLastC():-99;if(tt-lc<1.5)return false;for(var i=0;i<mon.length;i++){var m=mon[i];if(!m.dead&&m.ag&&hyp(m.x-P.x,m.y-P.y)<260)return false}return true}
  setInterval(function(){try{
    var L=learned();if(L&&!had){had=true;onFirst(L)}else if(!L)had=false;
    var tourOn=window.TOUR&&TOUR()&&!TOUR().done,wel=$('welcome')&&!$('welcome').classList.contains('hid');
@@ -53,7 +55,8 @@
    var pm=$('tmMenu');if(pm)pm.classList.toggle('skgp',!L&&!tourOn);
    if(P.lvl>lastLv){if(L)pend=1;lastLv=P.lvl}else if(P.lvl<lastLv)lastLv=P.lvl;
    if(pend&&AUTO&&L&&canSpend()&&!P.dead&&!tourOn&&calm()&&$('npc').classList.contains('hid')){pend=0;mode='lvl';if($('tree').classList.contains('hid'))tog('tree');else renderTree()}
-   else if(pend&&(!AUTO||!canSpend()))pend=0;
+   else if(pend&&!canSpend())pend=0;
+   var showLv=pend&&L&&canSpend()&&!P.dead&&!tourOn&&$('tree').classList.contains('hid');if(showLv){var tx='⬆ 스킬 포인트 '+P.sp+' — '+(MOB()?'눌러서':'클릭해서')+' 찍기';if(lvb.textContent!==tx)lvb.textContent=tx}lvb.classList.toggle('on',!!showLv);
    if(mode=='lvl'&&($('tree').classList.contains('hid')||!canSpend())){if($('tree').classList.contains('hid'))mode=null;else decorate()}
   }catch(e){if(!window.__skgErr){window.__skgErr=e;console.error('SKGUIDE',e)}}},300);
  /* 설정: 레벨업 시 스킬 창 열기 */
