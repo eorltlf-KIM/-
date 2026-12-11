@@ -46,7 +46,7 @@ function jobUpd(dt){if(!ALLY||!JOBS)return;if(P.ward>0){P.ward-=dt;P.hp=Math.min
  for(const m of mon)if(m.cu>0&&!m.dead){m.cu-=dt;m.ct=(m.ct||0)-dt;if(m.ct<=0){m.ct=.5;dmg(m,m.cud,0,1)}}
  for(const a of ALLY){a.t-=dt;a.ac-=dt;let tg=null,bd=520;for(const e of mon){if(e.dead)continue;const d=hyp(e.x-a.x,e.y-a.y);if(d<bd){bd=d;tg=e}}
   let tx,ty;if(tg){tx=tg.x;ty=tg.y}else{tx=P.x+Math.cos(a.ph)*60;ty=P.y+Math.sin(a.ph)*40}const dx=tx-a.x,dy=ty-a.y,d=hyp(dx,dy)||1;a.d=dx>=0?1:-1;
-  a.tr=!!(tg&&d<tg.r+30);if(tg&&d<tg.r+22){if(a.ac<=0){a.ac=1;a.sw=.2;dmg(tg,a.m,6)}}else if(d>(tg?0:30)){const sp=160*dt,nx=a.x+dx/d*sp,ny=a.y+dy/d*sp;if(!D||walk(nx,ny,8)){a.x=nx;a.y=ny}else if(walk(nx,a.y,8))a.x=nx;else if(walk(a.x,ny,8))a.y=ny}
+  a.tr=!!(tg&&d<tg.r+30);if(tg&&d<tg.r+22){if(a.ac<=0){a.ac=1;a.sw=.2;(window.dmgNL||dmg)(tg,a.m,6)}}else if(d>(tg?0:30)){const sp=160*dt,nx=a.x+dx/d*sp,ny=a.y+dy/d*sp;if(!D||walk(nx,ny,8)){a.x=nx;a.y=ny}else if(walk(nx,a.y,8))a.x=nx;else if(walk(a.x,ny,8))a.y=ny}
   if(hyp(a.x-P.x,a.y-P.y)>700){a.x=P.x;a.y=P.y}a.sw=(a.sw||0)-dt}
  if(ALLY.length>6){ALLY.sort((x,y)=>y.t-x.t);for(let i=6;i<ALLY.length;i++){ALLY[i].t=0;ALLY[i].bx=1}}
  ALLY=ALLY.filter(a=>{if(a.t<=0){for(let k=0;k<16;k++)sparks.push({x:a.x+R(-10,10),y:a.y+R(-5,5),vx:R(-50,50),vy:R(-50,10),life:.8,t:0,c:k%2?'#d8ecd8':'#9aa890',r:R(1.5,3)});ring(a.x,a.y,26,'#9aa890');return false}return true})}

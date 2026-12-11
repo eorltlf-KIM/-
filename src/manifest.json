@@ -1155,6 +1155,11 @@
 "</script>"
 ],
 [
+"<script>",
+"js/165_LSFIX_생명력-흡수-조정.js",
+"</script>"
+],
+[
 "<style id=\"mwin\">",
 "css/158_mwin.css",
 "</style>"

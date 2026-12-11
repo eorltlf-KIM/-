@@ -112,7 +112,7 @@ const IS_TOUCH=matchMedia('(pointer:coarse)').matches,joy={x:0,y:0,on:false,id:n
 const IX=.8,IY=.4,ARNG={staff:340};const mwx=()=>P.x+((mx-W/2)/IX+(my-H/2)/IY)/2,mwy=()=>P.y+((my-H/2)/IY-(mx-W/2)/IX)/2;
 function dmg(m,mult,kb,fixd){let v=(fixd?(S.wmin+S.wmax)/2:R(S.wmin,S.wmax))*(1+(S.dmgp+(P.rg>0?P.rgv:0))/100)*mult*(m.boss?1:.65),c=!fixd&&Math.random()*100<S.crit;if(c){v*=S.critd;if(typeof insCrit=='function')insCrit()}if(m.cu>0)v*=1+(m.cuv||0);v=Math.round(v);m.hp-=v;if(typeof insEcho=='function')insEcho(m,v);m.fl=.1;
  if(kb&&!m.boss){const a=Math.atan2(m.y-P.y,m.x-P.x);m.x+=Math.cos(a)*kb;m.y+=Math.sin(a)*kb}
- txt(m.x,m.y-m.r-8,v,c?'#ffd23a':(window.HFX_ON?'#eee2cf':'#fff'),c);if(S.ls)P.hp=Math.min(S.hp,P.hp+v*S.ls/100);if(m.hp<=0&&!m.dead)kill(m)}
+ txt(m.x,m.y-m.r-8,v,c?'#ffd23a':(window.HFX_ON?'#eee2cf':'#fff'),c);if(S.ls&&!window.__noLs)P.hp=Math.min(S.hp,P.hp+(window.lsAmt?lsAmt(v):v)*S.ls/100);if(m.hp<=0&&!m.dead)kill(m)}
 function hurt(d,ml){if(P.inv_t>0||P.dead||JA)return;if(P.ward>0){d*=1-P.wardR;P.wardHit=tt}d/=1+S.def/(30+ml*6);d=Math.max(1,Math.round(d));P.hp-=d;txt(P.x,P.y-24,d,'#f55');if(P.petEq!=null&&Math.random()<.15)petSay('hurt');if(P.rc>0){P.rc=0;toast('귀환 취소됨','#f66')}if(P.hp<=0)die()}
 function die(){if(P.dead)return;P.dead=1;P.hp=0;P.goto=null;P.atk=false;P.mv=false;P.rc=0;P.dash=null;P.dieMs=performance.now();const o=$('deadov');o.style.opacity='0';o.style.transition='opacity .6s';setTimeout(function(){if(!P.dead)return;o.style.display='flex';requestAnimationFrame(function(){o.style.opacity='1'})},1100)}
 function revive(){P.dead=0;$('deadov').style.display='none';P.gold=Math.floor(P.gold*.9);goTown();P.hp=Math.max(1,Math.round(S.hp*.1));P.mp=Math.round(S.mp*.1);toast('마을에서 부활했습니다 (골드 10% 손실)','#f66')}
