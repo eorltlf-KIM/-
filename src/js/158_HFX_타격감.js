@@ -18,7 +18,7 @@
  var _ic=window.insCrit;window.insCrit=function(){crit=1;if(typeof _ic=='function')return _ic.apply(this,arguments)};
  /* 맞은 몬스터: 움찔 위치 · 붉은 기운 */
  window.hfxOff=function(m){var h=m._hr;if(!h)return 0;var k=(now()-h.t)/REC;if(k>=1){m._hr=null;return 0}var d=h.a*Math.sin(k*Math.PI)*(1-k*.35);return [h.dx*d,h.dy*d]};
- window.hfxTint=function(m){var h=m._hr,f=m.fl;if(f>0)m.fl=0;if(!h){return f>0?{f:f,fil:0}:null}var k=(now()-h.t)/(REC+40);if(k>=1)return f>0?{f:f,fil:0}:null;var q=1-k;
+ window.hfxTint=function(m){var h=m._hr,f=m.fl;if(f>0)m.fl=0;if(!h){return f>0?{f:f,fil:0}:null}var k=(now()-h.t)/(REC+40);if(k>=1)return f>0?{f:f,fil:0}:null;var q=(1-k)*(m.boss?.5:1);
   q=q*q*(3-2*q);ctx.filter='sepia('+(.9*q).toFixed(2)+') saturate('+(1+2.6*q).toFixed(2)+') hue-rotate('+(-32*q).toFixed(0)+'deg) brightness('+(1+.06*q).toFixed(2)+')';return {f:f,fil:1}};
  window.hfxTintEnd=function(m,s){if(s.fil)ctx.filter='none';if(s.f>0&&!(m.fl>0))m.fl=s.f};
  function lift(m,h){var d=h/.8;return [m.x-d,m.y-d]}
