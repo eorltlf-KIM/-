@@ -1,7 +1,7 @@
 /* SKGUIDE: 첫 스킬 배우기 가이드 + 레벨업 스킬창 안내
    - 새 캐릭터는 스킬 없이 포인트 1로 시작(코어 P 초기값). 마나운용 스킬을 1개 배워야 던전 입장 가능.
    - 처음 배운 스킬은 큰 칸(왼클릭)에 자동 장착 → 던전 안내인 화살표(TUTARROW)로 이어짐.
-   - 레벨업하면 전투가 잠잠해졌을 때 스킬 창을 열고 포인트 사용을 안내(설정에서 끌 수 있음). */
+   - 레벨업하면 화면 위 알림 버튼(⬆ 스킬 포인트 N — 눌러서 찍기)으로 안내. 스킬 창은 자동으로 열지 않음. */
 (function(){
  var MOB=function(){return document.body.classList.contains('mob')};
  function learned(){for(var k in TREE){if(k=='sp'||k=='c')continue;var ns=TREE[k].nodes||[];for(var i=0;i<ns.length;i++){var n=ns[i];if(n.act=='E')continue;if((P.sk[n.id]||0)>0)return {c:k,i:i,n:n}}}return null}
@@ -54,9 +54,7 @@
      try{buildBar();if(typeof eHud=='function')eHud(1)}catch(_){}}}}
   prevR=cur}
  /* 레벨업 감지 → 전투가 잠잠할 때 스킬 창 */
- var AUTO=true;try{AUTO=localStorage.getItem('arpg_lvtree')!=='0'}catch(_){}
  var lastLv=P.lvl,pend=0;
- function calm(){if(P.zone=='town')return true;var lc=window.mpLastC?mpLastC():-99;if(tt-lc<1.5)return false;for(var i=0;i<mon.length;i++){var m=mon[i];if(!m.dead&&m.ag&&hyp(m.x-P.x,m.y-P.y)<260)return false}return true}
  setInterval(function(){try{
    var L=learned();if(L&&!had){had=true;onFirst(L)}else if(!L)had=false;
    autoSlot();
@@ -64,14 +62,8 @@
    var q=card.querySelector('.skgSl');if(q)q.textContent=MOB()?'큰 스킬 버튼':'왼클릭 칸';var show=!L&&P.zone=='town'&&!tourOn&&!wel&&!P.dead&&$('tree').classList.contains('hid')&&$('npc').classList.contains('hid');card.classList.toggle('on',!!show);
    var pm=$('tmMenu');if(pm)pm.classList.toggle('skgp',!L&&!tourOn);
    if(P.lvl>lastLv){if(L)pend=1;lastLv=P.lvl}else if(P.lvl<lastLv)lastLv=P.lvl;
-   if(pend&&AUTO&&L&&canSpend()&&!P.dead&&!tourOn&&calm()&&$('npc').classList.contains('hid')){pend=0;mode='lvl';if($('tree').classList.contains('hid'))tog('tree');else renderTree()}
    else if(pend&&!canSpend())pend=0;
    var showLv=pend&&L&&canSpend()&&!P.dead&&!tourOn&&$('tree').classList.contains('hid');if(showLv){var tx='⬆ 스킬 포인트 '+P.sp+' — '+(MOB()?'눌러서':'클릭해서')+' 찍기';if(lvb.textContent!==tx)lvb.textContent=tx}lvb.classList.toggle('on',!!showLv);
    if(mode=='lvl'&&($('tree').classList.contains('hid')||!canSpend())){if($('tree').classList.contains('hid'))mode=null;else decorate()}
   }catch(e){if(!window.__skgErr){window.__skgErr=e;console.error('SKGUIDE',e)}}},300);
- /* 설정: 레벨업 시 스킬 창 열기 */
- function add(){var p=document.getElementById('sndp');if(!p||document.getElementById('lvtb'))return;var b=document.createElement('button');b.id='lvtb';b.className='cfb';b.style.marginTop='8px';
-  function lab(){b.textContent='📖 레벨업 시 스킬 창 열기: '+(AUTO?'켜짐':'꺼짐')}lab();b.onclick=function(){AUTO=!AUTO;try{localStorage.setItem('arpg_lvtree',AUTO?'1':'0')}catch(_){}lab()};
-  var sb=document.getElementById('shkb');if(sb)sb.insertAdjacentElement('afterend',b);else p.appendChild(b)}
- setInterval(add,1000);
 })();

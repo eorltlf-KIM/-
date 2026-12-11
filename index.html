@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796971630";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.BUILDV="1796972360";(function(){try{var u=new URL(location.href);fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/window\.BUILDV="(\d+)"/);if(m&&m[1]!==window.BUILDV&&u.searchParams.get("v")!==m[1]){u.searchParams.set("v",m[1]);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script><script>
 /* ERRBOX: 시작할 때 생긴 오류를 화면에 보여줌 (원인 찾기용) */
 (function(){var L=[];function show(){var b=document.getElementById('errbox');if(!document.body)return setTimeout(show,200);if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:#3a0e0ee8;border:1px solid #c44;color:#ffd0c8;font:12px/1.45 monospace;padding:8px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;cursor:pointer';b.title='눌러서 닫기';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent='⚠ 오류 (이 화면을 캡처해서 보내주세요)\n'+L.slice(0,4).join('\n')}
 addEventListener('error',function(e){try{if(!e.message)return;L.push(e.message+' @'+(e.lineno||0)+':'+(e.colno||0)+' v'+(window.BUILDV||'-'));try{localStorage.setItem('arpg_lasterr',L.join('\n'))}catch(_){}if(performance.now()<20000)show()}catch(_){}})})();
@@ -7156,7 +7156,7 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
 </script><script>/* SKGUIDE: 첫 스킬 배우기 가이드 + 레벨업 스킬창 안내
    - 새 캐릭터는 스킬 없이 포인트 1로 시작(코어 P 초기값). 마나운용 스킬을 1개 배워야 던전 입장 가능.
    - 처음 배운 스킬은 큰 칸(왼클릭)에 자동 장착 → 던전 안내인 화살표(TUTARROW)로 이어짐.
-   - 레벨업하면 전투가 잠잠해졌을 때 스킬 창을 열고 포인트 사용을 안내(설정에서 끌 수 있음). */
+   - 레벨업하면 화면 위 알림 버튼(⬆ 스킬 포인트 N — 눌러서 찍기)으로 안내. 스킬 창은 자동으로 열지 않음. */
 (function(){
  var MOB=function(){return document.body.classList.contains('mob')};
  function learned(){for(var k in TREE){if(k=='sp'||k=='c')continue;var ns=TREE[k].nodes||[];for(var i=0;i<ns.length;i++){var n=ns[i];if(n.act=='E')continue;if((P.sk[n.id]||0)>0)return {c:k,i:i,n:n}}}return null}
@@ -7209,9 +7209,7 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
      try{buildBar();if(typeof eHud=='function')eHud(1)}catch(_){}}}}
   prevR=cur}
  /* 레벨업 감지 → 전투가 잠잠할 때 스킬 창 */
- var AUTO=true;try{AUTO=localStorage.getItem('arpg_lvtree')!=='0'}catch(_){}
  var lastLv=P.lvl,pend=0;
- function calm(){if(P.zone=='town')return true;var lc=window.mpLastC?mpLastC():-99;if(tt-lc<1.5)return false;for(var i=0;i<mon.length;i++){var m=mon[i];if(!m.dead&&m.ag&&hyp(m.x-P.x,m.y-P.y)<260)return false}return true}
  setInterval(function(){try{
    var L=learned();if(L&&!had){had=true;onFirst(L)}else if(!L)had=false;
    autoSlot();
@@ -7219,16 +7217,10 @@ body.tourEnd>*:not(#c):not(#tour){transition:opacity 1.2s}
    var q=card.querySelector('.skgSl');if(q)q.textContent=MOB()?'큰 스킬 버튼':'왼클릭 칸';var show=!L&&P.zone=='town'&&!tourOn&&!wel&&!P.dead&&$('tree').classList.contains('hid')&&$('npc').classList.contains('hid');card.classList.toggle('on',!!show);
    var pm=$('tmMenu');if(pm)pm.classList.toggle('skgp',!L&&!tourOn);
    if(P.lvl>lastLv){if(L)pend=1;lastLv=P.lvl}else if(P.lvl<lastLv)lastLv=P.lvl;
-   if(pend&&AUTO&&L&&canSpend()&&!P.dead&&!tourOn&&calm()&&$('npc').classList.contains('hid')){pend=0;mode='lvl';if($('tree').classList.contains('hid'))tog('tree');else renderTree()}
    else if(pend&&!canSpend())pend=0;
    var showLv=pend&&L&&canSpend()&&!P.dead&&!tourOn&&$('tree').classList.contains('hid');if(showLv){var tx='⬆ 스킬 포인트 '+P.sp+' — '+(MOB()?'눌러서':'클릭해서')+' 찍기';if(lvb.textContent!==tx)lvb.textContent=tx}lvb.classList.toggle('on',!!showLv);
    if(mode=='lvl'&&($('tree').classList.contains('hid')||!canSpend())){if($('tree').classList.contains('hid'))mode=null;else decorate()}
   }catch(e){if(!window.__skgErr){window.__skgErr=e;console.error('SKGUIDE',e)}}},300);
- /* 설정: 레벨업 시 스킬 창 열기 */
- function add(){var p=document.getElementById('sndp');if(!p||document.getElementById('lvtb'))return;var b=document.createElement('button');b.id='lvtb';b.className='cfb';b.style.marginTop='8px';
-  function lab(){b.textContent='📖 레벨업 시 스킬 창 열기: '+(AUTO?'켜짐':'꺼짐')}lab();b.onclick=function(){AUTO=!AUTO;try{localStorage.setItem('arpg_lvtree',AUTO?'1':'0')}catch(_){}lab()};
-  var sb=document.getElementById('shkb');if(sb)sb.insertAdjacentElement('afterend',b);else p.appendChild(b)}
- setInterval(add,1000);
 })();
 /* ===== 로그인 + 클라우드 저장 (Firebase) ===== */
 function lgScene(cv,host){var c=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
