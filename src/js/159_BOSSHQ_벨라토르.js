@@ -9,7 +9,7 @@
  function lg(c,x0,y0,x1,y1,st){var g=c.createLinearGradient(x0,y0,x1,y1);for(var i=0;i<st.length;i+=2)g.addColorStop(st[i],st[i+1]);return g}
  function rg(c,x,y,r,st){var g=c.createRadialGradient(x,y,0,x,y,r);for(var i=0;i<st.length;i+=2)g.addColorStop(st[i],st[i+1]);return g}
  function path(c,p){c.beginPath();c.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++){var q=p[i];if(q.length==4)c.quadraticCurveTo(q[0],q[1],q[2],q[3]);else c.lineTo(q[0],q[1])}c.closePath()}
- var OC=document.createElement('canvas'),FXQ=null,OUT='drop-shadow(1px 0 0 #07040a) drop-shadow(-1px 0 0 #07040a) drop-shadow(0 1px 0 #07040a) drop-shadow(0 -1px 0 #07040a)';
+ var OC=document.createElement('canvas'),SC=document.createElement('canvas'),FXQ=null,OUT='drop-shadow(1px 0 0 #07040a) drop-shadow(-1px 0 0 #07040a) drop-shadow(0 1px 0 #07040a) drop-shadow(0 -1px 0 #07040a)';
  function fxd(c,fn){if(FXQ){FXQ.push({m:c.getTransform(),f:fn});return}fn(c)}
  /* 외곽선: 몸은 따로 그려 바깥 테두리에만 1px 어두운 선, 빛·연기는 선 없이 위에 */
  function outlined(art,H,SH,NOL){return function(X,Y,s,d,m){var lf=(m&&m._lift)||0,Yg=Y;Y=Y-lf;var main=ctx,T=main.getTransform(),p=T.transformPoint(new DOMPoint(X,Y)),sc=Math.hypot(T.a,T.b)||1,k=Math.min(s,1.75)*.4;SH=SH||1;
@@ -18,7 +18,7 @@
   var o=OC.getContext('2d');o.setTransform(1,0,0,1,0,0);o.globalAlpha=1;o.globalCompositeOperation='source-over';o.filter='none';o.clearRect(0,0,Z,Z);o.setTransform(T.a,T.b,T.c,T.d,T.e-p.x+ax,T.f-p.y+ay);
   var q=FXQ=[];window.__bhqNS=1;ctx=o;try{art(X,Y,s,d,m)}finally{ctx=main;window.__bhqNS=0;FXQ=null}
   var x0=Math.round(p.x-ax),y0=Math.round(p.y-ay);BHQL.last={x0:x0,y0:y0,Z:Z};
-  var f0=main.filter&&main.filter!='none'?main.filter+' ':'';main.save();main.setTransform(1,0,0,1,0,0);main.filter=NOL?(f0||'none'):f0+OUT;main.drawImage(OC,0,0,Z,Z,x0,y0,Z,Z);main.restore();
+  var hq=window.__hfxQ||0;if(hq>0){o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-atop';o.fillStyle='rgba(150,34,12,'+(.5*hq).toFixed(3)+')';o.fillRect(0,0,Z,Z);o.globalCompositeOperation='source-over'}main.save();main.setTransform(1,0,0,1,0,0);if(!NOL){if(SC.width!==Z){SC.width=SC.height=Z}var sx2=SC.getContext('2d');sx2.setTransform(1,0,0,1,0,0);sx2.globalCompositeOperation='source-over';sx2.clearRect(0,0,Z,Z);sx2.drawImage(OC,0,0);sx2.globalCompositeOperation='source-in';sx2.fillStyle='#07040a';sx2.fillRect(0,0,Z,Z);sx2.globalCompositeOperation='source-over';main.drawImage(SC,x0+1,y0);main.drawImage(SC,x0-1,y0);main.drawImage(SC,x0,y0+1);main.drawImage(SC,x0,y0-1)}main.drawImage(OC,0,0,Z,Z,x0,y0,Z,Z);main.restore();
   main.save();main.filter='none';for(var i=0;i<q.length;i++){var M=q[i].m;main.setTransform(M.a,M.b,M.c,M.d,M.e+x0,M.f+y0);try{q[i].f(main)}catch(_){}}main.restore()}}
  function glow(c0,x,y,r,rgb,a){if(a<=0)return;fxd(c0,function(c){c.save();c.globalCompositeOperation='lighter';c.fillStyle=rg(c,x,y,r,[0,'rgba('+rgb+','+a+')',1,'rgba('+rgb+',0)']);c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore()})}
  window.BOSSHQ=window.BOSSHQ||{};var ART=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hp=m.mh?cl(m.hp/m.mh):1,low=hp<.5;

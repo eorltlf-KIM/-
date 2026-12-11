@@ -19,8 +19,11 @@
  /* 맞은 몬스터: 움찔 위치 · 붉은 기운 */
  window.hfxOff=function(m){var h=m._hr;if(!h)return 0;var k=(now()-h.t)/(h.rc||REC);if(k>=1){m._hr=null;return 0}var d=h.a*Math.sin(k*Math.PI)*(1-k*.35);return [h.dx*d,h.dy*d]};
  window.hfxTint=function(m){var h=m._hr,f=m.fl;if(f>0)m.fl=0;if(!h){return f>0?{f:f,fil:0}:null}var k=(now()-h.t)/(REC+40);if(k>=1)return f>0?{f:f,fil:0}:null;var q=(1-k)*(m.boss?.5:1);
-  q=q*q*(3-2*q);ctx.filter='sepia('+(.9*q).toFixed(2)+') saturate('+(1+2.6*q).toFixed(2)+') hue-rotate('+(-32*q).toFixed(0)+'deg) brightness('+(1+.06*q).toFixed(2)+')';return {f:f,fil:1}};
- window.hfxTintEnd=function(m,s){if(s.fil)ctx.filter='none';if(s.f>0&&!(m.fl>0))m.fl=s.f};
+  q=q*q*(3-2*q);
+  /* 빠른 경로: 필터 대신 전역 세기만 넘김(GNDM 캐시 그림·보스 고품질 그림이 합성으로 붉게 칠함) */
+  if(window.GNDM_ON||(m.boss&&window.BOSSHQ&&BOSSHQ[m.t.n])){window.__hfxQ=Math.round(q*6)/6;return {f:f,fil:0,q:1}}
+  ctx.filter='sepia('+(.9*q).toFixed(2)+') saturate('+(1+2.6*q).toFixed(2)+') hue-rotate('+(-32*q).toFixed(0)+'deg) brightness('+(1+.06*q).toFixed(2)+')';return {f:f,fil:1}};
+ window.hfxTintEnd=function(m,s){if(s.fil)ctx.filter='none';if(s.q)window.__hfxQ=0;if(s.f>0&&!(m.fl>0))m.fl=s.f};
  function lift(m,h){var d=h/.8;return [m.x-d,m.y-d]}
  function embers(m,a,n){if(mob())n=Math.ceil(n/2);n=Math.min(n,24-bud);if(n<=0)return;bud+=n;var p=lift(m,m.r*1.5);
   for(var i=0;i<n;i++){var aa=a+R(-.7,.7),sp=R(60,170);sparks.push({x:p[0]+R(-4,4),y:p[1]+R(-4,4),vx:Math.cos(aa)*sp,vy:Math.sin(aa)*sp-R(10,40),life:R(.3,.55),t:0,c:pick(['#7a2e18','#a2482a','#c0602e','#4a3c34','#2e2622']),r:R(1,2.1)})}}

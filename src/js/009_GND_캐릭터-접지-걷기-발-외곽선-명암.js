@@ -2,7 +2,7 @@
 /* GND: 캐릭터 접지·걷기 발·외곽선·명암 */
 (function(){
 window.GND_ON=true;
-var OC=document.createElement('canvas'),RC=document.createElement('canvas'),G={lx:null,ly:null,ph:0,amp:0};
+var OC=document.createElement('canvas'),SC=document.createElement('canvas'),RC=document.createElement('canvas'),G={lx:null,ly:null,ph:0,amp:0};
 var OUT='drop-shadow(1px 0 0 #07040a) drop-shadow(-1px 0 0 #07040a) drop-shadow(0 1px 0 #07040a) drop-shadow(0 -1px 0 #07040a)';
 function boot(c,x,y,d,lift,front){c.save();c.translate(x,y-lift);c.scale(d,1);
  c.fillStyle=front?'#241a14':'#120d0a';c.beginPath();c.moveTo(-4,0);c.lineTo(-4,-5);c.quadraticCurveTo(1,-5.8,3.4,-3);c.quadraticCurveTo(7,-2.4,6.8,0);c.closePath();c.fill();
@@ -37,7 +37,7 @@ function wrap(fn,unit){return function(X,Y,d){
  var rc=RC.getContext('2d');rc.setTransform(1,0,0,1,0,0);rc.globalCompositeOperation='source-over';rc.clearRect(0,0,Sz,Sz);rc.drawImage(OC,0,0);rc.globalCompositeOperation='source-in';rc.fillStyle='#f0dcc0';rc.fillRect(0,0,Sz,Sz);
  rc.globalCompositeOperation='destination-out';rc.drawImage(OC,1.2*sc,1*sc);rc.globalCompositeOperation='source-over';
  o.globalAlpha=.32;o.drawImage(RC,0,0);o.globalAlpha=1;o.globalCompositeOperation='source-over';
- main.save();main.setTransform(1,0,0,1,0,0);main.filter=OUT;main.drawImage(OC,Math.round(p.x-ax),Math.round(p.y-ay));main.restore();
+ main.save();main.setTransform(1,0,0,1,0,0);var _x0=Math.round(p.x-ax),_y0=Math.round(p.y-ay),_w=OC.width,_h=OC.height;if(SC.width!==_w||SC.height!==_h){SC.width=_w;SC.height=_h}var _s=SC.getContext('2d');_s.globalCompositeOperation='source-over';_s.clearRect(0,0,_w,_h);_s.drawImage(OC,0,0);_s.globalCompositeOperation='source-in';_s.fillStyle='#07040a';_s.fillRect(0,0,_w,_h);_s.globalCompositeOperation='source-over';main.drawImage(SC,_x0+1,_y0);main.drawImage(SC,_x0-1,_y0);main.drawImage(SC,_x0,_y0+1);main.drawImage(SC,_x0,_y0-1);main.drawImage(OC,_x0,_y0);main.restore();
  return r}}
 drawNov2=wrap(drawNov2,1);drawJobMageR=wrap(drawJobMageR,1);
 })();
