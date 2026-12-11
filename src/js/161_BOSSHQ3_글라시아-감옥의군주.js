@@ -2,7 +2,7 @@
 /* BOSSHQ3: 고품질 보스 — 서리 여왕 글라시아 · 감옥의 군주 (실사풍, 음침하게: 낮은 채도, 차가운/녹슨 색, 빛은 아주 약하게) */
 (function(){
  var L=window.BHQL;if(!L||!window.BOSSHQ)return;
- var lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
+ var walk=L.walk,leg=L.leg,lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
  var PS=new WeakMap();
  function pst(m){var o=PS.get(m);if(!o){o={p:[],t:0,lt:tt};PS.set(m,o)}var dt=Math.min(.05,Math.max(0,tt-o.lt));o.lt=tt;o.dt=dt;return o}
  function stepP(o,dt){for(var i=o.p.length-1;i>=0;i--){var q=o.p[i];q.l+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g||0)*dt;if(q.gr)q.r+=q.gr*dt;if(q.l>q.L)o.p.splice(i,1)}}
@@ -12,14 +12,14 @@
  /* ───────── 서리 여왕 글라시아: 야윈 얼음 여왕, 얼어붙은 드레스, 얼음 조각 왕관, 차가운 숨 ───────── */
  var GL='서리 여왕 글라시아';BARTH[GL]=122;
  var ART_GL=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.2)*1.6,fl=Math.sin(t*.9)*2;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.2)*1.6+WK.bob*.5,fl=Math.sin(t*.9)*2;
   c.save();c.translate(X,Y);c.scale(k*d,k);
   /* 입자: 눈발·서리 */
   o.t-=dt;if(o.t<=0&&dt>0){o.t=.06;o.p.push({x:-70+Math.random()*140,y:-260+Math.random()*240,vx:-14-Math.random()*16,vy:10+Math.random()*16,l:0,L:1.6+Math.random(),r:.8+Math.random()*1.4,c:0});
    if(Math.random()<.35)o.p.push({x:16+(Math.random()-.5)*6,y:-196,vx:16+Math.random()*10,vy:-6-Math.random()*6,gr:7,l:0,L:1.2,r:3,c:1})}
   stepP(o,dt);
   /* 드레스 뒷자락(얼어붙어 바닥에 퍼짐) */
-  var hem=[];for(var j=0;j<=12;j++){var xx=-74+j*12.5,yy=(j%2?-6:4)+Math.sin(t*1.1+j)*1.2;hem.push([xx,yy])}
+  var hem=[];for(var j=0;j<=12;j++){var xx=-74+j*12.5,yy=(j%2?-6:4)+Math.sin(t*1.1+j)*1.2+Math.sin(WK.ph*2+j)*2.5*WK.a;hem.push([xx,yy])}
   poly(c,[[-30,-150+br],[-62,-80],[-78,2]].concat(hem.slice(1)).concat([[76,2],[58,-80],[34,-150+br]]),lg(c,-78,-100,76,-60,[0,'#76869a',.35,'#526276',.75,'#2e3a4c',1,'#141c28']));
   /* 고드름 밑단 */
   for(var j=0;j<12;j++){var hx=-70+j*12.5,hl=8+((j*37)%11);poly(c,[[hx-3,-2],[hx+3,-2],[hx,hl]],lg(c,hx,-2,hx,hl,[0,'#b8cad6',1,'rgba(184,202,214,.2)']))}
@@ -70,7 +70,7 @@
  /* ───────── 감옥의 군주: 굽은 거구 간수, 녹슨 투구, 가죽 앞치마, 쇠사슬과 쇠공, 녹슨 도끼칼 ───────── */
  var PR='감옥의 군주';BARTH[PR]=124;
  var ART_PR=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.5)*2.2;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.5)*2.2+WK.bob;
   c.save();c.translate(X,Y);c.scale(k*d,k);
   /* 입자: 먼지·녹 가루 */
   o.t-=dt;if(o.t<=0&&dt>0){o.t=.12;o.p.push({x:-60+Math.random()*120,y:-20-Math.random()*30,vx:(Math.random()-.5)*12,vy:-6-Math.random()*8,gr:6,l:0,L:1.6,r:4+Math.random()*4})}
@@ -82,9 +82,7 @@
   c.fillStyle='#1a1614';for(var i=0;i<5;i++){var a=i*1.26;c.beginPath();c.moveTo(bx+Math.cos(a)*15,by-12+Math.sin(a)*15);c.lineTo(bx+Math.cos(a)*22,by-12+Math.sin(a)*22);c.lineTo(bx+Math.cos(a+.3)*15,by-12+Math.sin(a+.3)*15);c.fill()}
   c.fillStyle='rgba(120,60,30,.35)';c.beginPath();c.arc(bx-4,by-16,5,0,7);c.fill();
   /* 다리 */
-  poly(c,[[-44,-90],[-12,-92],[-10,-8],[-16,0],[-50,0],[-50,-14]],lg(c,-50,0,-10,0,[0,'#4a4038',.5,'#2a2420',1,'#141110']));
-  poly(c,[[8,-92],[40,-90],[46,-14],[46,0],[12,0],[6,-8]],lg(c,6,0,46,0,[0,'#3a322c',.5,'#201b18',1,'#0e0c0a']));
-  line(c,[[-48,-30],[-12,-32]],'#2a2420',4);line(c,[[10,-32],[44,-30]],'#1a1614',4);
+  leg(c,-28,-92,34,WK.ph+Math.PI,WK.a,16,'#4a4038','#2a2420','#141110');leg(c,25,-92,34,WK.ph,WK.a,16,'#3a322c','#201b18','#0e0c0a');
   /* 몸통: 굽은 등, 회녹색 피부 + 가죽 앞치마 */
   var tor=[[-56,-196+br],[-20,-214+br],[30,-208+br],[58,-188+br],[54,-120],[40,-88],[-40,-88],[-56,-124]];
   poly(c,tor,lg(c,-56,-210,58,-90,[0,'#6c6e5c',.4,'#4a4c3e',.8,'#2a2c24',1,'#161712']));

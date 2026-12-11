@@ -2,7 +2,7 @@
 /* BOSSHQ2: 고품질 보스 — 용암의 군주 이그니스 · 일식의 군주 (벨라토르와 같은 방식: 사실풍 + 바깥 외곽선, 빛·입자는 선 없이 위에) */
 (function(){
  var L=window.BHQL;if(!L||!window.BOSSHQ)return;
- var lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,ease=L.ease,st=L.st;
+ var walk=L.walk,leg=L.leg,lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,ease=L.ease,st=L.st;
  var PS=new WeakMap();
  function pst(m){var o=PS.get(m);if(!o){o={p:[],t:0,lt:tt};PS.set(m,o)}var dt=Math.min(.05,Math.max(0,tt-o.lt));o.lt=tt;o.dt=dt;return o}
  function stepP(o,dt){for(var i=o.p.length-1;i>=0;i--){var q=o.p[i];q.l+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g||0)*dt;if(q.gr)q.r+=q.gr*dt;if(q.l>q.L)o.p.splice(i,1)}}
@@ -21,7 +21,7 @@
   [[[-42,-112],[-12,-120],[-8,-90],[-36,-84]],.48],
   [[[-4,-118],[30,-112],[34,-86],[-2,-86]],0]];
  var ART_IG=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.6)*2,pulse=.55+.45*Math.sin(t*2.2);
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.6)*2+WK.bob,pulse=.55+.45*Math.sin(t*2.2);
   c.save();c.translate(X,Y);c.scale(k*d,k);
   /* 주먹 위치: 평소 늘어뜨림 → 예고: 머리 위로 → 내려침: 앞 바닥 */
   var up=S.w,sl=S.a;
@@ -33,9 +33,8 @@
    if(Math.random()<.5){var F=Math.random()<.5?F1:F2;o.p.push({x:F[0]+(Math.random()-.5)*10,y:F[1]+12,vx:0,vy:20,g:240,l:0,L:.5,r:2.2,c:2})}}
   stepP(o,dt);
   /* 다리 */
-  poly(c,[[-46,-92],[-10,-96],[-8,-10],[-14,0],[-50,0],[-52,-16]],lg(c,-52,0,-8,0,[0,'#4a3c34',.5,'#2c2320',1,'#161110']));
-  poly(c,[[8,-96],[44,-92],[50,-16],[48,0],[12,0],[6,-10]],lg(c,6,0,50,0,[0,'#3a2e28',.5,'#221a17',1,'#0e0a09']));
-  c.strokeStyle='rgba(255,'+Math.round(90+40*pulse)+',30,.85)';c.lineWidth=1.6;c.beginPath();c.moveTo(-30,-80);c.lineTo(-26,-54);c.lineTo(-32,-30);c.moveTo(28,-84);c.lineTo(24,-50);c.stroke();
+  leg(c,-28,-94,38,WK.ph+Math.PI,WK.a,16,'#4a3c34','#2c2320','#161110');leg(c,26,-94,38,WK.ph,WK.a,16,'#3a2e28','#221a17','#0e0a09');
+  c.strokeStyle='rgba(255,'+Math.round(90+40*pulse)+',30,.85)';c.lineWidth=1.6;c.beginPath();c.moveTo(-30,-80);c.lineTo(-26,-54);c.moveTo(28,-84);c.lineTo(24,-56);c.stroke();
   /* 뒤팔 */
   function arm(side,F,back){var sx0=side*56,sy0=-186+br,ex=(sx0+F[0])/2+side*16,ey=(sy0+F[1])/2+6;
    var top=back?'#3a2e28':'#54463c',mid=back?'#211a16':'#2e2420',bot='#120d0b';
@@ -74,7 +73,7 @@
  var EC='일식의 군주';BARTH[EC]=150;
  var ART_EC=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
   var ph=hr>.66?1:hr>.33?2:3;if(m.dead)ph=1;
-  s=Math.min(s,1.75);var k=s*.44,br=Math.sin(t*1.1)*2;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.44,br=Math.sin(t*1.1)*2+WK.bob;
   var gold=ph==3?'255,200,110':'230,190,120',eyeC=ph==2?'190,150,255':'255,220,140';
   c.save();c.translate(X,Y);c.scale(k*d,k);
   /* 입자: 그림자 연기(망토 끝), 3페이즈엔 금빛 불티 */
@@ -90,13 +89,12 @@
   if(ph==3){c.strokeStyle='rgba(255,215,140,.95)';c.lineWidth=1.6;c.beginPath();c.moveTo(sx0-20,sy0-50);c.lineTo(sx0-8,sy0-22);c.lineTo(sx0-16,sy0+2);c.lineTo(sx0-4,sy0+30);c.moveTo(sx0-8,sy0-22);c.lineTo(sx0+18,sy0-14);c.lineTo(sx0+34,sy0+10);c.moveTo(sx0-16,sy0+2);c.lineTo(sx0-40,sy0+14);c.stroke();
    glow(c,sx0-8,sy0-6,40,'255,200,110',.28)}
   /* 망토 (뒤) */
-  var cw=Math.sin(t*1.3)*5;
+  var cw=Math.sin(t*1.3)*5+Math.sin(WK.ph*1.6)*7*WK.a-WK.a*6;
   var cape=[[-44,-232+br],[-96+cw,-150],[-116+cw*1.4,-40],[-104+cw,-6],[-84+cw,-22],[-74,4],[-52,-16],[-36,2],[-14,-10],[10,2],[40,-6],[62,-180+br],[40,-230+br]];
   poly(c,cape,lg(c,-110,-120,60,-120,[0,'#07050b',.4,'#120d1a',.8,'#1c1426',1,'#0a0810']));
   c.strokeStyle='rgba(140,110,190,.18)';c.lineWidth=2;c.beginPath();c.moveTo(-50,-220+br);c.quadraticCurveTo(-90,-140,-108+cw,-40);c.stroke();
   /* 다리·갑옷 치마 */
-  poly(c,[[-34,-96],[-8,-98],[-6,-6],[-12,2],[-40,2],[-40,-12]],lg(c,-40,0,-6,0,[0,'#3e3a4a',.5,'#22202c',1,'#100e16']));
-  poly(c,[[6,-98],[32,-96],[38,-12],[36,2],[10,2],[4,-6]],lg(c,4,0,38,0,[0,'#2e2a38',.5,'#1a1822',1,'#0a0910']));
+  leg(c,-21,-98,28,WK.ph+Math.PI,WK.a,20,'#3e3a4a','#22202c','#100e16');leg(c,19,-98,28,WK.ph,WK.a,20,'#2e2a38','#1a1822','#0a0910');
   poly(c,[[-48,-122],[50,-122],[58,-84],[34,-70],[0,-78],[-36,-70],[-58,-84]],lg(c,-58,-120,58,-70,[0,'#3a3646',.5,'#211e2a',1,'#0e0c14']));
   c.strokeStyle='rgba('+gold+',.5)';c.lineWidth=1.4;c.beginPath();c.moveTo(-56,-86);c.lineTo(-34,-72);c.lineTo(0,-80);c.lineTo(34,-72);c.lineTo(56,-86);c.stroke();
   /* 대검 손 위치: 평소 칼끝 바닥 → 예고 머리 위 → 내려침 앞으로 */

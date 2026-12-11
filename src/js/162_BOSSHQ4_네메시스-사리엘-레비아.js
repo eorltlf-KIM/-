@@ -2,7 +2,7 @@
 /* BOSSHQ4: 고품질 보스 2단계 — 공허의 감시자 네메시스 · 피의 군주 사리엘 · 심해의 무녀 레비아 (실사풍, 흉폭하게) */
 (function(){
  var L=window.BHQL;if(!L||!window.BOSSHQ)return;
- var lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
+ var walk=L.walk,leg=L.leg,lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
  var PS=new WeakMap();
  function pst(m){var o=PS.get(m);if(!o){o={p:[],t:0,lt:tt};PS.set(m,o)}var dt=Math.min(.05,Math.max(0,tt-o.lt));o.lt=tt;o.dt=dt;return o}
  function stepP(o,dt){for(var i=o.p.length-1;i>=0;i--){var q=o.p[i];q.l+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g||0)*dt;if(q.gr)q.r+=q.gr*dt;if(q.l>q.L)o.p.splice(i,1)}}
@@ -56,7 +56,7 @@
  /* ───────── 피의 군주 사리엘: 찢어진 박쥐 날개 망토, 높은 깃, 송곳니 으르렁, 긴 발톱, 피 방울 ───────── */
  var SA='피의 군주 사리엘';BARTH[SA]=140;
  var ART_SA=function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.5)*2,up=S.w,sl=S.a,wf=up*.5-sl*.2;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.42,br=Math.sin(t*1.5)*2+WK.bob,up=S.w,sl=S.a,wf=up*.5-sl*.2;
   c.save();c.translate(X,Y);c.scale(k*d,k);
   o.t-=dt;if(o.t<=0&&dt>0){o.t=hr<.5?.06:.1;o.p.push({x:(Math.random()-.5)*60,y:-80-Math.random()*120,vx:(Math.random()-.5)*16,vy:-10-Math.random()*10,gr:8,l:0,L:1.3,r:4+Math.random()*4,c:0});
    if(Math.random()<.5)o.p.push({x:58+Math.random()*8,y:-120+sl*40,vx:0,vy:10,g:260,l:0,L:.6,r:1.8,c:1})}
@@ -70,7 +70,7 @@
    line(c,[[0,0],[sd*40,-70],[sd*96,-96]],'rgba(200,150,150,.2)',1.2);c.restore()});
   /* 망토 자락 + 다리 */
   poly(c,[[-30,-150],[-50,-60],[-58,2],[-30,-8],[-12,4],[10,-6],[30,4],[54,0],[46,-70],[30,-150]],lg(c,-58,-100,54,-60,[0,'#2a0408',.5,'#18020a',1,'#070103']));
-  poly(c,[[-20,-96],[-4,-96],[-6,0],[-24,0]],lg(c,-24,0,-4,0,[0,'#2a2226',1,'#0e0a0c']));poly(c,[[6,-96],[22,-96],[26,0],[8,0]],lg(c,6,0,26,0,[0,'#1e181c',1,'#08060a']));
+  leg(c,-13,-96,17,WK.ph+Math.PI,WK.a,16,'#2a2226','#1a1416','#0e0a0c');leg(c,14,-96,17,WK.ph,WK.a,16,'#1e181c','#120e10','#08060a');
   /* 몸통 (갑옷 조끼, 근육) */
   var tor=[[-30,-212+br],[30,-212+br],[34,-160],[24,-110],[-24,-110],[-34,-160]];
   poly(c,tor,lg(c,-34,-212,34,-110,[0,'#4a3036',.45,'#2a161c',1,'#100608']));

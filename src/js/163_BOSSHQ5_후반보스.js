@@ -2,7 +2,7 @@
 /* BOSSHQ5: 고품질 보스 3단계(후반) — 모르가 · 크로노스 · 아자토스 · 세라핌 · 녹스 (실사풍, 고급스럽게: 금장·세공·절제된 빛) */
 (function(){
  var L=window.BHQL;if(!L||!window.BOSSHQ)return;
- var lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
+ var walk=L.walk,leg=L.leg,lg=L.lg,rg=L.rg,path=L.path,glow=L.glow,fxd=L.fxd,cl=L.cl,st=L.st;
  var PS=new WeakMap();
  function pst(m){var o=PS.get(m);if(!o){o={p:[],t:0,lt:tt};PS.set(m,o)}var dt=Math.min(.05,Math.max(0,tt-o.lt));o.lt=tt;o.dt=dt;return o}
  function stepP(o,dt){for(var i=o.p.length-1;i>=0;i--){var q=o.p[i];q.l+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g||0)*dt;if(q.gr)q.r+=q.gr*dt;if(q.l>q.L)o.p.splice(i,1)}}
@@ -17,12 +17,12 @@
  /* ───────── 늪의 어머니 모르가: 거미 하체 + 마녀 여왕 상체, 뿌리 뿔 왕관, 이끼 베일, 독 고름 ───────── */
  var MO='늪의 어머니 모르가';BARTH[MO]=150;
  BOSSHQ[MO]=L.outlined(function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.3)*2,up=S.w,sl=S.a;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.3)*2+WK.bob*.6,up=S.w,sl=S.a;
   c.save();c.translate(X,Y);c.scale(k*d,k);
   o.t-=dt;if(o.t<=0&&dt>0){o.t=.1;o.p.push({x:-60+Math.random()*60,y:-40-Math.random()*20,vx:(Math.random()-.5)*8,vy:-12-Math.random()*8,gr:5,l:0,L:1.6,r:3+Math.random()*3,c:0});if(Math.random()<.4)o.p.push({x:-50+Math.random()*30,y:-30,vx:0,vy:10,g:220,l:0,L:.6,r:1.6,c:1})}
   stepP(o,dt);
   /* 다리 6개 (마디, 키틴 광택) */
-  function leg(bx,by,a1,len,ph,front){var lift=front?up*.8-sl*.5:0,a=a1+Math.sin(t*1.6+ph)*.05;var kx=bx+Math.cos(a-.9-lift)*len*.55,ky=by+Math.sin(a-.9-lift)*len*.55-24-lift*30;var fx=bx+Math.cos(a)*len+(front?sl*30:0),fy=Math.min(2,by+40+(front?-lift*50+sl*20:0));
+  function leg(bx,by,a1,len,ph,front){var lift=(front?up*.8-sl*.5:0)+Math.max(0,Math.sin(WK.ph*1.6+ph*2.1))*.35*WK.a,a=a1+Math.sin(t*1.6+ph)*.05+Math.sin(WK.ph*1.6+ph*2.1)*.16*WK.a;var kx=bx+Math.cos(a-.9-lift)*len*.55,ky=by+Math.sin(a-.9-lift)*len*.55-24-lift*30;var fx=bx+Math.cos(a)*len+(front?sl*30:0),fy=Math.min(2,by+40+(front?-lift*50+sl*20:0));
    c.lineCap='round';c.strokeStyle=lg(c,bx,by,kx,ky,[0,'#2e3420',1,'#14180c']);c.lineWidth=8;c.beginPath();c.moveTo(bx,by);c.lineTo(kx,ky);c.stroke();c.strokeStyle=lg(c,kx,ky,fx,fy,[0,'#1e2414',1,'#0a0c06']);c.lineWidth=5;c.beginPath();c.moveTo(kx,ky);c.lineTo(fx,fy);c.stroke();
    line(c,[[bx,by-2],[kx,ky-2]],'rgba(170,200,120,.22)',1.2);c.fillStyle='#3a4228';c.beginPath();c.arc(kx,ky,4,0,7);c.fill()}
   [[-30,-40,3.5,110,0,0],[-20,-44,3.0,96,1,0],[-6,-46,2.4,90,2,0],[6,-46,.7,90,3,0],[20,-44,.15,100,4,1],[30,-40,-.25,112,5,1]].forEach(function(l){leg(l[0],l[1],l[2],l[3],l[4],l[5])});
@@ -60,7 +60,7 @@
  /* ───────── 시간의 지배자 크로노스: 황동·벨벳 예복, 머리 뒤 도는 시계 고리, 얼굴 없는 두건, 거대한 시곗바늘 낫 ───────── */
  var CH='시간의 지배자 크로노스';BARTH[CH]=156;
  BOSSHQ[CH]=L.outlined(function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.1)*2,up=S.w,sl=S.a,spin=t*(.3+up*2);
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.1)*2+WK.bob*.6,up=S.w,sl=S.a,spin=t*(.3+up*2);
   c.save();c.translate(X,Y);c.scale(k*d,k);
   o.t-=dt;if(o.t<=0&&dt>0){o.t=.12;o.p.push({x:(Math.random()-.5)*100,y:-40-Math.random()*200,vx:0,vy:-10,l:0,L:1.6,r:1+Math.random(),c:0})}
   stepP(o,dt);
@@ -75,7 +75,7 @@
   line(c,[[cx,cy],[cx+Math.cos(spin)*30,cy+Math.sin(spin)*30]],'rgba(120,230,255,.7)',1.4);line(c,[[cx,cy],[cx+Math.cos(spin/12)*22,cy+Math.sin(spin/12)*22]],GOLDH,2);
   glow(c,cx,cy,60,'120,220,255',.08+up*.18);
   /* 예복 (짙은 남보라 벨벳, 금테 단) */
-  var hem=[];for(var j=0;j<=8;j++)hem.push([-60+j*15,(j%2?-4:2)+Math.sin(t+j)*1.2]);
+  var hem=[];for(var j=0;j<=8;j++)hem.push([-60+j*15,(j%2?-4:2)+Math.sin(t+j)*1.2+Math.sin(WK.ph*2+j)*3*WK.a]);
   var robe=[[-26,-196+br],[-48,-120],[-60,2]].concat(hem.slice(1)).concat([[60,2],[48,-120],[28,-196+br]]);
   poly(c,robe,lg(c,-60,-120,60,-60,[0,'#3a2e4e',.4,'#251c36',.8,'#120c1c',1,'#08060c']));
   c.save();path(c,robe);c.clip();for(var f=0;f<6;f++){var fx=-40+f*16;line(c,[[fx*.4,-180],[fx*.8,-80],[fx,2]],'rgba(6,4,10,.4)',2.4);line(c,[[fx*.4+3,-180],[fx*.8+3,-80],[fx+3,2]],'rgba(180,160,220,'+(f<3?.14:.05)+')',1)}
@@ -144,7 +144,7 @@
  /* ───────── 종말의 대천사 세라핌: 상아·금 갑옷, 세 쌍의 날개(끝이 재·핏빛), 금 가면, 금 간 후광, 물결 검 ───────── */
  var SE='종말의 대천사 세라핌';BARTH[SE]=176;
  BOSSHQ[SE]=L.outlined(function(X,Y,s,d,m){var c=ctx,t=tt,S=m.ac!=null?st(m):{w:0,a:0},hr=m.mh?cl(m.hp/m.mh):1,o=pst(m),dt=o.dt;
-  s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.2)*2.4,up=S.w,sl=S.a;
+  var WK=walk(m,o);s=Math.min(s,1.75);var k=s*.4,br=Math.sin(t*1.2)*2.4+WK.bob,up=S.w,sl=S.a;
   c.save();c.translate(X,Y);c.scale(k*d,k);
   o.t-=dt;if(o.t<=0&&dt>0){o.t=.08;o.p.push({x:(Math.random()-.5)*200,y:-120-Math.random()*120,vx:(Math.random()-.5)*10,vy:14+Math.random()*10,l:0,L:2,r:2+Math.random()*1.5,rot:Math.random()*6,c:0})}
   stepP(o,dt);
@@ -161,8 +161,7 @@
   if(hr<.66){line(c,[[hx+28,hy-44],[hx+20,hy-36],[hx+26,hy-28]],'#1a1208',2)}if(hr<.33){line(c,[[hx-30,hy-14],[hx-22,hy-20]],'#1a1208',2)}
   glow(c,hx,hy-26,46,'255,220,150',.12+up*.12);
   /* 다리·치마 갑옷 */
-  poly(c,[[-24,-96],[-6,-96],[-6,-4],[-12,2],[-30,2],[-28,-12]],lg(c,-30,0,-6,0,[0,'#e8dfca',.5,'#a89c84',1,'#4a4234']));
-  poly(c,[[6,-96],[24,-96],[28,-12],[28,2],[10,2],[6,-4]],lg(c,6,0,28,0,[0,'#c8bea8',.5,'#8a806a',1,'#3a3428']));
+  leg(c,-15,-96,19,WK.ph+Math.PI,WK.a,18,'#e8dfca','#a89c84','#4a4234');leg(c,16,-96,19,WK.ph,WK.a,18,'#c8bea8','#8a806a','#3a3428');
   poly(c,[[-40,-132],[42,-132],[48,-96],[30,-80],[0,-88],[-30,-80],[-46,-96]],lg(c,-46,-132,48,-80,[0,'#efe6d2',.4,'#b8ac94',1,'#5a5040']));
   line(c,[[-46,-98],[-30,-82],[0,-90],[30,-82],[48,-98]],GOLD,2);for(var j=0;j<4;j++)filig(c,-36+j*20,-120,-26+j*20,-104,.6);
   /* 흉갑 */
