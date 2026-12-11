@@ -89,7 +89,7 @@ function buildDungeon(mi){const L=LAY[mi];closeNpc();D={fl:new Set(),ft:[],dr:ne
  if(L.boss)mkMon(L.bt,L.bl,1,(L.boss[0]+L.boss[2]/2)*TS,(L.boss[1]+L.boss[3]/2)*TS,1);else if(L.bpos)mkMon(L.bt,L.bl,1,L.bpos[0]*TS,L.bpos[1]*TS,1);
  ring(P.x,P.y,90,'#a6f');(typeof zoneTitle=='function'?zoneTitle(L.msg):toast(L.msg,'#c9f'))}
 function openDoor(){D.open=1;for(const k of D.dr){D.fl.add(k);D.ft.push(k.split(',').map(Number))}D.dr.clear();wallsRebuild();toast('🔓 보스방의 문이 열렸습니다!','#ffd94a');ring(P.x,P.y,140,'#ffd94a')}
-function bossAI(m,dt,d){m.s2=(m.s2??3)-dt;m.s3=(m.s3??9)-dt;const ph2=m.hp<m.mh*.5;
+function bossAI(m,dt,d){m.s2=(m.s2??3)-dt;m.s3=(m.s3??9)-dt;const ph2=m.hp<m.mh*(m.ph2T||.5);
  if(m.t.ice||m.t.fan){m.s5=(m.s5??4)-dt;if(m.s5<=0&&d<750){m.s5=ph2?4:6;const a0=Math.atan2(P.y-m.y,P.x-m.x);for(let i=-2;i<=2;i++){const a=a0+i*.28;ep.push({x:m.x,y:m.y,vx:Math.cos(a)*340,vy:Math.sin(a)*340,dm:m.dm*.7,l:m.l,life:2.2})}}}
  if(m.t.nova){m.s6=(m.s6??3)-dt;if(m.s6<=0&&d<800){m.s6=ph2?3.2:5;const n=ph2?18:12,o0=Math.random()*6.28;for(let w=0;w<2;w++)for(let i=0;i<n;i++){const a=o0+i/n*6.283+w*.12;ep.push({x:m.x,y:m.y,vx:Math.cos(a)*(220+w*90),vy:Math.sin(a)*(220+w*90),dm:m.dm*.55,l:m.l,life:2.6})}ring(m.x,m.y,120,'#7ff')}}
  if(m.t.poison){m.s9=(m.s9??2.5)-dt;if(m.s9<=0&&d<700){m.s9=ph2?2:3.2;for(let i=0;i<(ph2?4:3);i++)bz.push({x:P.x+R(-160,160),y:P.y+R(-160,160),r:80,t:0,dur:1.2,dm:m.dm*1.4,l:m.l,po:1})}}

@@ -138,7 +138,7 @@
   if(A.k=='blink'&&A.v=='time'&&A.ph=='tele'){var X3=sx(P.x,P.y),Y3=sy(P.x,P.y)-24,k=cl(A.t/A.T);c.save();c.globalCompositeOperation='lighter';c.strokeStyle=rgba(A.C,.35*(1-k*.5));c.lineWidth=1.5;c.setLineDash([4,6]);c.lineDashOffset=tt*20;c.beginPath();c.ellipse(X3,Y3+20,46,23,0,0,7);c.stroke();c.setLineDash([]);c.restore()}}
  /* ---------- 접근기 시작 ---------- */
  function kindOf(m,c){if(c.k!='ec')return c;var h=m.mh?m.hp/m.mh:1;return h>.66?{k:'charge',v:'eclipse',C:c.C}:h>.33?{k:'leap',v:'eclipse',C:c.C}:{k:'blink',v:'eclipse',C:c.C}}
- function start(m,c,B){var K=kindOf(m,c),p3=phase3(m),T=p3?.5:.7,dd=hyp(P.x-m.x,P.y-m.y),A={k:K.k,v:K.v,C:K.C,ph:'tele',t:0,T:T,x:m.x,y:m.y,p3:p3,second:!!B.sec};B.sec=0;
+ function start(m,c,B){var K=kindOf(m,c),p3=phase3(m),T=p3?.5:Math.max(.55,.7-.15*((m._bs&&m._bs.t)||0)),dd=hyp(P.x-m.x,P.y-m.y),A={k:K.k,v:K.v,C:K.C,ph:'tele',t:0,T:T,x:m.x,y:m.y,p3:p3,second:!!B.sec};B.sec=0;
   if(A.k=='charge'){A.n=c.n||1;A.i=0;aimCharge(m,A,dd,A.n>1?320:640)}
   else if(A.k=='leap'){var a=Math.atan2(P.y-m.y,P.x-m.x),l=Math.min(dd,560),s0=spot(m,m.x+Math.cos(a)*l,m.y+Math.sin(a)*l);A.sx=m.x;A.sy=m.y;A.tx=s0[0];A.ty=s0[1];A.R=A.v=='eclipse'?130:115;A.lift=0;A.vx=0;
    A.f=FX(A.tx,A.ty,T,function(k){tCirc(A.C,A.R,k,A.v);LT(A.tx,A.ty,A.R*1.4,'#f84')});snd(function(){tn(80,.5,'sawtooth',.04,{to:140});ns(.5,.05,{f0:200,f1:700})})}
@@ -157,7 +157,7 @@
   snd(function(){tn(70,.45,'sawtooth',.05,{to:120});ns(.35,.04,{f0:300,f1:900})})}
  /* ---------- 진행 ---------- */
  function finish(m,c,B){var A=B.act;B.act=null;m._lift=0;m._alpha=null;if(A&&A.f)A.f.t=A.f.life;
-  if(phase3(m)&&!A.second){B.sec=1;B.cd=.35}else B.cd=c.cd*(A&&A.second?1.1:1);m.ac=.35}
+  if(phase3(m)&&!A.second){B.sec=1;B.cd=.35}else{B.cd=c.cd*(A&&A.second?1.1:1)*(1-((m._bs&&m._bs.cd)||0));try{if(window.bsCombo)bsCombo(m,A)}catch(_){}}m.ac=.35}
  function cancel(m,B){if(B.act&&B.act.f)B.act.f.t=B.act.f.life;B.act=null;m._lift=0;m._alpha=null;if(P._bmPull&&P._bmPull.m===m)P._bmPull=null}
  function step(m,c,B,A,dt){A.t+=dt;var T=A.T;
   if(A.k=='charge'){

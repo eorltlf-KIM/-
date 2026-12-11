@@ -1160,6 +1160,11 @@
 "</script>"
 ],
 [
+"<script>",
+"js/166_BSCALE_보스-레벨-비례-강화.js",
+"</script>"
+],
+[
 "<style id=\"mwin\">",
 "css/158_mwin.css",
 "</style>"
